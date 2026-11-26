@@ -26,12 +26,20 @@ func run():
 		assert(model.get_node("Escombro0").scale.x < 0.01)
 		model.free()
 	var frames: SpriteFrames = scene.get_node("Sprite").sprite_frames
-	for anim in ["idle","attack","hurt","defeat"]:
-		assert(frames.get_frame_count(anim)==6)
-		assert(frames.get_animation_loop(anim)==(anim=="idle"))
-		for i in 6: assert(frames.get_frame_texture(anim,i).get_size()==Vector2(128,128))
+	for anim in ["idle","walk","charge","attack","hurt","defeat"]:
+		assert(frames.get_frame_count(anim)==8)
+		assert(frames.get_animation_loop(anim)==(anim in ["idle","walk"]))
+		for i in 8: assert(frames.get_frame_texture(anim,i).get_size()==Vector2(192,192))
+	var boss = load("res://scenes/combat/battlers/BossRuinasBattler.tscn").instantiate()
+	root.add_child(boss)
+	assert(boss.anim_caminar == &"walk")
+	assert(boss.acciones[0].get_script().resource_path.ends_with("accion_aplastamiento_mecanico.gd"))
+	var contact := 0.0
+	for i in 5: contact += frames.get_frame_duration("attack",i)/frames.get_animation_speed("attack")
+	assert(is_equal_approx(contact,0.66))
+	boss.free()
 	if DisplayServer.get_name()!="headless":
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("res://tests/coloso_preview.png")
-	print("COLOSO_OK: GLB/TSCN, siete clips, derrota/reset, 24 cuadros 128x128")
+	print("COLOSO_OK: GLB/TSCN, siete clips, derrota/reset, 48 cuadros articulados 192x192")
 	quit()

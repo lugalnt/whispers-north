@@ -63,3 +63,5 @@ Revisión de Jarritos tras video: las dos variantes pasan a 19 cuadros por atlas
 ## Coloso — 25/11/2026
 
 Disponibles siete clips 3D y cuatro animaciones de sprite (24 cuadros 128×128) en assets/creatures/Coloso. Contornos oscuros, rebote pequeño de reposo, ataque de aplastamiento y derrumbe final. Falta conectarlos al jefe existente y sincronizar el contacto del ataque; caminar 2D no incluido. Vista ColosoPreview.tscn.
+
+Coloso 26/11: sprite articulado mecánico activo con 48 cuadros (idle/walk/charge/attack/hurt/defeat); caminata y ataque sincronizados en BossRuinasBattler. Sustituye el atlas de 24 cuadros y su rebote global. Modelo 3D anterior sin cambios.

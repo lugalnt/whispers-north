@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/combat/battlers/JarritoEscupidorBattler.tscn" id="Escupidor"]
 [ext_resource type="PackedScene" path="res://scenes/combat/battlers/JarritoKamikazeBattler.tscn" id="Kamikaze"]
+[ext_resource type="PackedScene" path="res://scenes/combat/battlers/BossRuinasBattler.tscn" id="JefeRuinas"]
 [ext_resource type="Script" path="res://scripts/combat/laboratorio_combate.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/combat/encuentro_combate.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/combat/battlers/JarritoBattler.tscn" id="3"]
@@ -32,3 +33,13 @@ enemigos = Array[PackedScene]([ExtResource("3"), ExtResource("Escupidor"), ExtRe
 exp_recompensa = 0
 texto_recompensas = "Prueba grupal completada."
 probabilidad_pool = 0.0
+
+[node name="Coloso" type="Node" parent="."]
+script = ExtResource("2")
+enemigos = Array[PackedScene]([ExtResource("JefeRuinas")])
+entorno_arena = "ruinas"
+permitir_huida = false
+exp_recompensa = 0
+probabilidad_pool = 0.0
+texto_inicio_combate = "¡El Coloso de las Ruinas despierta!"
+texto_recompensas = "Prueba del Coloso completada."

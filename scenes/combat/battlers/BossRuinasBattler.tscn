@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/combat/battler.gd" id="1_battler"]
 [ext_resource type="Script" path="res://scripts/combat/battler_stats.gd" id="2_stats"]
-[ext_resource type="Script" path="res://scripts/combat/acciones/accion_embestida.gd" id="3_embestida"]
+[ext_resource type="Script" path="res://scripts/combat/acciones/accion_aplastamiento_mecanico.gd" id="3_embestida"]
 [ext_resource type="Script" path="res://scripts/combat/battler_action.gd" id="4_action"]
 [ext_resource type="PackedScene" path="res://assets/creatures/Coloso/combat/ColosoSprite.tscn" id="sprite_coloso"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/Roar_0.wav" id="6_roar"]
@@ -28,7 +28,7 @@ ventana_despues = 0.07
 sonido_carga = ExtResource("6_roar")
 sonido_golpe = ExtResource("7_heavy_hit")
 nombre = "Aplastamiento Rúnico"
-descripcion = "El Coloso salta con todo su peso. Pulsa interactuar justo antes del impacto para esquivar."
+descripcion = "El Coloso carga sus brazos y descarga ambos puños. Pulsa interactuar justo antes del impacto para esquivar."
 poder = 2
 
 [node name="BossRuinasBattler" type="Node3D"]
@@ -44,11 +44,11 @@ altura = 2.65
 sprite_mira_a_la_derecha = false
 anim_reposo = &"idle"
 reposo_estatico = false
-anim_caminar = &"idle"
+anim_caminar = &"walk"
 anim_ataque = &"attack"
 anim_herido = &"hurt"
 anim_derrota = &"defeat"
-margen_inferior_sprite_px = 10
+margen_inferior_sprite_px = 42
 respiracion = 0.0
 color_particulas_derrota = Color(0.95, 0.3, 0.28, 1)
 sonido_herido = ExtResource("7_heavy_hit")

@@ -340,3 +340,19 @@ Atlas RGBA 768×512, 24 cuadros 128×128, paleta de 20 colores y contornos oscur
 Vista: scenes/world/Tests/ColosoPreview.tscn (F6). Pendiente integrar en BossRuinasBattler/World_ForestRuins y sincronizar Aplastamiento Rúnico: la entrega crea assets, sin modificar HP, daño ni encuentros. El salto visual debe coordinarse con el desplazamiento procedural de la acción al integrar. No hay caminar 2D dedicado.
 
 Validación: coloso_assets_test.gd pasa en Godot 4.7.2 Compatibility; carga GLB/TSCN, siete clips y rutas válidas, derrota/restablecimiento de escombros, 24 cuadros 128×128 y bucles. Captura tests/coloso_preview.png revisada visualmente. Importación con aviso ambiental de safe-save; prueba de assets terminada sin errores. No se ejecutó combate integrado porque aún usa el arte anterior.
+
+## Coloso articulado mecánico — 26/11/2026
+
+Sustituido el sprite activo por Coloso_Mechanical.png: nueve piezas independientes capturadas en 48 cuadros de 192×192, seis secuencias (idle, walk, charge, attack, hurt, defeat). Reposo con pies apoyados y movimiento desfasado de torso/cabeza/brazos; marcha con piernas alternadas; brazos cargan por etapas y golpean; derrota desmonta las piezas. Los intervalos breves alternan con pausas para expresar peso mecánico. Los cuadros extra de margen evitan recortar las extremidades.
+
+Integrado en frames.tres y BossRuinasBattler: caminar usa walk, margen inferior 42 px, misma escala física. Nueva accion_aplastamiento_mecanico mantiene daño y esquive existentes, sincroniza contacto a 0.66 s y evita squash/stretch, salto y arrastre de toda la imagen. Los clips del modelo 3D no se alteraron. Fuentes image_gen y prompt guardados; generador tools/bake_coloso_mechanical.gd. README del paquete explica el flujo vigente y las versiones conservadas.
+
+Validación: coloso_assets_test.gd en Compatibility pasa (GLB/TSCN anteriores, 48 cuadros/regiones/bucles nuevos, battler y acción cargables, contacto 0.66 s). Las 48 celdas tienen margen transparente sin recortes. Pendiente prueba manual de una partida completa para evaluar el ritmo durante combate.
+
+### Postura base compacta — 26/11/2026
+
+Ajustada la postura del rig 2D para acercarla a la anterior: torso y hombreras más anchos, cabeza encajada más abajo, pelvis y piernas compactas y puños de mayor volumen adelantados. Ángulos base por articulación se suman al movimiento mecánico existente. Se conservan las seis animaciones, los 48 cuadros, los tiempos y el contacto a 0.66 s. Comparación visual en tests/coloso_rest_pose.png; las 48 celdas conservan margen sin recortes. No es sustitución del rig por el atlas estático anterior.
+
+### Uniones de brazos — 26/11/2026
+
+Hombros acercados al torso, pivotes de antebrazo recolocados dentro del codo y mayor solapamiento entre piezas. Añadidas juntas octogonales oscuras bajo hombros/codos para cubrir la unión al girar. Se regeneraron los 48 cuadros conservando postura compacta, tiempos y movimiento mecánico. Reposo y atlas completo revisados visualmente; la separación sigue siendo intencional únicamente en el derrumbe.

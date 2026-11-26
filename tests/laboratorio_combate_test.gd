@@ -15,16 +15,24 @@ func ejecutar() -> void:
 	comprobar(gs.inventario.obtener_cantidad("espada_corta") == 1 and gs.inventario.obtener_cantidad("mandoble_ruinas") == 1, "Carga todas las armas del catálogo")
 	gs.equipar("espada_corta")
 	var gestor = root.get_node("CoordinadorEncuentros")
-	for grupo in [false, true]:
+	for tipo in ["Individual", "Grupo", "Coloso"]:
 		await create_timer(3.2).timeout
-		lab.iniciar_prueba(grupo)
+		if tipo == "Coloso":
+			for boton in lab._panel.find_children("*", "Button", true, false):
+				if boton.text == "Jefe · Coloso de las Ruinas":
+					boton.pressed.emit()
+					break
+		else:
+			lab.iniciar_prueba(tipo == "Grupo")
 		for i in 200:
 			await create_timer(0.02).timeout
 			if gestor.ocupado() and is_instance_valid(gestor.activa.arena) and gestor.activa.fase == 1: break
 		var activo: bool = gestor.ocupado() and is_instance_valid(gestor.activa.arena)
 		comprobar(activo, "Inicia encuentro real")
 		if activo:
-			comprobar(gestor.activa.arena.enemigos.size() == (3 if grupo else 1), "Cantidad correcta de Jarritos")
+			comprobar(gestor.activa.arena.enemigos.size() == (3 if tipo == "Grupo" else 1), "Formación correcta: " + tipo)
+			if tipo == "Coloso":
+				comprobar(gestor.activa.arena.enemigos[0].nombre == "Coloso de las Ruinas" and not lab._encuentro.permitir_huida, "Jefe real y huida bloqueada")
 			comprobar(gestor.activa.arena.aliados[0].stats.ataque == gs.stats.ataque, "Equipo aplicado en la arena")
 			lab._encuentro.cancelar_combate("test")
 			await create_timer(0.1).timeout

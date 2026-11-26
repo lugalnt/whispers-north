@@ -56,6 +56,9 @@ func _actualizar_estado(mensaje: String = "") -> void:
 	_estado.text = "%s\nFinn · HP %d/%d · ATQ %d · DEF %d · VEL %d\nArmas disponibles: %d · Armaduras: %d\nCada prueba restaura HP y repone consumibles. No concede EXP ni botín." % [mensaje, gs.hp_actual, gs.stats.max_hp, gs.stats.ataque, gs.stats.defensa, gs.stats.velocidad, _armas.item_count - 1, _armaduras.item_count - 1]
 
 func iniciar_prueba(grupo: bool) -> void:
+	_iniciar_encuentro($Grupo if grupo else $Individual)
+
+func _iniciar_encuentro(encuentro: EncuentroCombate) -> void:
 	if _ocupado: return
 	if not get_node("/root/CoordinadorEncuentros").disponible($JugadorPrueba):
 		_actualizar_estado("Espera unos segundos antes de repetir el combate.")
@@ -66,7 +69,7 @@ func iniciar_prueba(grupo: bool) -> void:
 	_ocupado = true
 	_panel.hide()
 	_cancelar.show()
-	_encuentro = $Grupo if grupo else $Individual
+	_encuentro = encuentro
 	var resultado: int = await _encuentro.iniciar_combate($JugadorPrueba)
 	_ocupado = false
 	_cancelar.hide()
@@ -118,7 +121,7 @@ func _crear_interfaz() -> void:
 	_estado = Label.new()
 	_estado.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lista.add_child(_estado)
-	for datos in [["Combate individual · 1 Jarrito", iniciar_prueba.bind(false)], ["Combate grupal · 3 Jarritos", iniciar_prueba.bind(true)], ["Actualizar catálogo y reponer objetos", recargar_catalogo]]:
+	for datos in [["Combate individual · 1 Jarrito", iniciar_prueba.bind(false)], ["Combate grupal · 3 Jarritos", iniciar_prueba.bind(true)], ["Jefe · Coloso de las Ruinas", _iniciar_encuentro.bind($Coloso)], ["Actualizar catálogo y reponer objetos", recargar_catalogo]]:
 		var boton := Button.new()
 		boton.text = datos[0]
 		boton.custom_minimum_size.y = 44
