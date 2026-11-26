@@ -1,0 +1,8 @@
+# Sprite Jarrito Escupidor
+
+Generado con image_gen integrada el 25/11/2026, usando Jarro_Combat.png como referencia.
+
+Create a production pixel-art game sprite atlas on actual transparent background. Reference is the original Jarrito enemy spritesheet: small squat terracotta living pot with tiny side arms and a living flame rising from its open rim, dark brown pixel outlines, warm tan ceramic shading, simple cute hostile face, no legs. Match the original low-resolution hand-pixelated style, not smooth 3D. EXACT layout: 4 columns by 4 rows of equal square cells, each character centered at identical floor baseline and identical scale with ample transparent spacing. No grid lines, no labels, no text. Each cell contains ONE character. Facing left in a slightly front three-quarter view. Row1 four idle frames subtly bobbing flame. Row2 four attack frames anticipation, charge, release, recovery. Row3 four hurt frames recoil then recovering. Row4 four defeat frames cracking, collapsing, broken pieces with fading flame, final quiet ceramic rubble. Keep forms consistent between all frames. VARIANT: Jarrito Escupidor ranged enemy. Preserve tan terracotta body but add a thick muted turquoise ceramic band around its belly and a short hollow terracotta spout protruding from its LEFT side facing left as its projectile launcher. Tiny side arms remain. Flame is seafoam/turquoise with pale ivory core. Attack: spout tilts back then spits a small turquoise magic ember toward left, last frame recovers. Avoid modern guns, armor, or elaborate decoration.
+
+
+Revisión 25/11/2026: eliminados ojos, cejas y bocas de todos los cuadros mediante image_gen. Modelos regenerados sin nodos Ceja/Boca; se mantienen los clips y detalles de cada variante. Atlas actualizado: 1254×1254.

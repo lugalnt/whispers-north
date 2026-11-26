@@ -138,3 +138,8 @@ Recomendaciones para implementarlo:
 - Se eliminó la acción de prueba `A` de `project.godot`.
 - `player.gd`, `door.gd` y `chest.gd` migrados a `move_*` / `interact`.
 - `pot.gd` (jarrón embrujado) usa `interact` dentro de `_unhandled_input` para empujar al jarrón.
+
+
+## Visión mágica — 24/11/2026
+
+Visión mágica: acción `vision_magica`, teclado V y mando Y / Triángulo / X (Nintendo). Solo exploración libre; se aprende cerca de la runa de entrada de la cueva. En combate se usa Habilidades → Analizar.

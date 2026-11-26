@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://2bqkjxklxgsn"
+path="res://.godot/imported/553080__nox_sound__ambiance_atmosphere_cave_loop_stereo.ogg-aa90f03a2bc7e7a5de47f9d834a54a08.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/sugAmbience/4.-cueva larga/fs/553080__nox_sound__ambiance_atmosphere_cave_loop_stereo.ogg"
+dest_files=["res://.godot/imported/553080__nox_sound__ambiance_atmosphere_cave_loop_stereo.ogg-aa90f03a2bc7e7a5de47f9d834a54a08.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

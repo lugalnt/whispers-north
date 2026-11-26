@@ -32,3 +32,15 @@ func obtener_nombre_categoria() -> String:
 
 func puede_usarse() -> bool:
 	return categoria == Categoria.CONSUMIBLE and curacion_hp > 0
+
+enum Ranura { NINGUNA, ARMA, ARMADURA }
+enum FamiliaArma { LIGERA, COLOSAL, DISTANCIA }
+@export_group("Equipamiento")
+@export var ranura: Ranura = Ranura.NINGUNA
+@export var familia_arma: FamiliaArma = FamiliaArma.LIGERA
+@export var bonus_ataque: int = 0
+@export var bonus_defensa: int = 0
+@export var bonus_velocidad: int = 0
+
+func es_equipable() -> bool:
+	return categoria == Categoria.OBJETO and ranura != Ranura.NINGUNA

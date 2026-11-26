@@ -38,3 +38,18 @@ Generados y revisados visualmente. Verificada integridad de los 14 PNG con Pillo
 
 ## Integración posterior
 Integración realizada el 16/11/2026. Véase docs/ASSETS_INTEGRACION.md, sección «Integración de casa y aldeanos». El estado pendiente anterior documenta la entrega original. Los tres sprites ambientales permanecen sin integrar.
+
+## Actualización de animación — 22/11/2026
+Hoja, libélula y ave disponen de movimiento procedural en scenes/world/Entities/AmbientSprites.tscn. Probar scenes/world/Tests/AmbientPreview.tscn. No hay cuadros nuevos de aleteo. Ver docs/ANIMACIONES_PENDIENTES.md.
+
+## Hoja verde — 22/11/2026
+falling_leaf_green.png (1254 × 1254 RGBA) toma forma y paleta de tree1.png. Es la textura activa en AmbientSprites; falling_leaf.png permanece como variante otoñal. Generada con image_gen, prompt en PROMPTS.md.
+
+## Ambientación en mapas — 22/11/2026
+
+Integrado AmbientSprites en World (jardín exterior de la casa, sendero y arboleda), World_Town (jardín de la fuente, oeste, este y camino a la cueva), World_ForestRuins (entrada, sendero y claro) y bordes posteriores de CombatArena. Doce volúmenes con semillas diferentes, 136 hojas, 18 libélulas y 7 aves en total entre escenas; no se cargan todos simultáneamente en exploración. La arena solo lleva 12 hojas laterales para conservar la lectura de QTE y combatientes.
+
+Texturas de hoja verde, libélula y ave con recorte alfa compartido, escala física normalizada y variación de ±15 %. Reciben iluminación y respetan profundidad. Movimiento procedural existente, sin colisiones ni input, pausado con el árbol; coordenadas locales compatibles con la arena trasladada a Y=200. Interiores y cueva conservan sus efectos propios, sin fauna exterior. No se han creado cuadros nuevos de aleteo.
+
+## Ave en planeo — 22/11/2026
+gliding_bird.png (1254 × 1254 RGBA) es ahora la textura activa de AmbientSprites. Alas extendidas en pose neutral, sin necesidad de aleteo; conserva su desplazamiento. flying_bird.png queda como variante anterior.

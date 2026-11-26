@@ -1,4 +1,18 @@
 [gd_scene format=3 uid="uid://y7mbho686prd"]
+[ext_resource type="Sky" path="res://assets/sprites/environment/backgrounds/nordic_v1/cielo_invernal.tres" id="cielo_invernal"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Entities/EncargoTroncos.tscn" id="encargo_troncos"]
+
+[ext_resource type="Script" path="res://scripts/world/ambiente_sonoro.gd" id="ambiente_sonoro"]
+[ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/2.-fuera casa campo bosque/sr/forest_treewind3.wav" id="amb_sonido_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/2.-fuera casa campo bosque/sr/forest_dist_birds1.wav" id="amb_sonido_1"]
+
+[ext_resource type="Script" path="res://scripts/world/musica_zona.gd" id="musica_zona_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/MusicaMenu.mp3" id="musica_zona_stream"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Entities/NordicProps/dense_bush.tscn" id="house_bush"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Entities/AmbientSprites.tscn" id="ambiente_vivo"]
 
 [ext_resource type="Script" uid="uid://dbt1y0neukt5h" path="res://scripts/world/world.gd" id="1_gbddb"]
 [ext_resource type="PackedScene" uid="uid://dqgkj6m2blabm" path="res://scenes/player/player.tscn" id="2_6eebf"]
@@ -34,19 +48,16 @@
 
 [ext_resource type="Resource" path="res://data/items/espada_corta.tres" id="espada_cofre"]
 
-[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_qxiha"]
-
-[sub_resource type="Sky" id="Sky_6eebf"]
-sky_material = SubResource("PhysicalSkyMaterial_qxiha")
+[ext_resource type="PackedScene" path="res://scenes/world/Entities/CasaFinn.tscn" id="casa_finn"]
 
 [sub_resource type="Environment" id="Environment_1oml7"]
-background_mode = 1
+background_mode = 2
+sky = ExtResource("cielo_invernal")
 background_color = Color(0.35686275, 0.627451, 0.93333334, 1)
 background_energy_multiplier = 0.8
-sky = SubResource("Sky_6eebf")
 ambient_light_source = 2
 ambient_light_color = Color(0.79, 0.86, 0.96, 1)
-ambient_light_energy = 0.32
+ambient_light_energy = 0.34
 tonemap_mode = 3
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
@@ -87,13 +98,13 @@ uv1_triplanar = true
 texture_filter = 0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d0u6y"]
-size = Vector3(9.856007, 2.1929321, 1.4708366)
+size = Vector3(40, 5, 1.4708366)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d6tky"]
-size = Vector3(9.856007, 2.1929321, 1.4708366)
+size = Vector3(40, 5, 1.4708366)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6mhxi"]
-size = Vector3(9.856007, 2.1929321, 1.4708366)
+size = Vector3(40, 5, 1.4708366)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xclow"]
 size = Vector3(7.5508485, 2.1929321, 1.7149105)
@@ -104,7 +115,11 @@ size = Vector3(7.623316, 2.1929321, 1.4708366)
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(0.9116516, 1.0889893, 1.1767044)
 
+[sub_resource type="BoxShape3D" id="LimiteLateralCasa"]
+size = Vector3(10.9, 3.2, 5.65)
+
 [node name="Node3D" type="Node3D" unique_id=2004163276]
+metadata/entorno_combate = "bosque"
 script = ExtResource("1_gbddb")
 metadata/_edit_horizontal_guides_ = [44.0]
 
@@ -113,11 +128,11 @@ environment = SubResource("Environment_1oml7")
 
 [node name="Sol" type="DirectionalLight3D" parent="." unique_id=1880301585]
 transform = Transform3D(0.8480481, -0.3938068, 0.35458517, 0, 0.66913056, 0.74314487, -0.52991927, -0.63022256, 0.5674549, 0, 0, 0)
-light_color = Color(1, 0.96, 0.88, 1)
-light_energy = 0.55
+light_color = Color(1, 0.92, 0.81, 1)
+light_energy = 0.78
 light_specular = 0.35
 shadow_enabled = true
-shadow_opacity = 0.72
+shadow_opacity = 0.82
 directional_shadow_max_distance = 90.0
 
 [node name="Background" type="StaticBody3D" parent="." unique_id=1759414069]
@@ -128,7 +143,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35113525, 9.208674, -7.4561
 shape = SubResource("BoxShape3D_yf5fn")
 
 [node name="Sprite3D" type="Sprite3D" parent="Background" unique_id=641074192]
-transform = Transform3D(89.81132, 0, 0, 0, 49.69762, 0, 0, 0, 6.247612, -9.601983, 11.26092, 182.84868)
+transform = Transform3D(89.81132, 0, 0, 0, 49.69762, 0, 0, 0, 6.247612, -9.601983, 25.261, 182.84868)
 cast_shadow = 0
 pixel_size = 0.0028748591
 texture_filter = 0
@@ -189,71 +204,10 @@ use_collision = true
 size = Vector3(14.548828, 1, 19.24707)
 material = SubResource("StandardMaterial3D_qh0kd")
 
-[node name="Casa" type="Node3D" parent="." unique_id=1091102576]
-
-[node name="Cuerpo_Casa" type="CSGBox3D" parent="Casa" unique_id=1492446907]
-transform = Transform3D(0.91267926, 0, 0, 0, 1.1907148, 0, 0, 0, 1.0248224, 8.423355, 2.3168359, -17.445457)
-use_collision = true
-size = Vector3(6.061035, 3, 8)
-material = SubResource("mat_red_painted_siding")
-
-[node name="Cuerpo_CasaExt" type="CSGBox3D" parent="Casa" unique_id=543441344]
-transform = Transform3D(0.91267926, 0, 0, 0, 2.0710912, 0, 0, 0, 1.0248224, 8.423355, 2.2105489, -17.445457)
-use_collision = true
-size = Vector3(6.061035, 2.9052734, 8)
-material = SubResource("mat_red_painted_siding")
-
-[node name="Cuerpo_CasaExt2" type="CSGBox3D" parent="Casa" unique_id=997294769]
-transform = Transform3D(0.91267926, 0, 0, 0, 2.0710912, 0, 0, 0, 0.6780562, 8.581448, 3.3504157, -17.66632)
-use_collision = true
-size = Vector3(6.4074707, 2.684143, 8.17688)
-material = SubResource("mat_red_painted_siding")
-
-[node name="Cuerpo_CasaExt3" type="CSGBox3D" parent="Casa" unique_id=1710399132]
-transform = Transform3D(0.91267926, 0, 0, 0, 2.0710912, 0, 0, 0, 0.6780562, 8.423355, 3.8343704, -17.593285)
-use_collision = true
-size = Vector3(6.061035, 3.088684, 2.4916077)
-material = SubResource("mat_red_painted_siding")
-
-[node name="BeamR" type="CSGBox3D" parent="Casa" unique_id=995787643]
-transform = Transform3D(0.91267926, 0, 0, 0, 1.1907146, 0, 0, 0, 1.0248224, 5.6095114, 2.3978872, -13.464778)
-size = Vector3(0.4088745, 3.0960999, 0.3816452)
-material = SubResource("mat_dark_oak_panels")
-
-[node name="BeamTop" type="CSGBox3D" parent="Casa" unique_id=253750494]
-transform = Transform3D(0.91267926, 0, 0, 0, -5.204777e-08, -1.1907146, 0, 1.0248221, -4.479641e-08, 5.6108627, 4.2778325, -17.503302)
-size = Vector3(0.4088745, 8.219093, 0.33164978)
-material = SubResource("mat_dark_oak_panels")
-
-[node name="BeamTop2" type="CSGBox3D" parent="Casa" unique_id=1289339353]
-transform = Transform3D(0.9126735, -0.0016568892, 0.003783834, 0.0032540841, 0.4647809, -1.0612094, -2.6207454e-07, 0.9133657, 0.5400204, 5.612392, 5.368454, -19.565638)
-size = Vector3(0.4088745, 4.6650887, 0.33164978)
-material = SubResource("mat_dark_oak_panels")
-
-[node name="BeamTop3" type="CSGBox3D" parent="Casa" unique_id=298010039]
-transform = Transform3D(0.91257274, -0.01531744, 0.0037738825, 0.0036158203, 0.4652419, 1.0609347, -0.0134676825, -0.913004, 0.54056007, 5.612392, 5.368454, -15.462149)
-size = Vector3(0.4088745, 4.6650887, 0.33164978)
-material = SubResource("mat_dark_oak_panels")
-
-[node name="BeamL" type="CSGBox3D" parent="Casa" unique_id=1789288089]
-transform = Transform3D(0.91267926, 0, 0, 0, 1.1907146, 0, 0, 0, 1.0248224, 5.6279845, 2.3978872, -21.548365)
-size = Vector3(0.4088745, 3.0960999, 0.33164978)
-material = SubResource("mat_dark_oak_panels")
-
-[node name="Window" type="CSGBox3D" parent="Casa" unique_id=1619127348]
-transform = Transform3D(0.068581, 0, 0, 0, 1.2434459, 0, 0, 0, 1.8137665, 5.624241, 2.389098, -15.751319)
-size = Vector3(1, 1, 1.256958)
-material = SubResource("StandardMaterial3D_l5ull")
-
-[node name="Door" parent="Casa" unique_id=852329833 instance=ExtResource("4_16fjv")]
-transform = Transform3D(0.1446184, 0, 0, 0, 2.3483996, 0, 0, 0, 1.2876477, 5.551943, 1.7603244, -19.532623)
-
-[node name="Techo" type="CSGPolygon3D" parent="Casa" unique_id=1571383473]
-transform = Transform3D(-3.822593e-09, -3.369807e-09, -0.925494, 0, -0.050288603, 1.055571e-07, -0.098195955, 1.6539782e-16, 4.542538e-08, 4.6379614, 5.104842, -17.551294)
-material_override = SubResource("StandardMaterial3D_yr1n6")
-polygon = PackedVector2Array(0, -50, 60, 10, 60, 20, 50, 20, 0, -30, -50, 20, -60, 20, -60, 10)
-depth = 8.2
-material = SubResource("StandardMaterial3D_yf5fn")
+[node name="Casa" parent="." instance=ExtResource("casa_finn")]
+position = Vector3(8.5, 0.5, -19.53)
+rotation = Vector3(0, -1.5707963, 0)
+scale = Vector3(1.1, 1.1, 1.1)
 
 [node name="Player" parent="." unique_id=820540263 instance=ExtResource("2_6eebf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.528346, 1.7339963, -19.55741)
@@ -302,6 +256,7 @@ visible = false
 [node name="Marker_Exit_World" parent="." unique_id=479959522 instance=ExtResource("26_worldtrans")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.40393, 1.1015129, 23.79941)
 escena_destino = "res://scenes/world/World_Town.tscn"
+requisito_encargo = &"encargo.troncos.entregado"
 offset_aparicion = Vector3(0, 0, 3)
 tamano_zona = Vector3(4, 3, 3)
 
@@ -2657,6 +2612,10 @@ lineas_rapidas = Array[String](["Dentro del cofre hay una espada corta de hierro
 sfx_iniciar = null
 es_objeto_interactuable = true
 pasar_input_al_padre = false
+orientar_jugador_al_hablar = false
+orientar_npc_al_jugador = false
+aviso_en_pantalla = true
+texto_indicador = "Abrir cofre"
 
 [node name="Rat" parent="." unique_id=993836924 instance=ExtResource("12_ckp8c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8463783, 10.900915, -2.9572194)
@@ -2692,11 +2651,6 @@ metadata/_custom_type_script = "uid://ojlc0i8sf3xn"
 [node name="Fire Mountain" parent="." unique_id=766062432 instance=ExtResource("20_o0dc1")]
 transform = Transform3D(0.0060874224, 0, 0, 0, 0.0040676347, 0, 0, 0, 0.0048463647, 7.5735207, 1.3360615, 35.981712)
 
-[node name="Jarrito" parent="." unique_id=1445069752 instance=ExtResource("23_pot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.340336, 0.49999908, 37.339073)
-radio_deteccion = 1.75
-distancia_perdida = 5.0
-
 [node name="Entrada_Casa" parent="." unique_id=1730042211 instance=ExtResource("26_worldtrans")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.15, 1.7, -19.53)
 escena_destino = "res://scenes/world/World_House.tscn"
@@ -2717,7 +2671,7 @@ transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 3, 0.515, -16)
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 2.35, 0.515, -15.45)
 
 [node name="wildflowers_03" parent="DecoracionEntorno" unique_id=1480375495 instance=ExtResource("decor_f")]
-transform = Transform3D(1.07, 0, 0, 0, 1.07, 0, 0, 0, 1.07, 3.2, 0.515, -14)
+transform = Transform3D(1.07, 0, 0, 0, 1.07, 0, 0, 0, 1.07, 4.25, 0.515, -13.5)
 
 [node name="grass_tuft_04" parent="DecoracionEntorno" unique_id=1864271250 instance=ExtResource("decor_g")]
 transform = Transform3D(1.07, 0, 0, 0, 1.07, 0, 0, 0, 1.07, 2.55, 0.515, -13.45)
@@ -2793,3 +2747,537 @@ transform = Transform3D(1.07, 0, 0, 0, 1.07, 0, 0, 0, 1.07, -7, 0.515, 21)
 
 [node name="wildflowers_28" parent="DecoracionEntorno" unique_id=1748312347 instance=ExtResource("decor_f")]
 transform = Transform3D(1.07, 0, 0, 0, 1.07, 0, 0, 0, 1.07, -7.65, 0.515, 21.55)
+
+[node name="AmbientacionViva" type="Node3D" parent="."]
+
+[node name="JardinCasa" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(1, 0.52, -14)
+extension = Vector2(7, 6)
+hojas = 12
+libelulas = 2
+aves = 0
+altura = 3.0
+semilla = 101
+velocidad = 0.75
+
+[node name="Sendero" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(8, 0.52, 10)
+extension = Vector2(8, 7)
+hojas = 10
+libelulas = 2
+aves = 1
+altura = 4.0
+semilla = 102
+velocidad = 0.75
+
+[node name="Arboleda" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(-18, 0.52, 22)
+extension = Vector2(9, 6)
+hojas = 14
+libelulas = 1
+aves = 1
+altura = 4.0
+semilla = 103
+velocidad = 0.75
+
+[node name="ArbustosVecindad" type="Node3D" parent="."]
+
+[node name="Arbusto01" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(2.5, 0.515, -14)
+scale = Vector3(0.58, 0.58, 0.58)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto01" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto02" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(12, 0.515, -23)
+scale = Vector3(0.68, 0.68, 0.68)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto02" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto03" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(-5, 0.515, -24)
+scale = Vector3(0.62, 0.62, 0.62)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto03" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto04" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(-5, 0.515, -9)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto04" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto05" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(5, 0.515, -2)
+scale = Vector3(0.58, 0.58, 0.58)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto05" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto06" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(-5, 0.515, 6)
+scale = Vector3(0.68, 0.68, 0.68)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto06" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto07" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(5, 0.515, 15)
+scale = Vector3(0.62, 0.62, 0.62)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto07" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto08" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(-16, 0.515, -19)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto08" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto09" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(-21, 0.515, -7)
+scale = Vector3(0.58, 0.58, 0.58)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto09" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto10" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(-38, 0.515, -15)
+scale = Vector3(0.68, 0.68, 0.68)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto10" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto11" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(-43, 0.515, -3)
+scale = Vector3(0.62, 0.62, 0.62)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto11" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto12" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(-36, 0.515, 10)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto12" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto13" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(-23, 0.515, 14)
+scale = Vector3(0.58, 0.58, 0.58)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto13" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto14" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(-20, 0.515, 20)
+scale = Vector3(0.68, 0.68, 0.68)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto14" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto15" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(-33, 0.515, 29)
+scale = Vector3(0.62, 0.62, 0.62)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto15" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto16" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(-26, 0.515, 36)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto16" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto17" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(-18, 0.515, 40)
+scale = Vector3(0.58, 0.58, 0.58)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto17" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto18" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(-6, 0.515, 34)
+scale = Vector3(0.68, 0.68, 0.68)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto18" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto19" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(1, 0.515, 29)
+scale = Vector3(0.62, 0.62, 0.62)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto19" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto20" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(18, 0.515, 31)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto20" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto21" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(21, 0.515, 17)
+scale = Vector3(0.58, 0.58, 0.58)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto21" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto22" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(31, 0.515, 13)
+scale = Vector3(0.68, 0.68, 0.68)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto22" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto23" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(42, 0.515, 22)
+scale = Vector3(0.62, 0.62, 0.62)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto23" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="Arbusto24" parent="ArbustosVecindad" instance=ExtResource("house_bush")]
+position = Vector3(43, 0.515, 43)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="Visual" parent="ArbustosVecindad/Arbusto24" index="0"]
+shaded = false
+modulate = Color(0.9, 0.94, 0.92, 1)
+
+[node name="PatioOeste" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(-14, 0.52, -12)
+extension = Vector2(9, 9)
+hojas = 14
+libelulas = 2
+aves = 1
+altura = 4.0
+semilla = 500
+velocidad = 0.75
+
+[node name="SenderoCentral" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(-4, 0.52, 2)
+extension = Vector2(10, 7)
+hojas = 14
+libelulas = 2
+aves = 1
+altura = 4.0
+semilla = 501
+velocidad = 0.75
+
+[node name="CruceSur" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(-5, 0.52, 29)
+extension = Vector2(10, 6)
+hojas = 14
+libelulas = 2
+aves = 1
+altura = 4.0
+semilla = 502
+velocidad = 0.75
+
+[node name="SalidaEste" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(28, 0.52, 30)
+extension = Vector2(12, 7)
+hojas = 14
+libelulas = 2
+aves = 1
+altura = 4.0
+semilla = 503
+velocidad = 0.75
+
+[node name="BordeOeste" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(-35, 0.52, 15)
+extension = Vector2(8, 10)
+hojas = 14
+libelulas = 2
+aves = 1
+altura = 4.0
+semilla = 504
+velocidad = 0.75
+
+[node name="MusicaZona" type="AudioStreamPlayer" parent="."]
+script = ExtResource("musica_zona_script")
+stream = ExtResource("musica_zona_stream")
+volume_db = -23.0
+bus = &"MusicWorld"
+
+[node name="VientoArboles" type="Node3D" parent="."]
+script = ExtResource("ambiente_sonoro")
+sonido = ExtResource("amb_sonido_0")
+volumen_db = -26.0
+
+[node name="AvesLejanas" type="Node3D" parent="."]
+script = ExtResource("ambiente_sonoro")
+sonido = ExtResource("amb_sonido_1")
+volumen_db = -25.0
+intervalo = Vector2(9, 19)
+
+[node name="EncargoTroncos" parent="." instance=ExtResource("encargo_troncos")]
+position = Vector3(31.34, 0.5, 35.34)
+
+[node name="DecoracionSendero" type="Node3D" parent="."]
+
+[node name="Borde_0_0" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(7.50, 0.515, 20.50)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_0_2" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(7.85, 0.515, 27.40)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_1_0" parent="DecoracionSendero" instance=ExtResource("decor_f")]
+position = Vector3(8.55, 0.515, 20.72)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_1_2" parent="DecoracionSendero" instance=ExtResource("decor_f")]
+position = Vector3(8.90, 0.515, 27.62)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_2_0" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(9.60, 0.515, 20.94)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_2_2" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(9.95, 0.515, 27.84)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_3_0" parent="DecoracionSendero" instance=ExtResource("decor_r")]
+position = Vector3(10.65, 0.515, 20.50)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Borde_3_2" parent="DecoracionSendero" instance=ExtResource("decor_r")]
+position = Vector3(11.00, 0.515, 27.40)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Borde_4_0" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(11.70, 0.515, 20.72)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_4_2" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(12.05, 0.515, 27.62)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_5_0" parent="DecoracionSendero" instance=ExtResource("decor_f")]
+position = Vector3(12.75, 0.515, 20.94)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_5_2" parent="DecoracionSendero" instance=ExtResource("decor_f")]
+position = Vector3(13.10, 0.515, 27.84)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_6_0" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(13.80, 0.515, 20.50)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_6_2" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(14.15, 0.515, 27.40)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_7_0" parent="DecoracionSendero" instance=ExtResource("decor_r")]
+position = Vector3(14.85, 0.515, 20.72)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Borde_7_2" parent="DecoracionSendero" instance=ExtResource("decor_r")]
+position = Vector3(15.20, 0.515, 27.62)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Borde_8_0" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(15.90, 0.515, 20.94)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_8_2" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(16.25, 0.515, 27.84)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_9_0" parent="DecoracionSendero" instance=ExtResource("decor_f")]
+position = Vector3(16.95, 0.515, 20.50)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_9_2" parent="DecoracionSendero" instance=ExtResource("decor_f")]
+position = Vector3(17.30, 0.515, 27.40)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_10_0" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(18.00, 0.515, 20.72)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_10_2" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(18.35, 0.515, 27.62)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_11_0" parent="DecoracionSendero" instance=ExtResource("decor_r")]
+position = Vector3(19.05, 0.515, 20.94)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Borde_11_2" parent="DecoracionSendero" instance=ExtResource("decor_r")]
+position = Vector3(19.40, 0.515, 27.84)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Borde_12_0" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(20.10, 0.515, 20.50)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_12_2" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(20.45, 0.515, 27.40)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_13_0" parent="DecoracionSendero" instance=ExtResource("decor_f")]
+position = Vector3(21.15, 0.515, 20.72)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_13_2" parent="DecoracionSendero" instance=ExtResource("decor_f")]
+position = Vector3(21.50, 0.515, 27.62)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_14_0" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(22.20, 0.515, 20.94)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_14_2" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(22.55, 0.515, 27.84)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_15_0" parent="DecoracionSendero" instance=ExtResource("decor_r")]
+position = Vector3(23.25, 0.515, 20.50)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Borde_15_2" parent="DecoracionSendero" instance=ExtResource("decor_r")]
+position = Vector3(23.60, 0.515, 27.40)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Borde_16_0" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(24.30, 0.515, 20.72)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Borde_16_2" parent="DecoracionSendero" instance=ExtResource("decor_g")]
+position = Vector3(24.65, 0.515, 27.62)
+scale = Vector3(0.65, 0.65, 0.65)
+
+
+
+[node name="CercadoLateral" type="StaticBody3D" parent="."]
+position = Vector3(10.75, 0.5, -13.85)
+
+[node name="Limite" type="CollisionShape3D" parent="CercadoLateral"]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("LimiteLateralCasa")
+
+[node name="PosteFrente0" type="CSGBox3D" parent="CercadoLateral"]
+position = Vector3(-5.45, 0.52, -2.83)
+size = Vector3(0.19, 1.04, 0.2)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="PosteFrente1" type="CSGBox3D" parent="CercadoLateral"]
+position = Vector3(-5.45, 0.52, -1.42)
+size = Vector3(0.19, 1.04, 0.2)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="PosteFrente2" type="CSGBox3D" parent="CercadoLateral"]
+position = Vector3(-5.45, 0.52, 0)
+size = Vector3(0.19, 1.04, 0.2)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="PosteFrente3" type="CSGBox3D" parent="CercadoLateral"]
+position = Vector3(-5.45, 0.52, 1.42)
+size = Vector3(0.19, 1.04, 0.2)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="PosteFrente4" type="CSGBox3D" parent="CercadoLateral"]
+position = Vector3(-5.45, 0.52, 2.83)
+size = Vector3(0.19, 1.04, 0.2)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="PosteLateral0" type="CSGBox3D" parent="CercadoLateral"]
+position = Vector3(-3.63, 0.52, 2.83)
+size = Vector3(0.2, 1.04, 0.19)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="PosteLateral1" type="CSGBox3D" parent="CercadoLateral"]
+position = Vector3(-1.82, 0.52, 2.83)
+size = Vector3(0.2, 1.04, 0.19)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="PosteLateral2" type="CSGBox3D" parent="CercadoLateral"]
+position = Vector3(0, 0.52, 2.83)
+size = Vector3(0.2, 1.04, 0.19)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="PosteLateral3" type="CSGBox3D" parent="CercadoLateral"]
+position = Vector3(1.82, 0.52, 2.83)
+size = Vector3(0.2, 1.04, 0.19)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="PosteLateral4" type="CSGBox3D" parent="CercadoLateral"]
+position = Vector3(3.63, 0.52, 2.83)
+size = Vector3(0.2, 1.04, 0.19)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="PosteLateral5" type="CSGBox3D" parent="CercadoLateral"]
+position = Vector3(5.45, 0.52, 2.83)
+size = Vector3(0.2, 1.04, 0.19)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="TravesanoFrente0" type="CSGBox3D" parent="CercadoLateral"]
+position = Vector3(-5.45, 0.35, 0)
+size = Vector3(0.12, 0.12, 5.68)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="TravesanoLateral0" type="CSGBox3D" parent="CercadoLateral"]
+position = Vector3(0, 0.35, 2.83)
+size = Vector3(10.9, 0.12, 0.12)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="TravesanoFrente1" type="CSGBox3D" parent="CercadoLateral"]
+position = Vector3(-5.45, 0.78, 0)
+size = Vector3(0.12, 0.12, 5.68)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="TravesanoLateral1" type="CSGBox3D" parent="CercadoLateral"]
+position = Vector3(0, 0.78, 2.83)
+size = Vector3(10.9, 0.12, 0.12)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="Matorral1" parent="CercadoLateral" instance=ExtResource("house_bush")]
+position = Vector3(-4.5, 0, 0.9)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Matorral2" parent="CercadoLateral" instance=ExtResource("house_bush")]
+position = Vector3(-2.7, 0, 1.8)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="Matorral3" parent="CercadoLateral" instance=ExtResource("house_bush")]
+position = Vector3(-1.5, 0, -0.2)
+scale = Vector3(0.93, 0.93, 0.93)
+
+[node name="Matorral4" parent="CercadoLateral" instance=ExtResource("house_bush")]
+position = Vector3(1.1, 0, 1.3)
+scale = Vector3(0.85, 0.85, 0.85)

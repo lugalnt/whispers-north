@@ -32,7 +32,7 @@ enum EstadoTurno { ESPERANDO, TURNO_JUGADOR, SELECCIONANDO_OBJETIVO, ACCION_EN_C
 @export var sonido_victoria: AudioStream = preload("res://assets/audio/sfx/snd_bell_bounce_short.wav")
 @export var sonido_derrota: AudioStream = preload("res://assets/audio/sfx/scream.mp3")
 @export var sonido_huida: AudioStream = preload("res://assets/audio/sfx/snd_dooropen.wav")
-@export var sonido_cursor: AudioStream = preload("res://assets/audio/sfx/snd_item.wav")
+@export var sonido_cursor: AudioStream = preload("res://assets/audio/acciones_rpg/Audio/menu_cursor.ogg")
 
 @export_group("Textos de la Interfaz (HUD)")
 ## Mensaje mostrado al arrancar la batalla en el banner superior.
@@ -72,7 +72,7 @@ enum EstadoTurno { ESPERANDO, TURNO_JUGADOR, SELECCIONANDO_OBJETIVO, ACCION_EN_C
 
 # Nodos de UI internos
 @onready var menu_acciones: Control = $UICanvas/MenuAcciones
-@onready var lista_botones: VBoxContainer = $UICanvas/MenuAcciones/VBox/VBoxBotones
+@onready var lista_botones: GridContainer = $UICanvas/MenuAcciones/VBox/VBoxBotones
 @onready var desc_accion_label: Label = $UICanvas/MenuAcciones/VBox/LabelDescripcion
 @onready var banner_turno: Label = $UICanvas/BannerTurno
 @onready var selector_objetivo: Control = $UICanvas/SelectorObjetivo
@@ -80,8 +80,15 @@ enum EstadoTurno { ESPERANDO, TURNO_JUGADOR, SELECCIONANDO_OBJETIVO, ACCION_EN_C
 @onready var hud_aliados: VBoxContainer = $UICanvas/HUD/Aliados
 @onready var hud_enemigos: VBoxContainer = $UICanvas/HUD/Enemigos
 @onready var panel_recompensas: PanelContainer = $UICanvas/PanelRecompensas
+@onready var nivel_resultado: Label = $UICanvas/PanelRecompensas/MarginContainer/VBox/Nivel
+@onready var barra_resultado: ProgressBar = $UICanvas/PanelRecompensas/MarginContainer/VBox/Experiencia
+@onready var falta_resultado: Label = $UICanvas/PanelRecompensas/MarginContainer/VBox/FaltaExp
 @onready var label_recompensas: Label = $UICanvas/PanelRecompensas/MarginContainer/VBox/LabelTexto
 @onready var reproductor_musica: AudioStreamPlayer = $MusicaPlayer
+
+@export var permitir_huida: bool = true
+var intentos_huida_fallidos: int = 0
+var azar_combate := RandomNumberGenerator.new()
 
 var aliados: Array[Battler] = []
 var enemigos: Array[Battler] = []
@@ -94,6 +101,11 @@ var _indice_objetivo: int = 0
 var _objetivos_validos: Array[Battler] = []
 
 var _opciones_menu: Array = []
+var _menu_objetos: bool = false
+var _menu_habilidades: bool = false
+var _battler_menu: Battler
+var _pagina_habilidades: int = 0
+var _pagina_objetos: int = 0
 var _botones_menu: Array[Button] = []
 var _indice_menu_accion: int = 0
 var _seleccion_menu_resultado = null
@@ -104,6 +116,8 @@ var _jugador_mundo_ref: Node = null
 var _jingle_reproducido: bool = false
 
 func _ready() -> void:
+	azar_combate.randomize()
+	_configurar_marcos_menu()
 	_crear_profundidad_y_sombras()
 	for visual in $Escenario/DecoracionNueva.find_children("*", "Sprite3D", true, false):
 		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
@@ -242,12 +256,24 @@ func inicializar(escenas_aliados: Array, escenas_enemigos: Array, jugador_mundo:
 					battler.stats.ataque = gs.stats.ataque
 					battler.stats.defensa = gs.stats.defensa
 					battler.stats.velocidad = gs.stats.velocidad
+					battler.stats.probabilidad_critico = gs.stats.probabilidad_critico
+					battler.stats.multiplicador_critico = gs.stats.multiplicador_critico
 				if not gs.nombre_jugador.is_empty():
 					battler.nombre = gs.nombre_jugador
 				if gs.hp_actual > 0:
 					battler.hp = clamp(gs.hp_actual, 1, battler.stats.max_hp)
 				else:
 					battler.hp = battler.stats.max_hp
+				var arma: InventoryItem = gs.obtener_equipo(InventoryItem.Ranura.ARMA)
+				if arma != null:
+					var ataque = preload("res://scripts/combat/acciones/accion_arma.gd").new()
+					ataque.configurar(arma)
+					battler.acciones = battler.acciones.duplicate()
+					if battler.acciones.is_empty(): battler.acciones.append(ataque)
+					else: battler.acciones[0] = ataque
+				battler.acciones = battler.acciones.duplicate()
+				if gs.tiene_progreso(&"habilidad.vision"):
+					_asegurar_accion_desbloqueada(battler, "res://scripts/combat/acciones/accion_analizar.gd")
 				# Cargar acciones desbloqueadas por NPCs o misiones
 				if gs.has_method("tiene_accion") and gs.tiene_accion("barrida_vortice"):
 					_asegurar_accion_desbloqueada(battler, "res://scripts/combat/acciones/accion_barrida_vortice.gd")
@@ -437,6 +463,7 @@ func comenzar_combate() -> void:
 		reproducir_sonido(jingle_inicio)
 		_jingle_reproducido = true
 	if musica_combate:
+		reproductor_musica.bus = &"MusicCombat"
 		reproductor_musica.stream = musica_combate
 		reproductor_musica.play()
 
@@ -467,7 +494,7 @@ func _bucle_de_turnos() -> void:
 				todos_los_battlers.append(e)
 
 		todos_los_battlers.sort_custom(func(a: Battler, b: Battler) -> bool:
-			return a.stats.velocidad > b.stats.velocidad
+			return prioridad_iniciativa(a, b)
 		)
 
 		for battler in todos_los_battlers:
@@ -476,6 +503,9 @@ func _bucle_de_turnos() -> void:
 			if _todos_muertos(enemigos) or _todos_muertos(aliados):
 				break
 
+			if battler.consumir_aturdimiento():
+				await mostrar_mensaje("%s está aturdido y pierde esta acción." % battler.nombre, 0.8)
+				continue
 			_battler_actual = battler
 
 			if battler.controlado_por_jugador:
@@ -486,13 +516,21 @@ func _bucle_de_turnos() -> void:
 			else:
 				await _procesar_turno_ia(battler)
 
+			battler.terminar_turno()
 			await esperar(0.3)
 
 # ---------------------------------------------------------------------------
 # Turno del Jugador
 # ---------------------------------------------------------------------------
 
+var tutorial_inicial := false
+var _tutorial_ataque_visto := false
+var _tutorial_bloqueo_visto := false
+
 func _procesar_turno_jugador(battler: Battler) -> bool:
+	if tutorial_inicial and not _tutorial_ataque_visto:
+		_tutorial_ataque_visto = true
+		await mostrar_mensaje("Elige Atacar. Pulsa el botón cuando el anillo alcance el centro dorado.", 4.0)
 	_estado = EstadoTurno.TURNO_JUGADOR
 	await mostrar_mensaje(formato_texto_turno % battler.nombre, 0.7)
 
@@ -506,8 +544,43 @@ func _procesar_turno_jugador(battler: Battler) -> bool:
 		var accion_o_huida = await _esperar_seleccion_menu()
 		if accion_o_huida is String and accion_o_huida == "huir":
 			menu_acciones.hide()
-			await _intentar_huida()
-			return false
+			if not permitir_huida:
+				await mostrar_mensaje("No puedes huir de este encuentro.", 0.7)
+				menu_acciones.show()
+				continue
+			var escapado: bool = await _intentar_huida()
+			return not escapado
+		elif accion_o_huida is InventoryItem:
+			menu_acciones.hide()
+			var seleccion := BattlerAction.new()
+			seleccion.objetivo = BattlerAction.Objetivo.ALIADO
+			var receptor: Battler = await _elegir_objetivo(seleccion)
+			if receptor != null:
+				var curacion: int = usar_consumible_combate(accion_o_huida.id, receptor)
+				if curacion > 0:
+					_estado = EstadoTurno.ACCION_EN_CURSO
+					mostrar_texto(receptor, "+%d HP" % curacion, Color.GREEN)
+					await mostrar_mensaje("%s recupera %d HP." % [receptor.nombre, curacion], 0.7)
+					decision_tomada = true
+					continue
+				await mostrar_mensaje("No se puede usar: salud completa u objeto no disponible.", 0.8)
+			_estado = EstadoTurno.TURNO_JUGADOR
+			_crear_menu_objetos()
+			menu_acciones.show()
+		elif accion_o_huida is String and accion_o_huida == "habilidades":
+			_pagina_habilidades = 0
+			_crear_menu_habilidades()
+		elif accion_o_huida is String and accion_o_huida == "mas_habilidades":
+			_pagina_habilidades += 1
+			_crear_menu_habilidades()
+		elif accion_o_huida is String and accion_o_huida == "objetos":
+			_pagina_objetos = 0
+			_crear_menu_objetos()
+		elif accion_o_huida is String and accion_o_huida == "siguiente":
+			_pagina_objetos += 1
+			_crear_menu_objetos()
+		elif accion_o_huida is String and accion_o_huida == "volver":
+			_crear_botones_acciones(battler)
 		elif accion_o_huida is BattlerAction:
 			_accion_seleccionada = accion_o_huida
 			if _accion_seleccionada.requiere_elegir_objetivo():
@@ -539,24 +612,100 @@ func _procesar_turno_jugador(battler: Battler) -> bool:
 	_estado = EstadoTurno.ESPERANDO
 	return true
 
+## Devuelve HP restaurados; una selección inválida no gasta objeto ni turno.
+func usar_consumible_combate(item_id: String, receptor: Battler) -> int:
+	var gs = _obtener_game_state()
+	if gs == null or not is_instance_valid(receptor) or receptor not in aliados:
+		return 0
+	if not receptor.esta_vivo() or receptor.hp >= receptor.stats.max_hp:
+		return 0
+	var item: InventoryItem = gs.inventario.obtener_item(item_id)
+	if item == null or not item.puede_usarse():
+		return 0
+	if not gs.inventario.quitar(item_id, 1):
+		return 0
+	var restaurado: int = receptor.curar(item.curacion_hp)
+	_sincronizar_estado_global()
+	return restaurado
+
+func _configurar_marcos_menu() -> void:
+	var tema: Theme = menu_acciones.theme.duplicate()
+	for estado in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var original: StyleBoxTexture = tema.get_stylebox(estado, "Button") as StyleBoxTexture
+		var estilo := preload("res://scripts/ui/marco_nordico.gd").crear(original.texture, 216, Vector2(40, 32), Vector2(44, 16))
+		estilo.modulate_color = original.modulate_color
+		tema.set_stylebox(estado, "Button", estilo)
+	menu_acciones.theme = tema
+	var panel: StyleBoxTexture = tema.get_stylebox("panel", "PanelContainer") as StyleBoxTexture
+	menu_acciones.add_theme_stylebox_override("panel", preload("res://scripts/ui/marco_nordico.gd").crear(panel.texture, 400, Vector2(78, 78), Vector2(64, 48)))
+	get_viewport().size_changed.connect(_ajustar_ancho_menu)
+	_ajustar_ancho_menu()
+
+func _ajustar_ancho_menu() -> void:
+	var ancho: float = minf(760.0, get_viewport().get_visible_rect().size.x - 48.0)
+	menu_acciones.offset_left = -ancho * 0.5
+	menu_acciones.offset_right = ancho * 0.5
+
 func _crear_botones_acciones(battler: Battler) -> void:
+	_menu_objetos = false
+	_menu_habilidades = false
+	_battler_menu = battler
+	_opciones_menu = ["atacar", "habilidades", "objetos", "huir"]
+	menu_acciones.get_node("VBox/LabelTitulo").text = texto_titulo_acciones
+	_renderizar_botones_menu()
+
+func _crear_menu_habilidades() -> void:
+	_menu_objetos = false
+	_menu_habilidades = true
+	_opciones_menu.clear()
+	var cantidad: int = maxi(0, _battler_menu.acciones.size() - 1)
+	var paginas: int = maxi(1, ceili(cantidad / 2.0))
+	_pagina_habilidades %= paginas
+	for i in range(1 + _pagina_habilidades * 2, mini(_battler_menu.acciones.size(), 3 + _pagina_habilidades * 2)):
+		_opciones_menu.append(_battler_menu.acciones[i])
+	if paginas > 1:
+		_opciones_menu.append("mas_habilidades")
+	_opciones_menu.append("volver")
+	menu_acciones.get_node("VBox/LabelTitulo").text = "HABILIDADES %d/%d" % [_pagina_habilidades + 1, paginas] if cantidad > 0 else "SIN HABILIDADES DESBLOQUEADAS"
+	_renderizar_botones_menu()
+
+func _crear_menu_objetos() -> void:
+	_menu_habilidades = false
+	_menu_objetos = true
+	_opciones_menu.clear()
+	var consumibles: Array[InventoryItem] = []
+	var gs = _obtener_game_state()
+	if gs != null:
+		for registro in gs.inventario.obtener_lista_items():
+			var item: InventoryItem = registro["item"]
+			if item.puede_usarse() and registro["cantidad"] > 0:
+				consumibles.append(item)
+	var paginas: int = maxi(1, ceili(consumibles.size() / 2.0))
+	_pagina_objetos = _pagina_objetos % paginas
+	for i in range(_pagina_objetos * 2, mini(consumibles.size(), _pagina_objetos * 2 + 2)):
+		_opciones_menu.append(consumibles[i])
+	if paginas > 1:
+		_opciones_menu.append("siguiente")
+	_opciones_menu.append("volver")
+	menu_acciones.get_node("VBox/LabelTitulo").text = "OBJETOS %d/%d" % [_pagina_objetos + 1, paginas] if not consumibles.is_empty() else "SIN CONSUMIBLES"
+	_renderizar_botones_menu()
+
+func _renderizar_botones_menu() -> void:
+	var submenu: bool = _menu_objetos or _menu_habilidades
+	menu_acciones.get_node("VBox/LabelTitulo").visible = submenu
+	menu_acciones.get_node("VBox/HSeparator").visible = submenu
+	desc_accion_label.visible = submenu
 	for c in lista_botones.get_children():
 		lista_botones.remove_child(c)
 		c.queue_free()
-
-	_opciones_menu.clear()
 	_botones_menu.clear()
-
-	# Acciones de combate del battler
-	for accion in battler.acciones:
-		_opciones_menu.append(accion)
-
-	# Opción Huir (requisito A3)
-	_opciones_menu.append("huir")
-
 	for i in range(_opciones_menu.size()):
 		var btn: Button = Button.new()
-		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		btn.custom_minimum_size.y = 64
+		btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		btn.add_theme_font_size_override("font_size", 16)
+		btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.mouse_filter = Control.MOUSE_FILTER_PASS
 		
@@ -571,6 +720,10 @@ func _crear_botones_acciones(battler: Battler) -> void:
 	_indice_menu_accion = 0
 	_actualizar_resaltado_menu()
 
+func _vecino_vertical_menu() -> int:
+	var vecino: int = _indice_menu_accion ^ 2
+	return vecino if vecino < _botones_menu.size() else _indice_menu_accion
+
 func _seleccionar_indice_menu(nuevo_indice: int, reproducir_sfx: bool = true) -> void:
 	if _botones_menu.is_empty():
 		return
@@ -584,14 +737,31 @@ func _actualizar_resaltado_menu() -> void:
 	for i in range(_botones_menu.size()):
 		var btn: Button = _botones_menu[i]
 		var opcion = _opciones_menu[i]
-		var nombre_base: String = opcion.nombre if opcion is BattlerAction else texto_opcion_huir
+		var nombre_base: String = ""
+		var descripcion: String = ""
+		if opcion is BattlerAction:
+			nombre_base = opcion.nombre
+			descripcion = opcion.descripcion
+			if opcion.get_script().resource_path == "res://scripts/combat/acciones/accion_analizar.gd":
+				var gs = _obtener_game_state()
+				for enemigo in enemigos:
+					var informe: String = str(gs.obtener_progreso(StringName("informe.enemigo."+str(enemigo.id_analisis)), ""))
+					if enemigo.esta_vivo() and not informe.is_empty():
+						descripcion = informe
+						break
+		elif opcion is InventoryItem:
+			nombre_base = "%s ×%d" % [opcion.nombre, _obtener_game_state().inventario.obtener_cantidad(opcion.id)]
+			descripcion = "Restaura hasta %d HP a un aliado vivo. Consume un turno. Cancelar no gasta objetos." % opcion.curacion_hp
+		else:
+			nombre_base = {"atacar": "Atacar", "habilidades": "Habilidades", "mas_habilidades": "Más habilidades", "huir": texto_opcion_huir, "objetos": "Objetos", "volver": "Volver", "siguiente": "Más objetos"}.get(opcion, "")
+			descripcion = texto_descripcion_huir if opcion == "huir" else "Confirmar selecciona. Cancelar vuelve sin gastar el turno."
+		if opcion is String and opcion == "huir":
+			nombre_base = "%s (%d%%)" % [texto_opcion_huir, roundi(probabilidad_huida() * 100)] if permitir_huida else "Huida bloqueada"
+			descripcion = "Si falla, consumes el turno. La probabilidad aumenta tras cada fallo." if permitir_huida else "No se puede huir de este encuentro."
 		if i == _indice_menu_accion:
 			btn.text = "▶  " + nombre_base
 			btn.add_theme_color_override("font_color", Color(1.0, 0.9, 0.3))
-			if opcion is BattlerAction:
-				desc_accion_label.text = opcion.descripcion
-			else:
-				desc_accion_label.text = texto_descripcion_huir
+			desc_accion_label.text = descripcion
 		else:
 			btn.text = "    " + nombre_base
 			btn.remove_theme_color_override("font_color")
@@ -601,7 +771,12 @@ func _confirmar_opcion_menu(indice: int) -> void:
 		return
 	if indice >= 0 and indice < _opciones_menu.size():
 		reproducir_sonido(sonido_cursor)
-		_seleccion_menu_resultado = _opciones_menu[indice]
+		var opcion = _opciones_menu[indice]
+		if opcion is String and opcion == "huir" and not permitir_huida: return
+		if opcion is String and opcion == "atacar":
+			if _battler_menu.acciones.is_empty(): return
+			opcion = _battler_menu.acciones[0]
+		_seleccion_menu_resultado = opcion
 
 func _esperar_seleccion_menu():
 	_seleccion_menu_resultado = null
@@ -717,20 +892,31 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _botones_menu.is_empty():
 			return
 
+		if (_menu_objetos or _menu_habilidades) and event.is_action_pressed("ui_cancel") and not event.is_echo():
+			get_viewport().set_input_as_handled()
+			_seleccion_menu_resultado = "volver"
+			return
 		# Navegación vertical: ui_up/ui_down o move_up/move_down (flechas, WASD, stick, d-pad)
 		if event.is_action_pressed("ui_up") or event.is_action_pressed("move_up"):
 			if not _debe_procesar_paso_menu_v(event):
 				return
 			get_viewport().set_input_as_handled()
-			var nuevo: int = (_indice_menu_accion - 1 + _botones_menu.size()) % _botones_menu.size()
+			var nuevo: int = _vecino_vertical_menu()
 			_seleccionar_indice_menu(nuevo, true)
 
 		elif event.is_action_pressed("ui_down") or event.is_action_pressed("move_down"):
 			if not _debe_procesar_paso_menu_v(event):
 				return
 			get_viewport().set_input_as_handled()
-			var nuevo: int = (_indice_menu_accion + 1) % _botones_menu.size()
+			var nuevo: int = _vecino_vertical_menu()
 			_seleccionar_indice_menu(nuevo, true)
+
+		elif event.is_action_pressed("ui_left") or event.is_action_pressed("move_left") or event.is_action_pressed("ui_right") or event.is_action_pressed("move_right"):
+			if not _debe_procesar_paso_menu_h(event): return
+			get_viewport().set_input_as_handled()
+			var vecino: int = _indice_menu_accion ^ 1
+			if vecino < _botones_menu.size():
+				_seleccionar_indice_menu(vecino, true)
 
 		# Confirmar: ui_accept o interact (Z, E, Enter, Espacio, Gamepad A)
 		elif event.is_action_pressed("ui_accept") or event.is_action_pressed("interact"):
@@ -803,6 +989,9 @@ func _actualizar_posicion_selector() -> void:
 # ---------------------------------------------------------------------------
 
 func _procesar_turno_ia(battler: Battler) -> void:
+	if tutorial_inicial and not _tutorial_bloqueo_visto:
+		_tutorial_bloqueo_visto = true
+		await mostrar_mensaje("Ahora bloquea al impacto. El destello dorado indica un bloqueo perfecto sin daño.", 4.0)
 	_estado = EstadoTurno.ACCION_EN_CURSO
 	await mostrar_mensaje("Turno de %s" % battler.nombre, 0.7)
 
@@ -829,27 +1018,33 @@ func _procesar_turno_ia(battler: Battler) -> void:
 # Huida y Resoluciones
 # ---------------------------------------------------------------------------
 
-func _intentar_huida() -> void:
+func _intentar_huida() -> bool:
+	if not permitir_huida:
+		return false
+	_estado = EstadoTurno.ACCION_EN_CURSO
+	if not resolver_huida():
+		await mostrar_mensaje("No logras escapar. Pierdes el turno.", 1.0)
+		_estado = EstadoTurno.ESPERANDO
+		return false
 	_estado = EstadoTurno.TERMINADO
 	_sincronizar_estado_global()
 	reproducir_sonido(sonido_huida)
-	await mostrar_mensaje(texto_huida, 1.2)
+	await _mostrar_progreso_final(ResultadoCombate.HUIDA)
 	combate_terminado.emit(ResultadoCombate.HUIDA)
+	return true
 
 func _finalizar_victoria() -> void:
 	_estado = EstadoTurno.TERMINADO
 	_sincronizar_estado_global()
 	var gs = _obtener_game_state()
-	if gs and exp_victoria > 0:
-		gs.agregar_exp(exp_victoria)
+	var tramos: Array[Vector3i] = []
+	if gs:
+		tramos = gs.agregar_exp(exp_victoria)
 	reproductor_musica.stop()
 	reproducir_sonido(sonido_victoria)
 	await mostrar_mensaje(texto_victoria, 1.0)
 	
-	# Mostrar recompensas configuradas
-	_aplicar_textos_hud()
-	panel_recompensas.show()
-	await esperar(2.0)
+	await _mostrar_progreso_final(ResultadoCombate.VICTORIA, tramos)
 	combate_terminado.emit(ResultadoCombate.VICTORIA)
 
 func _finalizar_derrota() -> void:
@@ -857,8 +1052,48 @@ func _finalizar_derrota() -> void:
 	_sincronizar_estado_global()
 	reproductor_musica.stop()
 	reproducir_sonido(sonido_derrota)
-	await mostrar_mensaje(texto_derrota, 1.5)
+	await _mostrar_progreso_final(ResultadoCombate.DERROTA)
 	combate_terminado.emit(ResultadoCombate.DERROTA)
+
+func _mostrar_progreso_final(resultado: ResultadoCombate, tramos: Array[Vector3i] = []) -> void:
+	var gs = _obtener_game_state()
+	if gs == null:
+		return
+	var victoria := resultado == ResultadoCombate.VICTORIA
+	var ganancia := maxi(exp_victoria, 0) if victoria else 0
+	if tramos.is_empty():
+		tramos.append(Vector3i(gs.nivel, gs.exp_actual, gs.exp_para_siguiente_nivel))
+	_aplicar_textos_hud()
+	if victoria:
+		# El total numérico se muestra junto al nivel, incluso con recompensas personalizadas.
+		var lineas := PackedStringArray()
+		for linea in texto_recompensas.split("\n", false):
+			var resumen := linea.strip_edges()
+			if resumen.ends_with(" EXP") and resumen.trim_suffix(" EXP").is_valid_int():
+				continue
+			lineas.append(linea)
+		label_recompensas.text = "\n".join(lineas)
+	else:
+		panel_recompensas.get_node("MarginContainer/VBox/LabelTitulo").text = texto_huida if resultado == ResultadoCombate.HUIDA else texto_derrota
+	label_recompensas.visible = victoria and not label_recompensas.text.is_empty()
+	panel_recompensas.show()
+	for i in tramos.size():
+		var tramo := tramos[i]
+		var destino: int = gs.exp_actual if i == tramos.size() - 1 else tramo.z
+		var encabezado := "¡Nivel %d alcanzado!" % tramo.x if i > 0 else "Nivel %d" % tramo.x
+		nivel_resultado.text = "%s   ·   +%d EXP" % [encabezado, ganancia]
+		barra_resultado.max_value = tramo.z
+		_actualizar_progreso_visible(tramo.y, tramo.x)
+		if destino > tramo.y:
+			var animacion := create_tween()
+			animacion.tween_method(_actualizar_progreso_visible.bind(tramo.x), float(tramo.y), float(destino), 0.65)
+			await animacion.finished
+	await esperar(1.6 if resultado == ResultadoCombate.HUIDA else 1.8)
+
+func _actualizar_progreso_visible(cantidad: float, nivel: int) -> void:
+	barra_resultado.value = cantidad
+	var falta := int(barra_resultado.max_value) - roundi(cantidad)
+	falta_resultado.text = "Faltan %d EXP para el nivel %d" % [falta, nivel + 1]
 
 # ---------------------------------------------------------------------------
 # Utilidades para las acciones
@@ -876,13 +1111,13 @@ func esperar(segundos: float) -> void:
 	await get_tree().create_timer(segundos).timeout
 
 func reproducir_sonido(stream: AudioStream) -> void:
-	if stream == null or not is_inside_tree():
-		return
-	var player: AudioStreamPlayer = AudioStreamPlayer.new()
-	player.stream = stream
-	add_child(player)
-	player.finished.connect(player.queue_free)
-	player.play()
+	if not is_inside_tree() or stream == null: return
+	var prioridad := 2
+	if stream in [sonido_victoria, sonido_derrota, sonido_huida, jingle_inicio] or "bloqueo" in stream.resource_path:
+		prioridad = 3
+	var p: AudioStreamPlayer = get_node("/root/DirectorAudio").reproducir(stream,prioridad,0.0,"",0.06,self)
+	if p != null and stream == sonido_victoria:
+		p.bus = &"MusicCombat"
 
 ## Muestra un número flotante de daño o curación
 func mostrar_numero(battler: Battler, cantidad: int, critico: bool = false) -> void:
@@ -1040,6 +1275,37 @@ func _crear_panel_hud(battler: Battler, color_borde: Color) -> Control:
 	lbl_hp.text = formato_hp % [battler.hp, battler.stats.max_hp]
 	lbl_hp.add_theme_font_size_override("font_size", 13)
 	vbox.add_child(lbl_hp)
+	var barra_stun := ProgressBar.new()
+	barra_stun.name = "BarraStun"
+	barra_stun.max_value = 100.0
+	barra_stun.show_percentage = false
+	barra_stun.custom_minimum_size = Vector2(160, 18)
+	barra_stun.add_theme_stylebox_override("background", bg_box.duplicate())
+	var relleno_stun: StyleBoxFlat = fill_box.duplicate()
+	relleno_stun.bg_color = Color(0.47, 0.27, 0.72)
+	barra_stun.add_theme_stylebox_override("fill", relleno_stun)
+	vbox.add_child(barra_stun)
+	var estado := Label.new()
+	estado.name = "Estado"
+	estado.add_theme_font_size_override("font_size", 10)
+	estado.add_theme_color_override("font_outline_color", Color.BLACK)
+	estado.add_theme_constant_override("outline_size", 2)
+	estado.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	estado.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	barra_stun.add_child(estado)
+	estado.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var actualizar: Callable = func() -> void:
+		barra_stun.value = 100.0 * battler.aturdimiento / maxi(1, battler.umbral_aturdimiento)
+		var sufijo := " · Aturdido" if battler.aturdido else (" · Inmune" if battler.inmunidad_aturdimiento > 0 else "")
+		estado.text = "Stun %d%%%s" % [roundi(barra_stun.value), sufijo]
+		if not battler.esta_vivo():
+			barra_stun.value = 0
+			estado.text = "Stun 0% · Derrotado"
+	actualizar.call()
+	battler.estado_cambiado.connect(actualizar)
+	estado.tree_exiting.connect(func() -> void:
+		if is_instance_valid(battler) and battler.estado_cambiado.is_connected(actualizar):
+			battler.estado_cambiado.disconnect(actualizar))
 
 	_paneles_hud[battler] = {
 		"pbar": pbar,
@@ -1174,3 +1440,49 @@ func _crear_profundidad_y_sombras() -> void:
 		sombra.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		prop.add_child(sombra)
 		sombra.position.y = 0.018 - prop.position.y / absf(prop.scale.y)
+
+## Desempate estable: aliados primero y luego orden de formación.
+func prioridad_iniciativa(a: Battler, b: Battler) -> bool:
+	if a.stats.velocidad != b.stats.velocidad:
+		return a.stats.velocidad > b.stats.velocidad
+	if a.bando != b.bando:
+		return a.bando == Battler.Bando.ALIADO
+	var grupo: Array[Battler] = aliados if a.bando == Battler.Bando.ALIADO else enemigos
+	return grupo.find(a) < grupo.find(b)
+
+func probabilidad_huida() -> float:
+	if not permitir_huida: return 0.0
+	var rapida_aliada := 0
+	var rapida_enemiga := 0
+	for a in aliados:
+		if a.esta_vivo(): rapida_aliada = maxi(rapida_aliada, a.stats.velocidad)
+	for e in enemigos:
+		if e.esta_vivo(): rapida_enemiga = maxi(rapida_enemiga, e.stats.velocidad)
+	return clampf(0.5 + (rapida_aliada - rapida_enemiga) * 0.025 + intentos_huida_fallidos * 0.15, 0.25, 0.95)
+
+func resolver_huida() -> bool:
+	if not permitir_huida: return false
+	if azar_combate.randf() < probabilidad_huida(): return true
+	intentos_huida_fallidos += 1
+	return false
+
+## Crítico antes de bloqueo; autodaño usa recibir_danio directamente.
+func aplicar_impacto(origen: Battler, victima: Battler, base: int, puntos_stun: int = 0, qte: bool = false, bloqueado: bool = false, perfecto: bool = false) -> Dictionary:
+	if not victima.esta_vivo() or base <= 0:
+		return {"danio": 0, "critico": false}
+	var critico: bool = azar_combate.randf() < origen.stats.probabilidad_critico
+	var danio: int = maxi(1, roundi(base * origen.stats.multiplicador_critico)) if critico else base
+	if perfecto:
+		danio = 0
+		bloqueado = true
+		critico = false
+	elif bloqueado: danio = maxi(1, roundi(danio * 0.35))
+	danio = victima.recibir_danio(danio)
+	mostrar_numero(victima, danio, critico)
+	var aturdido_ahora: bool = not bloqueado and victima.acumular_aturdimiento(puntos_stun)
+	if aturdido_ahora:
+		mostrar_texto(victima, "¡Crítico y aturdido!" if critico else "¡Aturdido!", Color(0.8, 0.65, 1.0))
+	elif critico and not bloqueado:
+		mostrar_texto(victima, "¡Crítico!", Color.GOLD)
+	if not victima.esta_vivo(): victima.estado_cambiado.emit()
+	return {"danio": danio, "critico": critico}

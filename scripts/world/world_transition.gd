@@ -8,6 +8,10 @@ extends Area3D
 
 signal transicion_iniciada(escena_destino: String)
 
+@export var requisito_encargo: StringName = &""
+@export_multiline var mensaje_bloqueo: String = "Debería completar el encargo de papá antes de ir al pueblo."
+var _pensamiento: InteraccionDialogo
+
 @export_group("Destino")
 ## Ruta del archivo de escena (.tscn) al que viajará el jugador
 @export_file("*.tscn") var escena_destino: String = ""
@@ -157,12 +161,23 @@ func _on_body_entered(body: Node3D) -> void:
 	if not es_jugador:
 		return
 	
-	_iniciar_transicion(body)
+	_iniciar_transicion.call_deferred(body)
 
 func _iniciar_transicion(jugador: Node3D) -> void:
 	if _transicionando or not is_instance_valid(jugador):
 		return
 	if "is_interacting" in jugador and jugador.is_interacting:
+		return
+	if not puede_cruzar():
+		if _pensamiento == null:
+			_pensamiento = InteraccionDialogo.new()
+			_pensamiento.nombre_hablante = "Finn (pensamiento)"
+			_pensamiento.mostrar_indicador = false
+			_pensamiento.sfx_iniciar = null
+			_pensamiento.orientar_npc_al_jugador = false
+			add_child(_pensamiento)
+			_pensamiento.cambiar_lineas_rapidas([mensaje_bloqueo])
+		_pensamiento.iniciar_dialogo(jugador)
 		return
 	var coordinador: Node = get_node_or_null("/root/CoordinadorEncuentros")
 	if coordinador != null and not coordinador.bloquear_actividad(self):
@@ -266,4 +281,10 @@ func _obtener_game_state():
 	# Autoload GameState (acceso por nodo para compatibilidad con scripts headless)
 	var ml := Engine.get_main_loop() as SceneTree
 	return ml.root.get_node_or_null("GameState") if ml else null
+
+
+func puede_cruzar() -> bool:
+	var gs = _obtener_game_state()
+	return requisito_encargo == &"" or (gs != null and gs.tiene_progreso(requisito_encargo))
+
 

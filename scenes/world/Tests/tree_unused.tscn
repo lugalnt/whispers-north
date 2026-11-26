@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/world/musica_zona.gd" id="musica_zona_script"]
+
 [ext_resource type="Script" path="res://scripts/world/tree_unused_zone.gd" id="1_zone"]
 [ext_resource type="PackedScene" path="res://scenes/player/player_32.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/world/Entities/WorldTransition.tscn" id="3_trans"]
@@ -226,6 +228,8 @@ current = true
 fov = 44.0
 
 [node name="AudioEnv" type="AudioStreamPlayer" parent="."]
+script = ExtResource("musica_zona_script")
+bus = &"MusicWorld"
 stream = ExtResource("10_music")
 volume_db = -3.0
 autoplay = true

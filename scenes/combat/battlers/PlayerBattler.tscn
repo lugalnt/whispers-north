@@ -5,9 +5,9 @@
 [ext_resource type="Script" uid="uid://dkh872n1t181d" path="res://scripts/combat/acciones/accion_golpe.gd" id="3_golpe"]
 [ext_resource type="Script" uid="uid://cb14ax1ksjqb8" path="res://scripts/combat/battler_action.gd" id="3_mmx4l"]
 [ext_resource type="AudioStream" uid="uid://5jv27887xvb2" path="res://assets/audio/sfx/snd_bell_bounce_short.wav" id="5_nbaxn"]
-[ext_resource type="AudioStream" uid="uid://cgbmhrm40vkpi" path="res://assets/audio/sfx/snd_doorclose.wav" id="6_xrtao"]
-[ext_resource type="AudioStream" uid="uid://bv0xdi6738j5u" path="res://assets/audio/sfx/snd_punchmed_bc.wav" id="7_ufsl7"]
-[ext_resource type="AudioStream" uid="uid://bbgo0sj1onj67" path="res://assets/audio/sfx/snd_punchheavythunder.wav" id="8_7aayp"]
+[ext_resource type="AudioStream" path="res://assets/audio/impactos_fisicos/Audio/golpe_puno.ogg" id="6_xrtao"]
+[ext_resource type="AudioStream" path="res://assets/audio/impactos_fisicos/Audio/golpe_puno.ogg" id="7_ufsl7"]
+[ext_resource type="AudioStream" path="res://assets/audio/impactos_fisicos/Audio/golpe_pesado.ogg" id="8_7aayp"]
 [ext_resource type="AudioStream" uid="uid://cm4wc0v30s3ax" path="res://assets/audio/sfx/snd_cardrive_bc.wav" id="9_mysnp"]
 
 [sub_resource type="Resource" id="Resource_player_stats"]

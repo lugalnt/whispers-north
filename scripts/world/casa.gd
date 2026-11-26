@@ -3,6 +3,7 @@ extends "res://scripts/world/zona_mundo.gd"
 @onready var diario: InteraccionDialogo = $Cuarto/Diario/InteraccionDialogo
 @onready var padre: InteraccionDialogo = $PlantaBaja/Erland/InteraccionDialogo
 @onready var pista: Label = $Ayuda/Margen/Texto
+const ENCARGO = preload("res://scripts/world/encargo_troncos.gd")
 var _usa_mando := false
 
 func _ready() -> void:
@@ -14,8 +15,7 @@ func _ready() -> void:
 	if GameState.tiene_progreso(GameState.PROGRESO_TUTORIAL_DIARIO):
 		diario.desactivar()
 		pista.hide()
-	if GameState.tiene_progreso(GameState.PROGRESO_CHARLA_PROGENITOR):
-		padre.cambiar_lineas_rapidas(["Abrígate bien. Estaré aquí si necesitas volver a casa."])
+	_actualizar_encargo()
 
 func _input(event: InputEvent) -> void:
 	preload("res://scripts/ui/input_hints.gd").registrar(event)
@@ -71,7 +71,11 @@ func _terminar_charla() -> void:
 		return
 	GameState.reclamar_unico(GameState.PROGRESO_CHARLA_PROGENITOR)
 	_liberar_referencias_dialogo(padre)
-	padre.cambiar_lineas_rapidas(["Abrígate bien. Estaré aquí si necesitas volver a casa."])
+	if GameState.tiene_progreso(ENCARGO.RECOGIDO):
+		GameState.reclamar_unico(ENCARGO.ENTREGADO)
+	else:
+		GameState.reclamar_unico(ENCARGO.RECIBIDO)
+	_actualizar_encargo()
 
 ## El addon inyecta el propio recurso en cada línea leída; romper ese ciclo
 ## únicamente en los recursos rápidos privados de esta casa, al terminar.
@@ -96,4 +100,14 @@ func _configurar_ayuda() -> void:
 	_ajustar_ayuda()
 
 func _ajustar_ayuda() -> void:
-	$Ayuda/Margen.offset_right = minf(590, get_viewport().get_visible_rect().size.x - 24)
+	$Ayuda/Margen.offset_right = minf(410, get_viewport().get_visible_rect().size.x - 18)
+
+func _actualizar_encargo() -> void:
+	if GameState.tiene_progreso(ENCARGO.ENTREGADO):
+		padre.cambiar_lineas_rapidas(["Gracias por los troncos, Finn. Con esto tendremos la casa caliente. Abrígate bien si vuelves a salir."])
+	elif GameState.tiene_progreso(ENCARGO.RECOGIDO):
+		padre.cambiar_lineas_rapidas(["¡Ya trajiste los troncos! Déjalos aquí, Finn. Muchas gracias."])
+	elif GameState.tiene_progreso(ENCARGO.RECIBIDO):
+		padre.cambiar_lineas_rapidas(["Los troncos están en el claro al final del sendero que rodea la roca grande. Vuelve conmigo cuando los tengas."])
+	else:
+		padre.cambiar_lineas_rapidas(["Finn, ¿puedes traer los troncos que dejé en el claro? Sigue el sendero que rodea la roca grande hasta el final.","Oí un ruido entre la leña esta mañana. Ten cuidado por allí, ¿sí?"])

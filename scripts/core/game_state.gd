@@ -21,6 +21,8 @@ var exp_para_siguiente_nivel: int = 50
 
 # Estadísticas base del jugador
 var stats: BattlerStats
+var stats_base: BattlerStats
+var equipo: Dictionary = {InventoryItem.Ranura.ARMA: "", InventoryItem.Ranura.ARMADURA: ""}
 var hp_actual: int = 15
 
 # Estado del acompañante
@@ -113,6 +115,8 @@ func nueva_partida() -> void:
 	nivel = 1
 	exp_actual = 0
 	exp_para_siguiente_nivel = EXP_INICIAL_SIGUIENTE_NIVEL
+	equipo = {InventoryItem.Ranura.ARMA: "", InventoryItem.Ranura.ARMADURA: ""}
+	stats_base = null
 	stats = null
 	_inicializar_stats()
 	tiene_rata = false
@@ -176,7 +180,7 @@ func _ready() -> void:
 	_rng_evento_arbol.randomize()
 	_inicializar_stats()
 	_cargar_items_iniciales()
-	inventario.inventario_actualizado.connect(func(): inventario_modificado.emit())
+	inventario.inventario_actualizado.connect(_al_modificar_inventario)
 
 func _inicializar_stats() -> void:
 	if stats != null:
@@ -191,6 +195,7 @@ func _inicializar_stats() -> void:
 		stats.ataque = 2
 		stats.defensa = 1
 		stats.velocidad = 12
+	stats_base = stats.duplicate()
 	hp_actual = stats.max_hp
 	if temp_battler:
 		temp_battler.queue_free()
@@ -230,9 +235,11 @@ func agregar_item(item_o_id, cantidad: int = 1) -> int:
 	return 0
 
 ## Suma experiencia y sube de nivel si corresponde
-func agregar_exp(cantidad: int) -> void:
+func agregar_exp(cantidad: int) -> Array[Vector3i]:
+	# Punto de partida de cada barra recorrida (nivel, experiencia inicial, umbral).
+	var tramos: Array[Vector3i] = [Vector3i(nivel, exp_actual, exp_para_siguiente_nivel)]
 	if cantidad <= 0:
-		return
+		return tramos
 	exp_actual += cantidad
 	exp_ganada.emit(cantidad)
 	
@@ -242,19 +249,23 @@ func agregar_exp(cantidad: int) -> void:
 		exp_para_siguiente_nivel = int(exp_para_siguiente_nivel * 1.5)
 		# Incrementos por nivel
 		if stats:
-			stats.max_hp += 2
-			stats.ataque += 1
-			stats.defensa += 1
+			stats_base.max_hp += 2
+			stats_base.ataque += 1
+			stats_base.defensa += 1
+			_recalcular_equipo()
 			hp_actual = clamp(hp_actual + 2, 1, stats.max_hp)
+		tramos.append(Vector3i(nivel, 0, exp_para_siguiente_nivel))
 		nivel_subido.emit(nivel)
 	
 	stats_modificadas.emit()
+	return tramos
 
 ## Aumenta el ataque base del jugador y notifica a la interfaz
 func aumentar_ataque(cantidad: int = 1) -> void:
 	if stats == null:
 		_inicializar_stats()
-	stats.ataque += cantidad
+	stats_base.ataque += cantidad
+	_recalcular_equipo()
 	stats_modificadas.emit()
 
 ## Actualiza la salud actual tras un combate o evento
@@ -348,3 +359,67 @@ func registrar_evento_arbol() -> bool:
 	else:
 		agregar_item("huevo", 1)
 	return true
+
+func _al_modificar_inventario() -> void:
+	# Si se retira la última unidad, no queda una referencia equipada huérfana.
+	var cambio := false
+	for ranura in equipo:
+		if equipo[ranura] != "" and inventario.obtener_cantidad(equipo[ranura]) <= 0:
+			equipo[ranura] = ""
+			cambio = true
+	if cambio:
+		_recalcular_equipo()
+	inventario_modificado.emit()
+
+func obtener_equipo(ranura: int) -> InventoryItem:
+	return inventario.obtener_item(equipo.get(ranura, ""))
+
+func esta_equipado(id_item: String) -> bool:
+	return not id_item.is_empty() and id_item in equipo.values()
+
+func puede_cambiar_equipo() -> bool:
+	var coordinador := get_node_or_null("/root/CoordinadorEncuentros")
+	return coordinador == null or not coordinador.ocupado()
+
+func equipar(id_item: String) -> bool:
+	var item: InventoryItem = inventario.obtener_item(id_item)
+	if not puede_cambiar_equipo() or item == null or not item.es_equipable() or inventario.obtener_cantidad(id_item) <= 0:
+		return false
+	equipo[item.ranura] = id_item
+	_recalcular_equipo()
+	inventario_modificado.emit()
+	return true
+
+func desequipar(ranura: int) -> bool:
+	if not puede_cambiar_equipo() or not equipo.has(ranura) or equipo[ranura] == "":
+		return false
+	equipo[ranura] = ""
+	_recalcular_equipo()
+	inventario_modificado.emit()
+	return true
+
+func comparar_equipo(item: InventoryItem) -> Vector3i:
+	var anterior: InventoryItem = obtener_equipo(item.ranura)
+	var bono := Vector3i(item.bonus_ataque, item.bonus_defensa, item.bonus_velocidad)
+	if anterior:
+		bono -= Vector3i(anterior.bonus_ataque, anterior.bonus_defensa, anterior.bonus_velocidad)
+	return Vector3i(maxi(0, stats.ataque + bono.x) - stats.ataque, maxi(0, stats.defensa + bono.y) - stats.defensa, maxi(1, stats.velocidad + bono.z) - stats.velocidad)
+
+func _recalcular_equipo() -> void:
+	if stats_base == null: return
+	stats.max_hp = stats_base.max_hp
+	stats.ataque = stats_base.ataque
+	stats.defensa = stats_base.defensa
+	stats.velocidad = stats_base.velocidad
+	stats.probabilidad_critico = stats_base.probabilidad_critico
+	stats.multiplicador_critico = stats_base.multiplicador_critico
+	for ranura in equipo:
+		var item: InventoryItem = obtener_equipo(ranura)
+		if item:
+			stats.ataque += item.bonus_ataque
+			stats.defensa += item.bonus_defensa
+			stats.velocidad += item.bonus_velocidad
+	stats.ataque = maxi(0, stats.ataque)
+	stats.defensa = maxi(0, stats.defensa)
+	stats.velocidad = maxi(1, stats.velocidad)
+	stats_modificadas.emit()

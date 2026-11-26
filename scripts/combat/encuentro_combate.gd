@@ -30,6 +30,8 @@ const PotBattlerScene = preload("res://scenes/combat/battlers/PotBattler.tscn")
 @export_group("Estado del Encuentro")
 ## Si es false, el encuentro está inactivo y no se disparará el combate.
 @export var activo: bool = true
+@export var permitir_huida: bool = true
+@export var tutorial_inicial: bool = false
 
 @export_group("Combatientes")
 ## Lista de escenas de battlers enemigos a instanciar en este combate.
@@ -44,6 +46,8 @@ const PotBattlerScene = preload("res://scenes/combat/battlers/PotBattler.tscn")
 @export var musica_combate: AudioStream
 ## Textura de fondo (2D/3D) para el escenario de la arena (opcional).
 @export var textura_fondo: Texture2D
+@export_enum("auto", "bosque", "cueva", "ruinas", "pueblo", "casa") var entorno_arena := "auto"
+@export var escenario_personalizado: PackedScene
 ## Altura Y a la que se instancia la arena en el mundo para aislarla del terreno.
 @export var altura_aislamiento: float = 200.0
 
@@ -186,6 +190,10 @@ func _ejecutar_encuentro(sesion: Sesion, nodo_a_ocultar: Node) -> void:
 	arena.auto_iniciar_si_esta_vacio = false
 	sesion.mundo.add_child(arena)
 	arena.global_position = Vector3(0.0, altura_aislamiento, 0.0)
+	var entorno := entorno_arena
+	if entorno == "auto":
+		entorno = str(sesion.mundo.get_meta("entorno_combate", "bosque"))
+	preload("res://scripts/combat/entorno_arena.gd").aplicar(arena, entorno, escenario_personalizado)
 	var jingle: AudioStream = jingle_inicio if jingle_inicio else arena.jingle_inicio
 	if jingle != null:
 		sesion.recursos.append(_reproducir_audio(jingle))
@@ -219,6 +227,8 @@ func _ejecutar_encuentro(sesion: Sesion, nodo_a_ocultar: Node) -> void:
 	arena.aplicar_configuracion_encuentro(musica_combate, textura_fondo, texto_recompensas,
 		exp_recompensa, jingle, texto_inicio_combate, texto_victoria, texto_derrota,
 		texto_huida, texto_titulo_recompensas)
+	arena.permitir_huida = permitir_huida
+	arena.tutorial_inicial = tutorial_inicial
 	arena.inicializar(lista_aliados, lista_enemigos, sesion.jugador)
 	var revelar: Tween = create_tween()
 	revelar.tween_property(cortina, "modulate:a", 0.0, 0.2)
@@ -290,14 +300,8 @@ func _obtener_jugador() -> CharacterBody3D:
 
 ## Reproduce un SFX o jingle de forma global e independiente
 func _reproducir_audio(stream: AudioStream) -> AudioStreamPlayer:
-	if stream == null or not is_inside_tree():
-		return null
-	var player: AudioStreamPlayer = AudioStreamPlayer.new()
-	player.stream = stream
-	get_tree().root.add_child(player)
-	player.finished.connect(player.queue_free)
-	player.play()
-	return player
+	if not is_inside_tree(): return null
+	return get_node("/root/DirectorAudio").reproducir(stream,3)
 
 func _obtener_game_state():
 	# Autoload GameState (acceso por nodo para compatibilidad con scripts headless)
@@ -318,4 +322,3 @@ func _entregar_recompensas() -> void:
 		if drop:
 			var cant: int = pool_recompensas.elegir_cantidad(drop)
 			gs.agregar_item(drop, cant)
-

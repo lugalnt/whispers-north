@@ -9,3 +9,8 @@ descripcion = "Hacha de hierro con mango de madera, marcada por años de trabajo
 icono = ExtResource("2")
 categoria = 0
 curacion_hp = 0
+
+ranura = 1
+familia_arma = 1
+bonus_ataque = 3
+bonus_velocidad = -1

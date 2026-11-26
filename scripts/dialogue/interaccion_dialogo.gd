@@ -50,6 +50,8 @@ static var _interactuables_en_rango: Array[InteraccionDialogo] = []
 
 @export_group("Indicador Visual Flotante (Prompt 3D)")
 ## Muestra una etiqueta 3D animada al aproximarse el jugador.
+@export_range(16, 64) var tamano_indicador: int = 22
+@export var aviso_en_pantalla := false
 @export var mostrar_indicador: bool = true
 ## Texto que se muestra en el indicador flotante (ej: "[E] Hablar", "[E] Examinar", "[E] Leer").
 @export var texto_indicador: String = "[E] Hablar"
@@ -64,7 +66,7 @@ static var _interactuables_en_rango: Array[InteraccionDialogo] = []
 
 @export_group("Audio")
 ## Sonido reproducido al presionar interactuar o iniciar el diálogo.
-@export var sfx_iniciar: AudioStream = preload("res://assets/audio/sfx/snd_mysterygo.wav")
+@export var sfx_iniciar: AudioStream = preload("res://assets/audio/acciones_rpg/Audio/menu_cursor.ogg")
 ## Sonido de escritura / murmullo de voz para este hablante (opcional).
 @export var sfx_voz_hablante: AudioStream = null
 
@@ -108,7 +110,10 @@ func _ready() -> void:
 	monitorable = false
 	
 	_asegurar_forma_colision()
-	_crear_indicador_flotante()
+	if aviso_en_pantalla:
+		add_to_group("aviso_interaccion")
+	else:
+		_crear_indicador_flotante()
 	
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
@@ -324,6 +329,15 @@ func _asegurar_forma_colision() -> void:
 	col.shape = esfera
 	add_child(col)
 
+func aviso_para(jugador: Node3D) -> String:
+	if not mostrar_indicador or not activo or _en_dialogo or _jugador_en_rango != jugador:
+		return ""
+	if maximo_interacciones >= 0 and _contador_interacciones >= maximo_interacciones:
+		return ""
+	if _padre_es_interactuable() and ignorar_si_padre_abierto and _padre_esta_abierto():
+		return ""
+	return texto_indicador.get_slice("]", 1).strip_edges() if texto_indicador.begins_with("[") else texto_indicador.rsplit(" · ", true, 1)[-1]
+
 func _crear_indicador_flotante() -> void:
 	if not mostrar_indicador:
 		return
@@ -333,8 +347,8 @@ func _crear_indicador_flotante() -> void:
 	_indicador_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_indicador_label.position = offset_indicador
 	_indicador_label.text = texto_indicador
-	_indicador_label.font_size = 22
-	_indicador_label.outline_size = 6
+	_indicador_label.font_size = tamano_indicador
+	_indicador_label.outline_size = roundi(tamano_indicador * 0.27)
 	_indicador_label.outline_modulate = Color.BLACK
 	_indicador_label.modulate = color_indicador
 	_indicador_label.modulate.a = 0.0
@@ -465,6 +479,7 @@ func _reproducir_sfx(stream: AudioStream) -> void:
 		return
 	var player := AudioStreamPlayer.new()
 	player.stream = stream
+	player.volume_db = -10.0
 	player.bus = &"SFX"
 	player.process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().root.add_child(player)

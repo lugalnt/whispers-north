@@ -41,7 +41,7 @@ var _posicion_inicial: Vector3
 ## Los miembros activos de este grupo entran juntos en una única arena.
 @export var grupo_encuentro: StringName = &""
 @export var sonido_deteccion: AudioStream = preload("res://assets/audio/sfx/snd_mysterygo.wav")
-@export_range(-40.0, 6.0) var volumen_deteccion_db: float = -6.0
+@export_range(-40.0, 6.0) var volumen_deteccion_db: float = -3.0
 var _audio_deteccion: AudioStreamPlayer3D
 var _sesion_grupo: RefCounted
 
@@ -396,7 +396,8 @@ func _cambiar_estado(nuevo_estado: Estado) -> void:
 	velocity.z = 0.0
 	_cuerpo.play(ANIMACIONES[estado])
 	if estado == Estado.ALERT and _audio_deteccion and sonido_deteccion:
-		_audio_deteccion.play()
+		if get_node("/root/DirectorAudio").permitir("alerta_jarrito", 0.4):
+			_audio_deteccion.play()
 	estado_cambiado.emit(estado)
 
 

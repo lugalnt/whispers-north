@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://gkopjvetfcgs"
+path="res://.godot/imported/353501__inspectorj__ambience-wind-chimes-a.wav-d3c4345e11d87fe60e0c76ee8e7bab0c.sample"
+
+[deps]
+
+source_file="res://assets/audio/sugAmbience/5.-bosque ruinas/fs/353501__inspectorj__ambience-wind-chimes-a.wav"
+dest_files=["res://.godot/imported/353501__inspectorj__ambience-wind-chimes-a.wav-d3c4345e11d87fe60e0c76ee8e7bab0c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

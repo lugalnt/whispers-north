@@ -1,0 +1,30 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/world/encargo_troncos.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/Entities/Jarrito.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/world/Entities/NordicDecor/house_firewood.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/dialogue/interaccion_dialogo.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/combat/battlers/JarritoGuardian.tscn" id="5"]
+[sub_resource type="SphereShape3D" id="area"]
+radius = 2.0
+[node name="EncargoTroncos" type="Node3D"]
+script = ExtResource("1")
+[node name="Guardian" parent="." instance=ExtResource("2")]
+position = Vector3(0, 0, 2)
+radio_deteccion = 5.0
+distancia_perdida = 9.0
+velocidad = 1.8
+[node name="EncuentroCombate" parent="Guardian" index="2"]
+enemigos = Array[PackedScene]([ExtResource("5")])
+tutorial_inicial = true
+texto_inicio_combate = "Elige Atacar para enfrentarte al guardián."
+texto_victoria = "Ya puedes recoger los troncos."
+texto_recompensas = "El guardián ha caído. Recoge los troncos y vuelve con papá."
+[node name="Troncos" parent="." instance=ExtResource("3")]
+position = Vector3(2.4, 0, 2)
+[node name="InteraccionDialogo" type="Area3D" parent="Troncos"]
+script = ExtResource("4")
+nombre_hablante = "Finn"
+texto_indicador = "Examinar troncos"
+orientar_npc_al_jugador = false
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Troncos/InteraccionDialogo"]
+shape = SubResource("area")

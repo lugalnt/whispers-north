@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b45i37kfb1px8"
+path="res://.godot/imported/FairyPop.ogg-99b7947127f0023efd32438d47d71bf6.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/sugAmbience/5.-bosque ruinas/sr/FairyPop.ogg"
+dest_files=["res://.godot/imported/FairyPop.ogg-99b7947127f0023efd32438d47d71bf6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

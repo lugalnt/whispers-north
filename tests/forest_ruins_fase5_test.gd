@@ -80,6 +80,42 @@ func _ejecutar() -> void:
 	var msg_cofre: String = str(cofre_se.get_meta("ultimo_mensaje_recompensa", ""))
 	comprobar("Cristal del bosque" in msg_cofre, "Cofre_RuinaSE notifica al jugador qué recompensa obtuvo (%s)" % msg_cofre.replace("\n", " "))
 
+	# El cofre del este sortea una vez. Forzamos tres quesos para probar una pila parcial.
+	var queso := ItemDatabase.obtener_item("queso_nordico")
+	var entrada := ItemPoolEntry.new()
+	entrada.item = queso
+	entrada.peso = 1
+	entrada.cantidad_min = 3
+	entrada.cantidad_max = 3
+	var pool := ItemPool.new()
+	pool.entradas.append(entrada)
+	cofre_este.pool_items = pool
+	gs.agregar_item(queso, queso.cantidad_maxima)
+	gs.inventario.quitar(queso.id, 1)
+	await cofre_este.abrir(jugador)
+	var arma: InventoryItem = cofre_este.item_recompensa
+	comprobar(not cofre_este.esta_abierto and not gs.tiene_progreso(&"cofre.ruinas_este"), "El cofre conserva el botín que falta")
+	comprobar(gs.inventario.obtener_cantidad(arma.id) == 1 and gs.inventario.obtener_cantidad(queso.id) == queso.cantidad_maxima, "Se entrega el arma y solo el queso que cabe")
+	var clave: StringName = cofre_este.clave_botin_pendiente
+	var pendiente := {queso.id: 2}
+	comprobar(gs.obtener_progreso(clave) == pendiente, "El saldo conserva las dos unidades exactas")
+	await cofre_este.abrir(jugador)
+	comprobar(not cofre_este.esta_abierto and gs.obtener_progreso(clave) == pendiente, "Un inventario lleno permite reintentar sin perder nada")
+	escena.queue_free()
+	await cuadros(3)
+	escena = load("res://scenes/world/World_ForestRuins.tscn").instantiate()
+	root.add_child(escena)
+	current_scene = escena
+	await cuadros(3)
+	jugador = escena.call("get_active_player")
+	jugador.set_physics_process(false)
+	cofre_este = escena.get_node("CofresRuinas/Cofre_RuinaEste")
+	comprobar(not cofre_este.esta_abierto and escena.get_node("CofresRuinas/Cofre_RuinaSE").esta_abierto, "Solo queda disponible el cofre pendiente al volver")
+	gs.inventario.quitar(queso.id, 3)
+	await cofre_este.abrir(jugador)
+	comprobar(cofre_este.esta_abierto and gs.tiene_progreso(&"cofre.ruinas_este"), "Se agota el cofre al recoger la última unidad")
+	comprobar(gs.inventario.obtener_cantidad(queso.id) == queso.cantidad_maxima - 1 and gs.inventario.obtener_cantidad(arma.id) == 1, "La recarga conserva el sorteo y no duplica el arma")
+
 	# 5. Verificar encuentros y su visibilidad en cámara
 	var encuentros := escena.get_node_or_null("EncuentrosRuinas")
 	comprobar(encuentros != null and encuentros.get_child_count() == 6, "Seis Jarritos distribuidos en los 4 puntos de encuentro de las ruinas")
@@ -101,6 +137,14 @@ func _ejecutar() -> void:
 
 	# 6. Reclamar el Arma Grande / Ítem Importante (Mandoble de las Ruinas)
 	var atq_inicial: int = gs.stats.ataque
+	escena._al_terminar_dialogo_pedestal()
+	comprobar(gs.inventario.obtener_cantidad("mandoble_ruinas") == 0, "Pedestal sellado")
+	for indice in [0, 2]:
+		escena._activar_runa(indice)
+	comprobar(escena._avance_runas() == 0, "Secuencia incorrecta reinicia los sellos")
+	for indice in [0, 0, 1, 2, 3]:
+		escena._activar_runa(indice)
+	comprobar(escena._avance_runas() == 4, "Secuencia completa con interacción repetida")
 	gs.actualizar_hp(5)
 	escena._al_terminar_dialogo_pedestal()
 	await cuadros(4)

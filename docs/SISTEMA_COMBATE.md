@@ -271,3 +271,28 @@ En encuentros de múltiples combatientes (por ejemplo 1 vs 3 jarrones), el méto
   - **Éxito (Perfecto):** Atraviesa a todos los enemigos infligiendo daño a cada uno + autodaño (`2-3` HP).
   - **Fallo / Anticipado:** El jugador tropieza, no inflige daño a los enemigos y recibe el autodaño (`2-3` HP).
 
+
+## Fase 2.6 — Mecánicas de combate implementadas — 24/11/2026
+
+- Jarrito común: el QTE defensivo exitoso reduce el daño un 65 % (daño recibido = redondear el 35 %, mínimo 1 HP); el bloqueo perfecto, dentro de ±40 ms del impacto, anula todo el daño, incluido el crítico. Fallar o pulsar antes recibe daño completo. Una sola ventana por impacto, sin salto de esquive. El Pot heredado y el Coloso conservan el esquive en sus acciones específicas.
+- Aturdimiento acumulativo: umbral 6; Coloso 12. Golpe básico y barrida añaden 1 por objetivo/impacto, arma ligera 1 por corte (máximo 2 por acción), colosal 3. Alcanzar umbral hace perder la siguiente acción. Después hay inmunidad hasta finalizar la siguiente acción propia; sin acumulación sobre muertos, aturdidos o inmunes. Estado visible en HUD. El comportamiento de la futura carga kamikaze sigue perteneciendo a fase 5.
+- Críticos aleatorios independientes del QTE: probabilidad y multiplicador editables en BattlerStats (10 % y ×1.5 iniciales). Impactos ofensivos usan la resolución común; autodaño no hace crítico. El bloqueo se aplica después del crítico. El daño mostrado se limita a los HP realmente perdidos. El equipo conserva los valores base de crítico.
+- Iniciativa estable: velocidad descendente, aliados primero en empate y orden de formación dentro del mismo bando.
+- Huida: porcentaje visible en el botón. Probabilidad = 50 % + 2.5 puntos por diferencia entre las velocidades máximas vivas de ambos bandos + 15 puntos por fallo, limitada a 25–95 %. Fallar gasta el turno y continúa la IA; acertar sincroniza estado y cierra como HUIDA sin recompensa. permitir_huida configurable por encuentro; desactivada y anunciada en el jefe, sin gastar turno al seleccionar el botón bloqueado.
+- Conservados el menú 2×2, texturas QTE, consumibles, ataques equipados y laboratorio. No se ha reintroducido el arco.
+
+Validación ejecutada: fase26_test.gd (35 comprobaciones, individual/grupal y render Compatibility), familias_armas_test.gd (23), consumibles_combate_test.gd (22), equipamiento_test.gd (14), encuentros_test.gd y jarrito_combat_test.gd, sin fallos de comprobación. Captura del HUD grupal revisada. Persisten avisos de recursos retenidos al cerrar equipamiento y avisos de UID duplicados de sprites heredados al abrir el editor; no se atribuyen a esta entrega. Falta balance jugando, mando físico y arte definitivo de ataques; no se declara cerrada la fase 7.
+
+Siguiente implementación: 2.7, visión mágica. Los encargos de troncos/ofrenda, acertijo de runas y demás ampliaciones de escenarios conservan sus pendientes.
+
+
+## Ajustes de stun, QTE y audio — 24/11/2026
+
+- Barra de stun porcentual en el HUD de aliados/enemigos, con estados Aturdido, Inmune y Derrotado.
+- QTE: texto separado del anillo, base y tecla centradas, proporción del asset conservada y posición limitada a pantalla. Feedback de resultado centrado como conjunto.
+- Bloqueo perfecto: 0 daño (±40 ms). Exitoso: reducción del 65 %, redondeando HP restantes al entero más cercano (mínimo 1). Fallo/anticipado: daño completo.
+- Carpetas de audio renombradas a impactos_fisicos y acciones_rpg, licencias CC0 preservadas. Doce sonidos identificados e integrados en golpes, armas, Jarrito, bloqueos, inventario, cursor, recogida y cofre. Detalle en AUDIO_INTEGRACION.md. Los reproductores modificados usan SFX.
+- Validación: qte_estado_test.gd (27 comprobaciones), fase26_test.gd (35), familias_armas_test.gd (23) y jarrito_combat_test.gd sin fallos. Captura del HUD grupal y QTE revisada en Compatibility. Importación de los doce sonidos verificada; falta revisión auditiva de mezcla y prueba con mando físico.
+
+- Restaurado data/default_bus_layout.tres, ausente pese a estar configurado en project.godot. Canal SFX verificado para que el control de efectos tenga destino real.
+

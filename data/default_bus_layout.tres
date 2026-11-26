@@ -1,0 +1,30 @@
+[gd_resource type="AudioBusLayout" format=3]
+
+[resource]
+bus/0/name = &"Master"
+bus/0/solo = false
+bus/0/mute = false
+bus/0/bypass_fx = false
+bus/0/volume_db = 0.0
+bus/0/send = &""
+bus/1/name = &"SFX"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = 0.0
+bus/1/send = &"Master"
+bus/2/name = &"Music"
+bus/2/volume_db = 0.0
+bus/2/send = &"Master"
+
+bus/3/name = &"MusicWorld"
+bus/3/volume_db = 0.0
+bus/3/send = &"Music"
+
+bus/4/name = &"MusicCombat"
+bus/4/volume_db = 0.0
+bus/4/send = &"Music"
+
+bus/5/name = &"Ambiente"
+bus/5/volume_db = 0.0
+bus/5/send = &"SFX"

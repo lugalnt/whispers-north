@@ -61,7 +61,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.03, 0.04, 0.07, 0.75)
 
-[node name="ContenedorPrincipal" type="PanelContainer" parent="." unique_id=559294419]
+[node name="ContenedorPrincipal" type="Panel" parent="." unique_id=559294419]
 texture_filter = 1
 theme = ExtResource("nordic_theme")
 anchors_preset = 8
@@ -77,11 +77,18 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Margen" type="MarginContainer" parent="ContenedorPrincipal" unique_id=275329387]
-layout_mode = 2
-theme_override_constants/margin_left = 44
-theme_override_constants/margin_top = 28
-theme_override_constants/margin_right = 44
-theme_override_constants/margin_bottom = 28
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+theme_override_constants/margin_left = 72
+theme_override_constants/margin_top = 52
+theme_override_constants/margin_right = 72
+theme_override_constants/margin_bottom = 56
 
 [node name="VBox" type="VBoxContainer" parent="ContenedorPrincipal/Margen" unique_id=227417351]
 layout_mode = 2
@@ -149,7 +156,7 @@ grow_vertical = 2
 theme_override_constants/separation = 16
 
 [node name="PanelSlots" type="PanelContainer" parent="ContenedorPrincipal/Margen/VBox/Vistas/VistaInventario/HBox" unique_id=1843224278]
-custom_minimum_size = Vector2(440, 0)
+custom_minimum_size = Vector2(380, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_box_inner")
 
@@ -163,7 +170,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
-columns = 5
+columns = 4
 
 [node name="LabelVacio" type="Label" parent="ContenedorPrincipal/Margen/VBox/Vistas/VistaInventario/HBox/PanelSlots" unique_id=909397184]
 visible = false
@@ -408,4 +415,3 @@ text = "🎮  Guía de Controles"
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "🚪  Volver al Menú Principal"
-

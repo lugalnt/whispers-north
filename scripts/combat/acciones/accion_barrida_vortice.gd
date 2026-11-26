@@ -83,9 +83,8 @@ func ejecutar(origen: Battler, objetivos: Array[Battler], arena: Node) -> void:
 			
 			# Daño al enemigo atravesado
 			var danio: int = calcular_danio(origen, victima, poder, 1)
-			victima.recibir_danio(danio)
+			arena.aplicar_impacto(origen, victima, danio, 1, true)
 			arena.reproducir_sonido(sfx_corte)
-			arena.mostrar_numero(victima, danio, true)
 			arena.sacudir_camara(0.18)
 			if victima.esta_vivo():
 				victima.animar_herido()

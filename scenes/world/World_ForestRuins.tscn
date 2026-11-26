@@ -1,5 +1,17 @@
 [gd_scene format=3]
 
+[ext_resource type="Sky" path="res://assets/sprites/environment/backgrounds/nordic_v1/cielo_invernal.tres" id="cielo_invernal"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Entities/JarritoKamikaze.tscn" id="variante_jarro"]
+[ext_resource type="Script" path="res://scripts/world/ambiente_sonoro.gd" id="ambiente_sonoro"]
+[ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/5.-bosque ruinas/fs/377002__atks__forest-birds-crow-wind.wav" id="amb_sonido_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/5.-bosque ruinas/fs/353501__inspectorj__ambience-wind-chimes-a.wav" id="amb_sonido_1"]
+
+[ext_resource type="Script" path="res://scripts/world/musica_zona.gd" id="musica_zona_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/MusicaMenu.mp3" id="musica_zona_stream"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Entities/AmbientSprites.tscn" id="ambiente_vivo"]
+
 [ext_resource type="Script" path="res://scripts/world/world_forest_ruins.gd" id="1_6p8ob"]
 [ext_resource type="Texture2D" path="res://assets/sprites/environment/materials/nordic_v1/cold_grass.png" id="2_n74xt"]
 [ext_resource type="Texture2D" path="res://assets/sprites/environment/materials/nordic_v1/dirt_path.png" id="3_e6bgt"]
@@ -12,7 +24,7 @@
 [ext_resource type="PackedScene" path="res://scenes/player/player_32.tscn" id="10_r2sa7"]
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="11_ranf4"]
 
-[ext_resource type="Material" path="res://assets/sprites/environment/materials/nordic_v1/village_stone.tres" id="nordic_stone"]
+[ext_resource type="Material" path="res://assets/sprites/environment/materials/nordic_surfaces_v2/ruin_ground.tres" id="nordic_stone"]
 [ext_resource type="PackedScene" path="res://scenes/world/Entities/NordicProps/grass_tuft.tscn" id="nordic_grass_tuft"]
 [ext_resource type="PackedScene" path="res://scenes/world/Entities/NordicProps/wildflowers.tscn" id="nordic_wildflowers"]
 [ext_resource type="PackedScene" path="res://scenes/world/Entities/NordicProps/mossy_rock.tscn" id="nordic_mossy_rock"]
@@ -51,14 +63,16 @@
 [ext_resource type="Resource" path="res://data/items/pan_centeno.tres" id="item_pan"]
 [ext_resource type="Resource" path="res://data/item_pools/pool_mundo_general.tres" id="pool_general"]
 [ext_resource type="Texture2D" path="res://assets/sprites/items/nordic_v1/great_ruin_greatsword.png" id="tex_greatsword"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/guardian_ruinas_boss.png" id="tex_boss_guardian"]
+[ext_resource type="PackedScene" path="res://assets/creatures/Coloso/model/Coloso.tscn" id="modelo_coloso"]
+
 
 [sub_resource type="Environment" id="Environment_vjvlu"]
-background_mode = 1
+background_mode = 2
+sky = ExtResource("cielo_invernal")
 background_color = Color(0.42, 0.55, 0.62, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.79, 0.86, 0.96, 1)
-ambient_light_energy = 0.32
+ambient_light_energy = 0.34
 tonemap_mode = 3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rar2x"]
@@ -106,15 +120,11 @@ atlas = ExtResource("tex_greatsword")
 region = Rect2(51, 51, 922, 922)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="Atlas_boss_world"]
-atlas = ExtResource("tex_boss_guardian")
-region = Rect2(92, 82, 840, 871)
-filter_clip = true
-
 [sub_resource type="BoxShape3D" id="Shape_trigger_jefe"]
 size = Vector3(3.2, 3.0, 9.0)
 
 [node name="WorldForestRuins" type="Node3D" unique_id=1464632974]
+metadata/entorno_combate = "ruinas"
 script = ExtResource("1_6p8ob")
 marcador_inicial = "Llegada_DesdeCueva"
 camara_inicial = "Camera1"
@@ -133,10 +143,10 @@ environment = SubResource("Environment_vjvlu")
 [node name="Sol" type="DirectionalLight3D" parent="." unique_id=1089497486]
 rotation_degrees = Vector3(-48, 32, 0)
 shadow_enabled = true
-light_color = Color(1, 0.96, 0.88, 1)
-light_energy = 0.55
+light_color = Color(1, 0.92, 0.81, 1)
+light_energy = 0.78
 light_specular = 0.35
-shadow_opacity = 0.72
+shadow_opacity = 0.82
 directional_shadow_max_distance = 90.0
 
 [node name="Terreno" type="Node3D" parent="." unique_id=496081094]
@@ -840,6 +850,9 @@ lineas_rapidas = Array[String](["Sobre el altar del Gran Santuario reposa el [Ma
 texto_indicador = "[E] Empuñar Mandoble"
 offset_indicador = Vector3(0, 2.8, 0)
 radio_interaccion = 2.6
+orientar_jugador_al_hablar = false
+orientar_npc_al_jugador = false
+aviso_en_pantalla = true
 
 [node name="InscripcionesRuinas" type="Node3D" parent="."]
 
@@ -849,10 +862,13 @@ position = Vector3(68.2, 0.04, 56.2)
 [node name="InteraccionDialogo" type="Area3D" parent="InscripcionesRuinas/Estela_RuinaSE"]
 script = ExtResource("script_dialogo")
 nombre_hablante = "Estela del Claro Sur"
-lineas_rapidas = Array[String](["Las runas están cubiertas de escarcha, pero aún pueden leerse:", "«Quienes buscan el Gran Santuario del Este deben templar su espíritu entre las ruinas antiguas.»", "«Cada guardián caído despeja el camino hacia los tesoros olvidados del Norte.»"])
+lineas_rapidas = Array[String](["Las runas están cubiertas de escarcha, pero aún pueden leerse:", "«Las piedras miran al sol naciente. El santuario aún aguarda su primer rayo.»", "«Donde callan los pasos de barro, asoma el bronce de las viejas cerraduras.»"])
 texto_indicador = "[E] Leer inscripción"
 offset_indicador = Vector3(0, 2.1, 0)
 radio_interaccion = 2.3
+orientar_jugador_al_hablar = false
+orientar_npc_al_jugador = false
+aviso_en_pantalla = true
 
 [node name="Estela_ColiseoSur" parent="InscripcionesRuinas" instance=ExtResource("decor_runestone")]
 position = Vector3(35.2, 0.04, 51.3)
@@ -864,6 +880,9 @@ lineas_rapidas = Array[String](["Un relieve erosionado muestra un antiguo corred
 texto_indicador = "[E] Leer inscripción"
 offset_indicador = Vector3(0, 2.1, 0)
 radio_interaccion = 2.3
+orientar_jugador_al_hablar = false
+orientar_npc_al_jugador = false
+aviso_en_pantalla = true
 
 [node name="Estela_RuinaEste" parent="InscripcionesRuinas" instance=ExtResource("decor_runestone")]
 position = Vector3(51.8, 0.04, 44.2)
@@ -875,6 +894,9 @@ lineas_rapidas = Array[String](["«Ofrenda de los viajeros del bosque: que el pa
 texto_indicador = "[E] Leer inscripción"
 offset_indicador = Vector3(0, 2.1, 0)
 radio_interaccion = 2.3
+orientar_jugador_al_hablar = false
+orientar_npc_al_jugador = false
+aviso_en_pantalla = true
 
 [node name="Estela_RuinaOeste" parent="InscripcionesRuinas" instance=ExtResource("decor_runestone")]
 position = Vector3(24.2, 0.04, 36.4)
@@ -882,10 +904,13 @@ position = Vector3(24.2, 0.04, 36.4)
 [node name="InteraccionDialogo" type="Area3D" parent="InscripcionesRuinas/Estela_RuinaOeste"]
 script = ExtResource("script_dialogo")
 nombre_hablante = "Lápida Musgosa"
-lineas_rapidas = Array[String](["«Al noroeste yace la triple cámara de los vigías; al noreste, el Gran Templo donde duerme el Mandoble.»"])
+lineas_rapidas = Array[String](["«Tres vigías dieron la espalda al ocaso. Al otro lado del valle, el alba se posa sobre un filo inmóvil.»"])
 texto_indicador = "[E] Leer inscripción"
 offset_indicador = Vector3(0, 2.1, 0)
 radio_interaccion = 2.3
+orientar_jugador_al_hablar = false
+orientar_npc_al_jugador = false
+aviso_en_pantalla = true
 
 [node name="Estela_RuinasNO" parent="InscripcionesRuinas" instance=ExtResource("decor_runestone")]
 position = Vector3(19.0, 0.04, 8.4)
@@ -893,10 +918,13 @@ position = Vector3(19.0, 0.04, 8.4)
 [node name="InteraccionDialogo" type="Area3D" parent="InscripcionesRuinas/Estela_RuinasNO"]
 script = ExtResource("script_dialogo")
 nombre_hablante = "Monolito del Noroeste"
-lineas_rapidas = Array[String](["«Tres muros alzaron los antiguos para custodiar sus reliquias del frío eterno.»", "«Solo el Mandoble consagrado en el Gran Templo del Este puede quebrar la coraza del Coloso.»"])
+lineas_rapidas = Array[String](["«Tres muros alzaron los antiguos para custodiar sus reliquias del frío eterno.»", "«La única cicatriz del gigante tiene el ancho del acero que duerme al este.»"])
 texto_indicador = "[E] Leer inscripción"
 offset_indicador = Vector3(0, 2.1, 0)
 radio_interaccion = 2.3
+orientar_jugador_al_hablar = false
+orientar_npc_al_jugador = false
+aviso_en_pantalla = true
 
 [node name="Estela_RuinaGrande" parent="InscripcionesRuinas" instance=ExtResource("decor_runestone")]
 position = Vector3(62.8, 0.04, 13.5)
@@ -904,10 +932,13 @@ position = Vector3(62.8, 0.04, 13.5)
 [node name="InteraccionDialogo" type="Area3D" parent="InscripcionesRuinas/Estela_RuinaGrande"]
 script = ExtResource("script_dialogo")
 nombre_hablante = "Crónica del Santuario"
-lineas_rapidas = Array[String](["«Ante este altar fue depositado el Mandoble de las Ruinas.»", "«Tómalo si tu voluntad es firme: más allá del umbral oriental aguarda el Coloso Carmesí.»"])
+lineas_rapidas = Array[String](["«Ante este altar fue depositado el Mandoble de las Ruinas.»", "«Cuando el acero dejó su lecho, algo carmesí se agitó tras el umbral oriental.»"])
 texto_indicador = "[E] Leer inscripción"
 offset_indicador = Vector3(0, 2.1, 0)
 radio_interaccion = 2.3
+orientar_jugador_al_hablar = false
+orientar_npc_al_jugador = false
+aviso_en_pantalla = true
 
 [node name="CofresRuinas" type="Node3D" parent="."]
 
@@ -975,7 +1006,7 @@ grupo_encuentro = &"guardianes_ruina_grande"
 radio_deteccion = 4.5
 distancia_perdida = 10.0
 
-[node name="Jarrito_RuinaGrande_2" parent="EncuentrosRuinas" instance=ExtResource("scene_jarrito")]
+[node name="Jarrito_RuinaGrande_2" parent="EncuentrosRuinas" instance=ExtResource("variante_jarro")]
 position = Vector3(61.0, 0.04, 20.2)
 grupo_encuentro = &"guardianes_ruina_grande"
 radio_deteccion = 4.5
@@ -1012,25 +1043,22 @@ position = Vector3(94.5, 0.04, 21.8)
 [node name="Guardian_Jefe" type="Node3D" parent="JefeRuinas"]
 position = Vector3(88.8, 0.04, 18.2)
 
-[node name="Visual" type="Sprite3D" parent="JefeRuinas/Guardian_Jefe"]
-position = Vector3(0, 1.38, 0)
-pixel_size = 0.00315
-billboard = 2
-texture_filter = 0
-alpha_cut = 1
-shaded = true
-texture = SubResource("Atlas_boss_world")
+[node name="Visual" parent="JefeRuinas/Guardian_Jefe" instance=ExtResource("modelo_coloso")]
+rotation = Vector3(0, 2.85, 0)
+scale = Vector3(0.8, 0.8, 0.8)
 
-[node name="InteraccionDialogo" type="Area3D" parent="JefeRuinas/Guardian_Jefe"]
+[node name="InteraccionDialogo" type="Area3D" parent="JefeRuinas/Guardian_Jefe" node_paths=PackedStringArray("nodo_visual_a_girar")]
 script = ExtResource("script_dialogo")
+nodo_visual_a_girar = NodePath("../Visual")
 nombre_hablante = "Coloso de las Ruinas"
-lineas_rapidas = Array[String](["...Siglos de letargo bajo la escarcha... y al fin despierta el fulgor del Mandoble de las Ruinas...", "Portador del acero antiguo: ¡demuestra tu determinación en combate!"])
+lineas_rapidas = Array[String](["...Siglos de letargo bajo la escarcha... y al fin despierta el fulgor del Mandoble de las Ruinas...", "Portador del acero antiguo: tu camino termina ante este umbral."])
 texto_indicador = "[E] Desafiar al Coloso"
 offset_indicador = Vector3(0, 2.9, 0)
 radio_interaccion = 3.2
 
 [node name="EncuentroCombate" type="Node" parent="JefeRuinas/Guardian_Jefe"]
 script = ExtResource("script_encuentro")
+permitir_huida = false
 enemigos = Array[PackedScene]([ExtResource("scene_boss_battler")])
 exp_recompensa = 100
 texto_recompensas = "¡Victoria ancestral!\n\n+100 EXP\nHas liberado el Santuario del Norte."
@@ -1052,11 +1080,13 @@ position = Vector3(94.5, 0.04, 13.5)
 [node name="InteraccionDialogo" type="Area3D" parent="JefeRuinas/Altar_SantuarioEste"]
 script = ExtResource("script_dialogo")
 nombre_hablante = "Sello del Horizonte Norte"
-lineas_rapidas = Array[String](["«Aquí concluye el sendero de las Ruinas del Bosque.»", "«Quien derrote al Coloso y porte el Mandoble abrirá el paso hacia las tierras altas del Norte.»"])
+lineas_rapidas = Array[String](["«Aquí concluye el sendero de las Ruinas del Bosque.»", "«Cuenta la piedra que el Norte abrió sus puertas una vez, cuando el hierro cantó y el gigante guardó silencio.»"])
 texto_indicador = "[E] Examinar Sello del Norte"
 offset_indicador = Vector3(0, 2.1, 0)
 radio_interaccion = 2.4
-
+orientar_jugador_al_hablar = false
+orientar_npc_al_jugador = false
+aviso_en_pantalla = true
 
 [node name="Sector_Entrada" type="Camera3D" parent="Cameras"]
 position = Vector3(9, 9.0, 71.5)
@@ -1218,3 +1248,123 @@ rotation = Vector3(-0.6981317, 0, 0)
 fov = 60.0
 metadata/sector_centro = Vector2(61, 61)
 metadata/sector_radio = Vector2(9, 7)
+
+[node name="AmbientacionViva" type="Node3D" parent="."]
+
+[node name="EntradaBosque" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(15, 0, 61)
+extension = Vector2(9, 4)
+hojas = 18
+libelulas = 2
+aves = 1
+altura = 4.0
+semilla = 301
+velocidad = 0.75
+
+[node name="SenderoBosque" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(43, 0, 46)
+extension = Vector2(8, 4)
+hojas = 18
+libelulas = 2
+aves = 1
+altura = 4.0
+semilla = 302
+velocidad = 0.75
+
+[node name="ClaroRuinas" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(57, 0, 19)
+extension = Vector2(9, 5)
+hojas = 14
+libelulas = 1
+aves = 1
+altura = 4.0
+semilla = 303
+velocidad = 0.75
+
+[node name="CaminoSur" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(44, 0.06, 61)
+extension = Vector2(20, 3)
+hojas = 18
+libelulas = 2
+aves = 1
+altura = 4.0
+semilla = 700
+velocidad = 0.75
+
+[node name="RecodoSur" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(68, 0.06, 55)
+extension = Vector2(4, 7)
+hojas = 18
+libelulas = 2
+aves = 1
+altura = 4.0
+semilla = 701
+velocidad = 0.75
+
+[node name="CaminoNorte" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(39, 0.06, 35)
+extension = Vector2(3, 12)
+hojas = 18
+libelulas = 2
+aves = 1
+altura = 4.0
+semilla = 702
+velocidad = 0.75
+
+[node name="RuinasOeste" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(23, 0.06, 38)
+extension = Vector2(6, 6)
+hojas = 18
+libelulas = 2
+aves = 1
+altura = 4.0
+semilla = 703
+velocidad = 0.75
+
+[node name="RuinasNoroeste" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(20, 0.06, 15)
+extension = Vector2(11, 5)
+hojas = 18
+libelulas = 2
+aves = 1
+altura = 4.0
+semilla = 704
+velocidad = 0.75
+
+[node name="RuinaGrande" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(72, 0.06, 18)
+extension = Vector2(10, 5)
+hojas = 18
+libelulas = 2
+aves = 1
+altura = 4.0
+semilla = 705
+velocidad = 0.75
+
+[node name="AccesoJefe" parent="AmbientacionViva" instance=ExtResource("ambiente_vivo")]
+position = Vector3(90, 0.06, 16)
+extension = Vector2(7, 5)
+hojas = 18
+libelulas = 2
+aves = 1
+altura = 4.0
+semilla = 706
+velocidad = 0.75
+
+[node name="MusicaZona" type="AudioStreamPlayer" parent="."]
+script = ExtResource("musica_zona_script")
+stream = ExtResource("musica_zona_stream")
+volume_db = -24.0
+bus = &"MusicWorld"
+
+[node name="BosqueProfundo" type="Node3D" parent="."]
+script = ExtResource("ambiente_sonoro")
+sonido = ExtResource("amb_sonido_0")
+volumen_db = -25.0
+
+[node name="EcosRuinas" type="Node3D" parent="."]
+script = ExtResource("ambiente_sonoro")
+sonido = ExtResource("amb_sonido_1")
+volumen_db = -32.0
+position = Vector3(70, 0, 61)
+radio_local = 20.0

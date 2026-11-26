@@ -15,13 +15,13 @@ func comprobar(valor: bool, mensaje: String) -> void:
 		push_error(mensaje)
 
 
-func pulsar_qte(arena: Node, anticipado: bool) -> void:
+func pulsar_qte(arena: Node, anticipado: bool, perfecto: bool = false) -> void:
 	var comando: ComandoAccion = arena.comando
 	for i in range(180):
 		if comando.esta_activo():
 			break
 		await physics_frame
-	comprobar(comando.esta_activo() and comando._mostrar_indicador and comando.is_visible_in_tree(), "Indicador de esquive activo y visible")
+	comprobar(comando.esta_activo() and comando._mostrar_indicador and comando.is_visible_in_tree(), "Indicador de bloqueo activo y visible")
 	if not comando.esta_activo():
 		return
 	comprobar(is_equal_approx(arena.enemigos[0].global_position.z, arena.aliados[0].global_position.z), "Embestida se alinea en profundidad con el protagonista")
@@ -29,7 +29,7 @@ func pulsar_qte(arena: Node, anticipado: bool) -> void:
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("res://.godot/jarrito_qte_preview.png")
 	if not anticipado:
-		while comando._t < comando._impacto - 0.10:
+		while comando._t < comando._impacto - (0.02 if perfecto else 0.10):
 			await process_frame
 	var evento := InputEventAction.new()
 	evento.action = &"interact"
@@ -39,7 +39,7 @@ func pulsar_qte(arena: Node, anticipado: bool) -> void:
 	if not anticipado:
 		await create_timer(0.08).timeout
 		var victima: Battler = arena.aliados[0]
-		comprobar(victima.visual.position.y > victima._pos_visual.y, "Acierto inicia salto de esquive")
+		comprobar(is_equal_approx(victima.visual.position.y, victima._pos_visual.y), "Bloqueo mantiene los pies en el suelo")
 
 
 func _ejecutar() -> void:
@@ -87,6 +87,8 @@ func _ejecutar() -> void:
 		comprobar(sprite.frame == 0, str(anim) + " se puede repetir desde inicio")
 		await jarrito.esperar_animacion()
 	jarrito.quedarse_quieto()
+	jarrito.stats = jarrito.stats.duplicate()
+	jarrito.stats.probabilidad_critico = 0.0
 	var antes: int = arena.aliados[0].hp
 	await jarrito.acciones[0].ejecutar(jarrito, [arena.aliados[0]], arena)
 	comprobar(arena.aliados[0].hp < antes, "Embestida aplica daño si no se pulsa el QTE")
@@ -94,7 +96,12 @@ func _ejecutar() -> void:
 	antes = arena.aliados[0].hp
 	pulsar_qte(arena, false)
 	await jarrito.acciones[0].ejecutar(jarrito, [arena.aliados[0]], arena)
-	comprobar(arena.aliados[0].hp == antes, "Esquive acertado evita el daño")
+	comprobar(antes - arena.aliados[0].hp == maxi(1, roundi(BattlerAction.calcular_danio(jarrito, arena.aliados[0], jarrito.acciones[0].poder) * 0.35)), "Bloqueo acertado reduce el daño un 65% (HP redondeados)")
+	arena.aliados[0].curar(999)
+	antes = arena.aliados[0].hp
+	pulsar_qte(arena, false, true)
+	await jarrito.acciones[0].ejecutar(jarrito, [arena.aliados[0]], arena)
+	comprobar(arena.comando.ultimo_perfecto and arena.aliados[0].hp == antes, "Bloqueo perfecto evita todo el daño en embestida real")
 	pulsar_qte(arena, true)
 	await jarrito.acciones[0].ejecutar(jarrito, [arena.aliados[0]], arena)
 	comprobar(arena.aliados[0].hp < antes, "Pulsar demasiado pronto no evita el daño")

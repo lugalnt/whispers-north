@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="InventoryItem" load_steps=3 format=3]
+[ext_resource type="Script" path="res://scripts/inventory/inventory_item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/equipment_prototype/chaleco_cuero.svg" id="2"]
+[resource]
+script = ExtResource("1")
+id = "chaleco_cuero"
+nombre = "Chaleco de cuero"
+descripcion = "Cuero reforzado que protege sin reducir la velocidad."
+icono = ExtResource("2")
+categoria = 0
+cantidad_maxima = 1
+ranura = 2
+familia_arma = 0
+bonus_ataque = 0
+bonus_defensa = 2

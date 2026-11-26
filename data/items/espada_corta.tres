@@ -9,3 +9,8 @@ descripcion = "Espada corta de hierro con empuñadura de cuero."
 icono = ExtResource("2")
 categoria = 0
 curacion_hp = 0
+
+ranura = 1
+familia_arma = 0
+bonus_ataque = 2
+bonus_velocidad = 0

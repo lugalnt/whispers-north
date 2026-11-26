@@ -23,6 +23,8 @@ signal recogido(item: InventoryItem, cantidad: int)
 @export_group("Comportamiento")
 ## Si es true, se recoge al entrar en contacto con el jugador. Si es false, requiere pulsar 'interact'.
 @export var auto_recoger: bool = true
+## ID estable opcional para botín fijo; guarda cantidad restante entre mapas.
+@export var id_progreso: StringName = &""
 ## Tiempo de inmunidad antes de poder ser recogido (evita que se recoja instantáneamente tras un combate o drop)
 @export var tiempo_espera_recoleccion: float = 0.6
 ## Si es true, el ítem flota suavemente arriba y abajo
@@ -33,12 +35,13 @@ signal recogido(item: InventoryItem, cantidad: int)
 @export var tiempo_vida: float = 0.0
 
 @export_group("Visual y Efectos")
-@export var sfx_recoger: AudioStream = preload("res://assets/audio/sfx/snd_item.wav")
+@export var sfx_recoger: AudioStream = preload("res://assets/audio/acciones_rpg/Audio/recoger_objeto.ogg")
 @export var mostrar_texto_flotante: bool = true
 @export var formato_texto_recogido: String = "+%d %s"
 @export var color_texto: Color = Color(1.0, 0.88, 0.3)
 
 @onready var sprite: Sprite3D = $Sprite3D
+@onready var destello: Sprite3D = $Sprite3D/Destello
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 
 var _pos_y_base: float = 0.0
@@ -48,16 +51,37 @@ var _puede_recogerse: bool = false
 var _jugador_en_rango: Node3D = null
 
 func _ready() -> void:
-	_pos_y_base = position.y
+	_pos_y_base = 0.95
+	sprite.position.y = _pos_y_base
 	_actualizar_visual()
 	
 	# Tamaño base más pequeño de 32x32 píxeles (escala 0.5 respecto al sprite original de 64x64)
 	if scale == Vector3.ONE:
 		scale = Vector3(0.5, 0.5, 0.5)
 	
+	if item and item.id == "chaleco_cuero":
+		sprite.scale = Vector3.ONE * 1.08
+		sprite.shaded = true
+		sprite.modulate = Color(0.72,0.70,0.66)
+		amplitud_flotacion = 0.04
 	if Engine.is_editor_hint():
 		return
 	
+	destello.pixel_size = 0.8 / destello.texture.get_width()
+	var brillo := create_tween().set_loops()
+	brillo.tween_interval(1.7 + fmod(absf(position.x), 0.8))
+	brillo.tween_property(destello, "modulate:a", 0.88, 0.16)
+	brillo.tween_property(destello, "modulate:a", 0.0, 0.32)
+
+	if id_progreso != &"":
+		var gs = _obtener_game_state()
+		if gs:
+			cantidad = int(gs.obtener_progreso(id_progreso, cantidad))
+			if cantidad <= 0:
+				_ya_recogido = true
+				hide()
+				queue_free()
+				return
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
 	if not body_exited.is_connected(_on_body_exited):
@@ -94,7 +118,7 @@ func _activar_recoleccion() -> void:
 func _process(delta: float) -> void:
 	if animar_flotacion and not Engine.is_editor_hint():
 		_tiempo_acumulado += delta * velocidad_flotacion
-		position.y = _pos_y_base + sin(_tiempo_acumulado) * amplitud_flotacion
+		sprite.position.y = _pos_y_base + sin(_tiempo_acumulado) * amplitud_flotacion
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Engine.is_editor_hint() or _ya_recogido or auto_recoger or not _puede_recogerse:
@@ -113,7 +137,7 @@ func _actualizar_visual() -> void:
 			sprite.texture = preload("res://assets/sprites/items/nordic_v1/nordic_cheese.png")
 
 		if sprite.texture != null:
-			sprite.pixel_size = 0.96 / maxf(sprite.texture.get_width(), sprite.texture.get_height())
+			sprite.pixel_size = 1.85 / maxf(sprite.texture.get_width(), sprite.texture.get_height())
 
 func _on_body_entered(body: Node3D) -> void:
 	if _ya_recogido:
@@ -157,6 +181,8 @@ func recoger(_jugador: Node3D = null) -> void:
 		return
 	preload("res://scripts/vfx/nordic_vfx.gd").emitir(get_parent(), &"recogida", global_position + Vector3.UP * 0.35, 0.65)
 	cantidad -= aceptada
+	if id_progreso != &"":
+		gs.marcar_progreso(id_progreso, cantidad)
 	_reproducir_sfx(sfx_recoger)
 	if mostrar_texto_flotante and is_inside_tree():
 		_mostrar_texto_flotante_mundo(formato_texto_recogido % [aceptada, item.nombre], global_position + Vector3.UP * 0.8)
@@ -252,13 +278,7 @@ func _mostrar_texto_flotante_mundo(texto: String, pos_mundo: Vector3) -> void:
 	tw.chain().tween_callback(canvas.queue_free)
 
 func _reproducir_sfx(stream: AudioStream) -> void:
-	if stream == null or not is_inside_tree():
-		return
-	var p := AudioStreamPlayer.new()
-	p.stream = stream
-	get_tree().root.add_child(p)
-	p.finished.connect(p.queue_free)
-	p.play()
+	if is_inside_tree(): get_node("/root/DirectorAudio").reproducir(stream,1)
 
 func _obtener_game_state():
 	# Autoload GameState (acceso por nodo para compatibilidad con scripts headless)

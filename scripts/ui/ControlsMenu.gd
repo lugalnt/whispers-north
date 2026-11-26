@@ -4,7 +4,6 @@ extends Control
 ## Usa el addon ControlsRemap para guardar/restaurar los bindings.
 ## Cada fila muestra: [Nombre acción]  [Badge tecla actual]  [Btn Cambiar]  [Btn ↺]
 
-const BRIDGE_FONT_PATH = "res://assets/fonts/BridgeParapet.ttf"
 
 # Acciones de gameplay que el jugador puede reasignar.
 # Deben coincidir con las entradas en project.godot → [input]
@@ -84,14 +83,12 @@ var _tipo_actual:   String     = ""   # "keyboard" o "joypad"
 var _boton_activo:  Button     = null  # botón "Cambiar" activo
 var _badge_activo:  Panel      = null  # badge de la fila activa
 
-var _font: FontFile = null
 
 # Tween para la animación de parpadeo
 var _tween_parpadeo: Tween = null
 
 
 func _ready() -> void:
-	_font = load(BRIDGE_FONT_PATH)
 
 	# Crear el recurso de remapeo.
 	# El setter de prefix carga la action_list desde ProjectSettings y llama _load_defaults().
@@ -145,8 +142,6 @@ func _crear_fila(accion: StringName, tipo: String) -> HBoxContainer:
 	lbl.custom_minimum_size = Vector2(150, 0)
 	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	if _font:
-		lbl.add_theme_font_override("font", _font)
 	lbl.add_theme_font_size_override("font_size", 18)
 	lbl.add_theme_color_override("font_color", COLOR_ACCION)
 	fila.add_child(lbl)
@@ -162,8 +157,6 @@ func _crear_fila(accion: StringName, tipo: String) -> HBoxContainer:
 	btn.tooltip_text = "Haz clic y luego presiona la nueva %s" % ("tecla" if tipo == "keyboard" else "botón de gamepad")
 	btn.custom_minimum_size = Vector2(100, 40)
 	btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	if _font:
-		btn.add_theme_font_override("font", _font)
 	btn.add_theme_font_size_override("font_size", 15)
 	btn.set_meta("accion", accion)
 	btn.set_meta("tipo", tipo)
@@ -177,8 +170,6 @@ func _crear_fila(accion: StringName, tipo: String) -> HBoxContainer:
 	btn_reset.custom_minimum_size = Vector2(40, 40)
 	btn_reset.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	btn_reset.tooltip_text = "Restablecer \"%s\" al valor por defecto" % NOMBRES_ACCION.get(accion, accion)
-	if _font:
-		btn_reset.add_theme_font_override("font", _font)
 	btn_reset.add_theme_font_size_override("font_size", 16)
 	btn_reset.pressed.connect(_on_reset_individual.bind(accion, tipo, badge))
 	fila.add_child(btn_reset)
@@ -222,8 +213,6 @@ func _crear_badge(accion: StringName, tipo: String) -> Panel:
 	lbl.offset_right = -6.0
 	lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
 	lbl.clip_text    = true
-	if _font:
-		lbl.add_theme_font_override("font", _font)
 	lbl.add_theme_font_size_override("font_size", 15)
 	lbl.add_theme_color_override("font_color", COLOR_BADGE_TEXT)
 	panel.add_child(lbl)

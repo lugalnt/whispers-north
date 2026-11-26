@@ -136,8 +136,9 @@ func _ready() -> void:
 	_ajustar_opciones()
 
 	# Sincronizar volumen
-	slider_volumen.value = db_to_linear(audio_player.volume_db)
+	slider_volumen.value = 0.0 if AudioServer.is_bus_mute(AudioServer.get_bus_index("Music")) else db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music")))
 
+	slider_efectos.set_value_no_signal(0.0 if AudioServer.is_bus_mute(AudioServer.get_bus_index("SFX")) else db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("SFX"))))
 	# Navegación con teclado / gamepad (acciones ui_*): solo el menú principal es
 	# enfocable al inicio; el panel de opciones está fuera de pantalla
 	_set_foco_habilitado(_controles_opciones(), false)
@@ -498,11 +499,9 @@ func _on_controles_regresar() -> void:
 # ─────────────────────────────────────────────
 
 func _on_slider_volumen_changed(value: float) -> void:
-	if value > 0.0:
-		audio_player.volume_db = linear_to_db(value)
-		audio_player.stream_paused = false
-	else:
-		audio_player.stream_paused = true
+	var bus := AudioServer.get_bus_index("Music")
+	AudioServer.set_bus_volume_db(bus,linear_to_db(maxf(value,0.0001)))
+	AudioServer.set_bus_mute(bus,value <= 0.0)
 
 
 func _on_slider_efectos_changed(value: float) -> void:
@@ -629,10 +628,10 @@ func _ajustar_opciones() -> void:
 	var fondo_escala := maxf(area.x / 1140.0, area.y / 650.0)
 	$FondoMenu.scale = Vector2.ONE * fondo_escala
 	$FondoMenu.position = (area - Vector2(1140, 650) * fondo_escala) * 0.5
-	var factor := minf(1.0, minf((area.x - 32.0) / 520.0, (area.y - 32.0) / 610.0))
-	panel_opciones.size = Vector2(520, 610)
+	var factor := minf(1.0, minf((area.x - 32.0) / 520.0, (area.y - 32.0) / 540.0))
+	panel_opciones.size = Vector2(520, 540)
 	panel_opciones.scale = Vector2.ONE * factor
-	panel_opciones.position.y = (area.y - 610.0 * factor) * 0.5
+	panel_opciones.position.y = (area.y - 540.0 * factor) * 0.5
 	OPCIONES_X_VISIBLE = (area.x - 520.0 * factor) * 0.5
 	var tema := preload("res://assets/sprites/ui/nordic_carved_v1/nordic_gameplay_theme.tres")
 	panel_opciones.theme = tema
@@ -644,20 +643,30 @@ func _ajustar_opciones() -> void:
 			node.remove_theme_stylebox_override("normal")
 			node.remove_theme_stylebox_override("focus")
 	var fondo: Panel = panel_opciones.get_node("FondoOpciones")
-	fondo.size = Vector2(520, 610)
+	fondo.size = Vector2(520, 540)
 	var estilo := StyleBoxFlat.new()
 	estilo.bg_color = Color(0.045, 0.07, 0.085, 0.97)
 	estilo.set_corner_radius_all(12)
 	fondo.add_theme_stylebox_override("panel", estilo)
 	var titulo: Label = panel_opciones.get_node("TituloOpciones")
+	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	titulo.position = Vector2(28, 18)
 	titulo.size = Vector2(464, 42)
 	titulo.add_theme_font_size_override("font_size", 28)
 	var lista: VBoxContainer = panel_opciones.get_node("ListaOpciones")
-	lista.position = Vector2(28, 78)
-	lista.size = Vector2(464, 500)
+	lista.position = Vector2(68, 74)
+	lista.size = Vector2(384, 452)
 	lista.add_theme_constant_override("separation", 8)
 	for child in lista.get_children():
+		if child is Label:
+			child.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		if child is Button and not child.has_theme_stylebox_override("normal"):
+			for estado in ["normal","hover","pressed","hover_pressed","disabled"]:
+				var base := tema.get_stylebox(estado, "Button") as StyleBoxTexture
+				if base:
+					var marco := preload("res://scripts/ui/marco_nordico.gd").crear(base.texture, 138, Vector2(22,18), Vector2(26,7))
+					marco.modulate_color = base.modulate_color
+					child.add_theme_stylebox_override(estado, marco)
 		if child is BaseButton or child is Slider:
 			child.custom_minimum_size = Vector2(0, 38)
 			if child is Button: child.add_theme_font_size_override("font_size", 18)

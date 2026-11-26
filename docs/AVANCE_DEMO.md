@@ -1,5 +1,151 @@
 # Avance de Implementación de la Demo (`plandeescenasWOTN.docx`)
 
+## Actualización vigente: recorrido, presentación y duración — 25/11/2026
+
+Esta sección prevalece sobre las entregas históricas. La estimación de duración es un análisis del contenido y código actuales, no una partida completa cronometrada.
+
+### Cambios implementados
+
+- Visión mágica: se aprende únicamente al pulsar la acción de interacción junto a la runa de entrada de la cueva (alcance 2.5 m). Acercarse no la desbloquea. Indicador «Examinar runa»; respeta los bloqueos de interacción/encuentro. El desbloqueo habilita visión en exploración y Analizar en combate, se conserva durante la sesión y se reinicia con Nueva partida.
+- Ofrenda: recibir el encargo de la abuela abre la cueva; vencer al grupo doble permite colocar la ofrenda en el brasero de mitad del túnel. Volver a hablar con la abuela concede Barrida Torbellino y abre el paso al bosque. Colocar la ofrenda por sí sola no concede esas recompensas. Los consejos de la abuela se presentan como exploración.
+- Casa de Finn: fachada crema cálido y madera oscura, porche y tejado rojo. Sustituye la paleta verde salvia anterior.
+- Arenas según lugar del encuentro: bosque, cueva, ruinas, pueblo y casa. Decoración y ambientación animada por entorno; troncos y rocas 3D, formaciones de cueva, pórticos y muros, cercas, vigas y mesas. Zona central libre para los combatientes. Se conserva la opción de escenario personalizado.
+- Estado real de ruinas: cuatro encuentros normales (dos individuales y dos dobles), más el Coloso. El mandoble aún se obtiene mediante el pedestal; el acertijo sigue pendiente. El acceso al jefe todavía no exige derrotar todos los Jarritos.
+
+### Objetivo de duración
+
+Objetivo solicitado: demo de aproximadamente **20 minutos**.
+
+| Tramo actual | Estimación de primera partida |
+| --- | --- |
+| Casa, diario y Erland | 1–2 min |
+| Encargo de troncos, guardián y entrega | 3–4 min |
+| Pueblo, abuela y búsqueda de la cueva | 1–2 min |
+| Cueva, runa, equipo, combate doble, ofrenda y regreso | 4–5 min |
+| Regreso a la cueva, bosque y ruinas | 4–6 min |
+| Coloso y cierre | 2–3 min |
+| Total | **15–22 min** |
+
+Punto medio aproximado: 18 minutos. Ruta conocida evitando encuentros: estimación de 10–14 minutos, no medición. Supuestos: lectura normal, algo de exploración, sin derrotas; equipo, dominio de QTE y encuentros opcionales modifican la duración. No se cuenta la decoración como contenido jugable adicional ni los pendientes como ya implementados.
+
+### Recomendaciones pendientes de implementación y validación
+
+1. Priorizar el acertijo de runas ya previsto para el mandoble: objetivo de 2–3 minutos, pista clara y poco recorrido repetido. Tres activaciones son una propuesta de diseño, no una configuración ya aprobada o implementada.
+2. Completar el pasaje/cofre secreto de visión en la cueva: 1–2 minutos opcionales y recompensa útil.
+3. Introducir las variantes a distancia y kamikaze previstas sustituyendo encuentros repetitivos; no aumentar automáticamente el número de combates.
+4. Balancear el Coloso hacia aproximadamente 2 minutos. Actualmente tiene 40 HP; medir con el equipo real antes de cambiar estadísticas o patrones.
+5. Realizar tres pruebas con personas que no conozcan el mapa. Cronometrar por tramo desde Nueva partida hasta el final y registrar derrotas, desvíos, tiempo de orientación y tiempo de combate.
+
+Meta de ajuste propuesta: **18–22 minutos de recorrido principal y 22–25 con secretos**, pendiente de medición. No ampliar el mapa ni añadir misiones de relleno antes de esas pruebas. La recomendación de no exigir limpiar todos los Jarritos solo para alargar la demo NO cambia por sí misma el requisito todavía planificado de fase 6; resolver esa decisión de diseño antes de implementarlo.
+
+### Evidencia y límites
+
+- `vision_test.gd`: última ejecución, 16 comprobaciones aprobadas, 0 fallos; incluye proximidad sin aprendizaje, interacción lejana, interacción válida, persistencia de sesión, combate y reinicio.
+- `entornos_preview.gd`: cinco arenas cargadas correctamente; capturas de las cinco y exterior de Finn revisadas.
+- `encuentros_test.gd`: 34 comprobaciones, 0 fallos tras enriquecer las arenas.
+- Son resultados de las entregas anteriores a esta actualización documental; no se han repetido al editar estos documentos. Pendientes: partida completa cronometrada, revisión con mando, balance, mezcla final y guardado/carga en disco. No se declara cerrada la fase 7.
+
+## Estado vigente — 25 de noviembre de 2026
+
+Este resumen sustituye los estados de las entradas históricas inferiores. «Implementada» indica funcionalidad disponible; no equivale a haber cerrado toda la revisión manual. Estado contrastado con código y validaciones registradas. Las pruebas nuevas de 2.6 constan en la entrega del 24/11 al final del documento.
+
+| Fase | Estado actual | Qué falta para cerrarla |
+| --- | --- | --- |
+| 0 — Baseline | Completada | Sin trabajo pendiente del baseline original. |
+| 1 — Recorrido y estado | Implementada | Revisión final de recorrido, cámaras y transiciones con teclado y mando en fase 7. Persistencia en disco corresponde a 2.5C. |
+| 2 — Casa y tutorial | Implementada; revisión manual pendiente | Encargo de troncos con recepción y entrega implementados. Falta recorrido manual completo y balance del tutorial. |
+| 2.5A — Inventario de exploración | Implementada | Revisión final de interfaz y mando en fase 7. |
+| 2.5B — Objetos en combate | Implementada | Comprobación manual con mando físico; consumo, selección y cancelación ya funcionan. |
+| 2.5C — Organización y persistencia | Parcial | Guardado/carga completos en disco: inventario, equipo, encargos de troncos y ofrenda, secuencia de runas, descubrimientos y derrotas requeridas. Actualmente se conserva estado durante la sesión. |
+| 2.5D — Equipamiento | Funcional; cierre parcial | Arte definitivo del chaleco, revisión de colocación del botín, balance y mando. Espada, hacha, mandoble y chaleco ya funcionan; comparación, ranuras y bonos están integrados. |
+| 2.6 — Combate ampliado | Funcional; cierre parcial | Bloqueo, aturdimiento con inmunidad, críticos, huida probabilística e iniciativa estable implementados. Faltan balance jugando, prueba manual con mando y arte definitivo; interacción con el futuro kamikaze en fase 5. |
+| 2.7 — Visión mágica | Parcial: base funcional | Aprendizaje por interacción con la runa de la cueva y análisis implementados. Falta pasaje/cofre secreto de fase 4 y revisión con mando. |
+| 2.8 — Audio y música | Base funcional; mezcla pendiente | Prioridades, límites de SFX y restauración musical implementados. Faltan mezcla auditiva y selección definitiva de pistas. |
+| 3 — Vecindad y pueblo | Encargos implementados; revisión pendiente | Troncos de Erland y ofrenda de la abuelita implementados. Falta recorrido manual completo con teclado y mando. |
+| 4 — Cueva | Parcial | Ofrenda y Barrida Torbellino implementadas; chaleco colocado. Faltan Jarrito a distancia, pasaje/cofre secreto mediante visión y validación de botín con inventario lleno. |
+| 5 — Bosque y ruinas | Parcial | Acertijo de la espada colosal: una runa por zona de ruinas, identificada por su cantidad de pilares, y orden de activación indicado junto a la espada. Además, Jarrito kamikaze, grupos mixtos, secretos y registro de derrotas requeridas. |
+| 6 — Jefe y final | Parcial; base implementada | Puerta condicionada a todos los Jarritos requeridos, contador de faltantes, persistencia del requisito y adaptación del jefe a las nuevas reglas. Jefe, recompensa y final ya tienen flujo implementado. |
+| 7 — Pulido y validación | Parcial | Balance para una demo de unos 20 minutos, revisión visual/auditiva, accesibilidad, partida completa cronometrada con teclado y mando y limpieza de avisos de recursos retenidos en pruebas. |
+
+El arco fue eliminado por petición del usuario: no es un pendiente ni debe reintroducirse para cerrar equipamiento. La infraestructura genérica de distancia permanece sin arma disponible. El Jarrito a distancia de fase 4 es un enemigo distinto y sigue planificado.
+
+Apoyo ya disponible: `scenes/combat/tests/LaboratorioCombate.tscn`, con catálogo automático de equipo y combates contra uno y tres Jarritos. Evidencia registrada: familias de armas 23 comprobaciones tras retirar el arco, catálogo 9, laboratorio 10 y equipamiento 14; son resultados previos, no una ejecución nueva.
+
+**Siguiente trabajo recomendado:** continuar fase 4 con pasaje/cofre secreto mediante visión y Jarrito a distancia; después acertijo de fase 5 y persistencia completa de 2.5C antes de cerrar fase 6. La ofrenda de la abuelita (3–4) ya está implementada, pendiente de recorrido manual.
+
+Los encargos de troncos de Erland (2–3) y ofrenda de la abuelita (3–4) están implementados. El acertijo de runas por cantidad de pilares para liberar la espada colosal (5) sigue pendiente.
+
+Plan detallado y criterios de cierre: [AMPLIACION_FASES.md](AMPLIACION_FASES.md).
+
+## Historial de implementación
+
+Las entradas fechadas que siguen conservan el estado de cada entrega. Para pendientes actuales, usar exclusivamente el resumen vigente anterior.
+
+## Texturas QTE integradas — 22 de noviembre de 2026
+
+ComandoAccion usa los seis PNG nórdicos para botón, anillo, flechas y resultados. Márgenes transparentes normalizados mediante atlas en memoria, conservando proporciones y etiquetas dinámicas; tiempos de precisión intactos. Vista de los estados revisada y 23 comprobaciones de familias de armas sin fallos.
+
+## Retirada del arco — 22 de noviembre de 2026
+
+Arco de cazador eliminado del catálogo, su icono y el botín del bosque por petición del usuario. El laboratorio ofrece espada, hacha y mandoble, además del chaleco. Las menciones anteriores al arco son historial de desarrollo y no describen el contenido vigente. La infraestructura genérica de armas a distancia queda sin ningún objeto disponible. Reiniciar la ejecución del juego para descartar recursos que ya estuvieran cargados en memoria.
+
+## Ataques por familia — 21 de noviembre de 2026
+
+Primera entrega de 2.6: doble corte ligero, golpe cargado colosal y disparo con proyectil a distancia, seleccionados automáticamente por el arma equipada. QTE por impacto, interrupción de la secuencia al derrotar al objetivo y retorno a la formación. Armas y proyectil con presentación provisional. Validación: 36 comprobaciones de familias, 14 de equipamiento y 22 de consumibles sin fallos; disparo revisado en captura. Sigue pendiente bloqueo, stun, críticos, huida probabilística, desempates, balance y animación definitiva.
+
+
+## Catálogo de equipo ampliado — 21 de noviembre de 2026
+
+Arco de cazador (+3 ATQ) y chaleco de cuero (+2 DEF) disponibles en inventario y laboratorio. Botín fijo en bosque y cueva respectivamente, con recogida persistente en memoria que no se pierde con inventario lleno ni se duplica al volver. Iconos SVG provisionales propios. 39 comprobaciones pasaron (catálogo 9, inventario 20, laboratorio 10). Continúa pendiente el disparo real del arco y los patrones de familias de 2.6; revisión artística de iconos y colocación también pendiente. El test de inventario conserva el aviso de recursos retenidos al cerrar.
+
+
+## Laboratorio de combate — 19 de noviembre de 2026
+
+Añadida `scenes/combat/tests/LaboratorioCombate.tscn` (F6), con catálogo automático de equipo, encuentros contra uno y tres Jarritos, reposición de HP/consumibles, cancelación y restauración del estado al abandonar. Diez comprobaciones sin fallos. Uso y extensibilidad en [LABORATORIO_COMBATE.md](LABORATORIO_COMBATE.md).
+
+## Equipamiento inicial — 19 de noviembre de 2026
+
+Fase 2.5D parcial: espada corta, hacha y mandoble equipables; ranuras arma/armadura, comparación de atributos y botón Equipar/Desequipar en inventario. Bonos separados de estadísticas base, respetando mejoras permanentes y niveles; retirada de última unidad limpia equipo. Mandoble ahora aporta su +4 ATQ solo equipado. El combate toma las estadísticas efectivas.
+
+Validado: 14 comprobaciones de equipamiento, 20 de inventario, 22 de consumibles y 23 de ruinas, todas sin fallos. Captura del inventario revisada tras estabilizar el layout. La prueba de ruinas sigue avisando de recursos retenidos al cerrar. Pendientes: catálogo y botín de armadura/arma a distancia, iconos correspondientes, prueba manual con mando, balance y comportamientos de familias en 2.6. Detalles en AMPLIACION_FASES.md.
+
+
+## Menú de acciones en cuadrícula — 19 de noviembre de 2026
+
+Panel inferior ancho con Atacar / Habilidades en la primera fila y Objetos / Huir en la segunda. Atacar conserva la primera acción (golpe básico); las acciones adicionales desbloqueadas se agrupan en Habilidades, con paginación y Volver. Navegación en dos ejes mediante las acciones existentes, ratón y cancelación sin gasto. Se conserva el marco nórdico y se ocultan título/descripción en el menú principal para mantenerlo compacto. Captura 1280×720 revisada; 22 comprobaciones de consumibles, disposición, navegación y selección de habilidades sin fallos.
+
+
+## Primera implementación de la ampliación — 19 de noviembre de 2026
+
+- **2.5B implementada:** menú Objetos en combate con consumibles del inventario compartido, cantidades actuales, páginas de dos objetos y selección de un aliado vivo. Confirmar una curación válida consume exactamente una unidad y resuelve el turno; cancelar el objeto o el objetivo no consume nada. Vida llena, enemigos, aliados caídos, claves y objetos ausentes se rechazan sin gasto.
+- La curación usa los HP actuales del combatiente y sincroniza los de Finn con GameState. La última unidad desaparece del inventario; no hay revivir ni guardado nuevo.
+- Controles existentes: navegación `ui_*`/movimiento, confirmar `ui_accept`/`interact`, volver `ui_cancel` o botón Volver. Sin nuevas acciones de entrada. Menú paginado para limitar su altura y conservar los márgenes del diseño.
+- Validación: `consumibles_combate_test.gd` **15 PASS**, `inventario_fase25_test.gd` **20 PASS**, `encuentros_test.gd` **34 PASS**. Prueba de selección/cancelación dentro del turno real y captura gráfica a 1280×720 revisada. El test de inventario sigue avisando de recursos retenidos al cerrar; no se ha corregido ese aviso en este cambio. Falta prueba manual con mando físico.
+- Siguiente ampliación: **2.5D, equipamiento**. No se consideran implementados equipo, bloqueo, stun, visión, probabilidades ni gestión de audio por este cambio.
+
+
+## Ampliación del plan — 19 de noviembre de 2026
+
+Asignación detallada, separación de ampliaciones sobre fases implementadas, dependencias y bibliotecas gratuitas en [AMPLIACION_FASES.md](AMPLIACION_FASES.md). Esta actualización cambia el alcance planificado; no declara nuevas mecánicas implementadas ni nuevas pruebas ejecutadas.
+
+| Fase | Alcance añadido | Estado del añadido |
+| --- | --- | --- |
+| 1 y 2 — Recorrido/casa | Extender progreso y tutoriales cuando se integren las nuevas mecánicas; conservar el trabajo implementado. | Planificado |
+| 2.5A — Inventario de exploración | Conservar la base implementada; separar equipamiento en 2.5D. | Sin cambio funcional |
+| 2.5B — Objetos en combate | Mantener el alcance pendiente de consumibles. | Pendiente |
+| 2.5C — Organización/persistencia | Incluir equipo, descubrimientos y derrotas necesarias para el jefe en el guardado completo. | Planificado |
+| **2.5D — Equipamiento (nueva)** | Equipar armas/armaduras y definir familias ligeras, colosales y a distancia. | Pendiente |
+| **2.6 — Combate ampliado (nueva)** | Ampliar QTE de ataque y añadir bloqueo; stun; comportamiento de armas; críticos y huida probabilísticos. Conservar iniciativa por velocidad ya existente. | Pendiente; reutiliza ataque con QTE, esquive e iniciativa actuales |
+| **2.7 — Visión mágica (nueva)** | Revelar debilidades, pistas y pasajes secretos. | Pendiente |
+| **2.8 — Audio y música (nueva)** | Controlar duplicación/superposición de sonidos y añadir música ambiental por zona. | Pendiente |
+| 3 — Vecindad/pueblo | Más NPCs y enseñanza gradual de sistemas. | Planificado sobre fase parcial |
+| 4 — Cueva | Jarrón a distancia y primera aplicación de visión a pista/pasaje/cofre. | Planificado sobre fase parcial |
+| 5 — Bosque/ruinas | Jarrón kamikaze, grupos mixtos, secretos y registro de jarrones requeridos. | Planificado sobre fase parcial |
+| 6 — Jefe/final | Acceso condicionado a derrotar todos los jarrones enemigos de la demo; contador y persistencia de progreso. | Pendiente |
+| 7 — Pulido | Balance integral y revisión de audio, QTE, equipo y progresión. | Planificado sobre fase parcial |
+
+Orden recomendado: **2.5B → 2.5D → 2.6 → 2.7 → 2.8 → completar 3 → 4 → 5 → 6 → 7**. Integrar 2.5C tras definir los nuevos datos y antes de cerrar 6. Este orden sustituye la recomendación anterior de pasar directamente de 2.5B a 3. El estado implementado registrado el 16 de noviembre sigue siendo la base histórica.
+
 ## Correcciones de pruebas Gupi — 16 de noviembre de 2026
 
 Revisión de dos videos y pruebasgupi.docx. Detalles, validaciones y recomendaciones en [REVISION_GUPI.md](REVISION_GUPI.md).
@@ -43,7 +189,7 @@ El proyecto es una demo en desarrollo en Godot 4.7.2, renderizador GL Compatibil
 | 1 — Recorrido y estado | Implementada: cinco zonas conectadas de ida y vuelta | Recorrido manual exhaustivo; el estado entre mapas vive en memoria, no es guardado en disco. |
 | 2 — Casa | Implementada: diario/tutorial, muebles provisionales, escalera, progenitor y salida | Arte definitivo, revisión auditiva y recorrido con mando físico. |
 | 2.5A — Inventario de exploración | Implementada | Revisar excedentes entregados directamente por NPC/cofres/combate. Los pickups conservan sobrantes. |
-| 2.5B — Objetos en combate | Pendiente | Selección, objetivo, cancelación y gasto de turno/consumible. |
+| 2.5B — Objetos en combate | Implementada; revisión manual con mando pendiente | Selección, objetivo, cancelación y gasto de turno/consumible. |
 | 2.5C — Organización y persistencia | Parcial: nueve iconos nórdicos integrados | Filtros y guardado/carga de partida completa. |
 | 3 — Vecindad y pueblo | Parcial: mapas, Jarritos, persecución, grupo, decoración e iluminación | Contenido narrativo, recompensa única del NPC, justificación del arbusto y pulido de colisiones/encuadres. |
 | 4 — Cueva | Parcial: túnel, cámaras, transiciones y materiales | Encuentro, cofre oculto, botín y relieve definitivo. |
@@ -410,3 +556,167 @@ Reducida la escala visual de exploración al 75% (32 px × 0.08 × 0.75 = 1.92 u
 
 ## Arbustos del pueblo — 17/11/2026
 Añadidos 65 arbustos dense_bush bajo ArbustosPueblo, editables en la escena. Escalas 0.48–0.78, orientación variada, iluminación y sombras activas. Posiciones excluyen celdas de caminos con margen, casas, NPCs, fuente y mobiliario; arbustos decorativos sin bloqueo físico. Revisadas capturas de calles y plaza con assets_preview y decoration_preview, sin errores de carga.
+
+## Validación de integración ambiental — 22/11/2026
+
+Ambientación animada integrada en exterior de casa, pueblo, bosque y arena. Se reutilizan hoja verde, libélula y ave con movimiento procedural y recepción de iluminación. Validaciones ejecutadas: ambient_animation_test.gd (movimiento, pausa, parpadeo y 100 segundos simulados) y ambient_maps_test.gd (cuatro escenas, 161 elementos, recursos, iluminación y altura local de arena), sin errores. Prueba gráfica Compatibility del pueblo revisada. Pendiente recorrido visual completo y benchmark; aleteo dibujado no disponible en los assets actuales. Detalles en ASSETS_INTEGRACION.md y ANIMACIONES_PENDIENTES.md.
+
+## Cobertura exterior ampliada — 22/11/2026
+
+Añadidos 24 arbustos en grupos irregulares alrededor de la casa, con escalas 0.68–0.94, recepción de luz y colisión del prefab. Acceso a la puerta libre. Ambientación ampliada de 12 a 29 volúmenes: patios y caminos de vecindad, calles/plaza del pueblo, recorrido del bosque y ruinas, y fondo de combate. Cantidades totales por escena: vecindad 128, pueblo 116, bosque 205, arena 24. Incluyen hojas, libélulas y aves; mantienen las animaciones y la pausa existentes. Casa interior y cueva excluidas explícitamente.
+
+## Integración en la cueva — 24/11/2026
+
+World_Cave instancia CaveAmbientSprites en cinco sectores (X=8, 21, 42, 63 y 79), a 0.03 sobre el suelo y con altura de emisión 5.7, bajo el techo. Total: 30 gotas, 80 motas de polvo, 5 fragmentos ocasionales y 10 capas de bruma. Cantidades fijas y semillas distintas; sin colisión, daño ni bloqueo del paso. Se conserva la pausa del árbol y la profundidad.
+
+Gotas y fragmentos reciben luz local. Polvo y bruma emplean color tenue sin sombreado adicional para conservar lectura en sectores oscuros; no emiten luz ni iluminan la cueva. La bruma conserva mezcla alfa suave. Los sprites de hojas, insectos y aves siguen excluidos de los interiores.
+
+Validación: cave_ambient_animation_test.gd pasa (cuatro tipos, movimiento, pausa y 120 segundos simulados); cave_ambient_map_test.gd pasa (125 sprites en cinco sectores dentro de los límites del túnel durante 30 segundos simulados por sector). Captura del escenario real revisada en Compatibility. No se realizó benchmark ni recorrido manual completo.
+
+## Fase 2.6 — Mecánicas de combate implementadas — 24/11/2026
+
+- Jarrito común: el QTE defensivo exitoso reduce el daño un 65 % (daño recibido = redondear el 35 %, mínimo 1 HP); el bloqueo perfecto, dentro de ±40 ms del impacto, anula todo el daño, incluido el crítico. Fallar o pulsar antes recibe daño completo. Una sola ventana por impacto, sin salto de esquive. El Pot heredado y el Coloso conservan el esquive en sus acciones específicas.
+- Aturdimiento acumulativo: umbral 6; Coloso 12. Golpe básico y barrida añaden 1 por objetivo/impacto, arma ligera 1 por corte (máximo 2 por acción), colosal 3. Alcanzar umbral hace perder la siguiente acción. Después hay inmunidad hasta finalizar la siguiente acción propia; sin acumulación sobre muertos, aturdidos o inmunes. Estado visible en HUD. El comportamiento de la futura carga kamikaze sigue perteneciendo a fase 5.
+- Críticos aleatorios independientes del QTE: probabilidad y multiplicador editables en BattlerStats (10 % y ×1.5 iniciales). Impactos ofensivos usan la resolución común; autodaño no hace crítico. El bloqueo se aplica después del crítico. El daño mostrado se limita a los HP realmente perdidos. El equipo conserva los valores base de crítico.
+- Iniciativa estable: velocidad descendente, aliados primero en empate y orden de formación dentro del mismo bando.
+- Huida: porcentaje visible en el botón. Probabilidad = 50 % + 2.5 puntos por diferencia entre las velocidades máximas vivas de ambos bandos + 15 puntos por fallo, limitada a 25–95 %. Fallar gasta el turno y continúa la IA; acertar sincroniza estado y cierra como HUIDA sin recompensa. permitir_huida configurable por encuentro; desactivada y anunciada en el jefe, sin gastar turno al seleccionar el botón bloqueado.
+- Conservados el menú 2×2, texturas QTE, consumibles, ataques equipados y laboratorio. No se ha reintroducido el arco.
+
+Validación ejecutada: fase26_test.gd (35 comprobaciones, individual/grupal y render Compatibility), familias_armas_test.gd (23), consumibles_combate_test.gd (22), equipamiento_test.gd (14), encuentros_test.gd y jarrito_combat_test.gd, sin fallos de comprobación. Captura del HUD grupal revisada. Persisten avisos de recursos retenidos al cerrar equipamiento y avisos de UID duplicados de sprites heredados al abrir el editor; no se atribuyen a esta entrega. Falta balance jugando, mando físico y arte definitivo de ataques; no se declara cerrada la fase 7.
+
+Siguiente implementación: 2.7, visión mágica. Los encargos de troncos/ofrenda, acertijo de runas y demás ampliaciones de escenarios conservan sus pendientes.
+
+
+## Ajustes de stun, QTE y audio — 24/11/2026
+
+- Barra de stun porcentual en el HUD de aliados/enemigos, con estados Aturdido, Inmune y Derrotado.
+- QTE: texto separado del anillo, base y tecla centradas, proporción del asset conservada y posición limitada a pantalla. Feedback de resultado centrado como conjunto.
+- Bloqueo perfecto: 0 daño (±40 ms). Exitoso: reducción del 65 %, redondeando HP restantes al entero más cercano (mínimo 1). Fallo/anticipado: daño completo.
+- Carpetas de audio renombradas a impactos_fisicos y acciones_rpg, licencias CC0 preservadas. Doce sonidos identificados e integrados en golpes, armas, Jarrito, bloqueos, inventario, cursor, recogida y cofre. Detalle en AUDIO_INTEGRACION.md. Los reproductores modificados usan SFX.
+- Validación: qte_estado_test.gd (27 comprobaciones), fase26_test.gd (35), familias_armas_test.gd (23) y jarrito_combat_test.gd sin fallos. Captura del HUD grupal y QTE revisada en Compatibility. Importación de los doce sonidos verificada; falta revisión auditiva de mezcla y prueba con mando físico.
+
+- Restaurado data/default_bus_layout.tres, ausente pese a estar configurado en project.godot. Canal SFX verificado para que el control de efectos tenga destino real.
+
+## Visión mágica — fase 2.7, 24/11/2026
+
+Base funcional integrada. Acercarse a la estela de entrada de World_Cave enseña visión; V o botón superior del mando revela las pistas configuradas dentro de 8 unidades. No funciona durante pausa, diálogo, transición o encuentro. Dos pistas colocadas, sin bloquear el camino principal ni ocultar el equipo ya disponible.
+
+Habilidades → Analizar permite seleccionar un enemigo vivo y consultar su resistencia real al stun y consejo configurado. Consume un turno; cancelar la selección no lo consume. Jarrito y Coloso tienen IDs independientes. El resultado se conserva durante la sesión y puede releerse en la descripción de Analizar al reencontrar esa especie. Nueva partida borra habilidad y descubrimientos.
+
+Validación: vision_test.gd, 14 comprobaciones sin fallos, incluyendo selección/cancelación/turno real, recarga de zona y reinicio. Captura Compatibility de la cueva revisada. Regresión fase26_test.gd sin fallos. Siguen pendientes pasaje/cofre secreto de fase 4, guardado en disco de 2.5C y prueba manual con mando. No se declara 2.7 completamente cerrada.
+
+## Exterior de la cueva naturalizado — 24/11/2026
+
+Reemplazados el bloque CSG y la abertura plana de BocaCueva por ExteriorCuevaNatural.tscn: contorno asimétrico, arco irregular, paredes interiores y oscuridad al fondo, con material fractured_rock triplanar iluminado por el escenario. Pedregal de distintas alturas y orientaciones en la base; sustituidos los muros rectos Muro2/Muro3 del acceso por rocas con colisión. Geometría guardada en escena, sin generación durante el juego; herramienta reproducible en tools/construir_exterior_cueva.gd.
+
+Conservadas posición y configuración de Salida_Cueva y Llegada_DesdeCueva. Tres rayos de acceso libres de obstáculos y capturas desde cámara de sector y vista general revisadas en Compatibility.
+
+## Fase 2.8 — Gestión de audio — 24/11/2026
+
+- DirectorAudio limita sus efectos gestionados a 12 simultáneos, dos copias por clave y separación de 60 ms. Prioridades: adorno 0, interfaz/recogida 1, impactos 2 y QTE/jingles 3. En saturación solo desplaza un efecto de prioridad inferior. Alertas 3D de Jarritos conservan distancia/volumen y comparten una ventana de 400 ms para evitar el triple aviso.
+- Integrados los reproductores de arena, battlers, inicio de encuentro, pausa y recogida. Los sonidos asociados a la arena se eliminan con ella; victoria se dirige al canal musical de combate. Otros efectos 3D existentes no se convierten en audio global.
+- Canales Music, MusicWorld y MusicCombat. El deslizador musical controla menú, zonas, combate y victoria. El de efectos conserva su valor al regresar al menú. Ajustes durante la sesión; persistencia de opciones en disco no incluida.
+- MusicaZona en casa, vecindad, pueblo, cueva y bosque: bucle, entrada gradual y volumen editable. Reutiliza MusicaMenu.mp3 como pista provisional a distintos niveles, NO cinco composiciones nuevas. El evento del árbol conserva Man_music.ogg.
+- Al reservar un encuentro se pausan las pistas del mundo y se conserva su posición; al liberar por victoria, derrota, huida o cancelación se restaura su estado anterior. Referencias débiles impiden reactivar reproductores de mapas eliminados. Música nueva registrada durante combate permanece pausada hasta el cierre.
+- Validación: audio_fase28_test.gd (17 comprobaciones, sin avisos de recursos al cierre tras limpiar playback) y encuentros_test.gd (34 comprobaciones, sin fallos; incluye huida real, cancelación, cambio de mundo, eliminación de arena y grupos). Importación/editor sin errores de script; permanecen los avisos anteriores de UID duplicados de sprites del padre.
+- Pendiente: escuchar y ajustar mezcla en juego, elegir pistas específicas de cada entorno y completar revisión con mando. No se declara cerrada la fase 7 ni se presenta la música provisional como definitiva.
+
+## Pulido solicitado — 24 de noviembre de 2026
+
+- QTE: anillo y botón comparten centro óptico; se retiran instrucciones superpuestas. Se conserva el símbolo del botón y las calificaciones como feedback textual.
+- Menú: nueva pestaña Equipo, con ranuras de arma/armadura, iconos, bonos y selección de objetos poseídos; permite equipar y retirar. Marco fijo de 960×600, escalado al viewport, descripción desplazable y cuadrícula de cuatro columnas.
+- Pueblo: tres sectores de ambientación viva al oeste. Jardineras apartadas de puertas/cruce y escalas negativas corregidas. Retirados los tres Jarritos del encuentro triple del pueblo; el laboratorio de combate mantiene sus grupos de prueba.
+- Chaleco: mayor tamaño, iluminación del escenario, color moderado y flotación reducida. Sigue pendiente su arte definitivo.
+- Ruinas: material de suelo con repetición triplanar a escala uniforme y tono pétreo verdoso, sin estiramiento de la textura en plataformas grandes.
+- Visión: pulso de filtro cian tenue y sonido al activar la habilidad en exploración y análisis de combate; el filtro desaparece en menos de un segundo.
+- Validación ejecutada: pulido_interfaz_test 10 PASS, vision_test 14 PASS, equipamiento_test 14 PASS y qte_estado_test 27 PASS, sin fallos funcionales. Revisadas capturas del menú, QTE, pueblo, cueva y ruinas. Persisten avisos de recursos retenidos al terminar equipamiento_test y dos texturas al cerrar la prueba gráfica de interfaz; no se consideran cierre de la limpieza de fase 7. La mezcla de audio y el mando físico requieren revisión manual.
+
+Estas correcciones no completan los encargos y acertijos pendientes de fases 2–6 ni la persistencia en disco de 2.5C.
+
+## Ajustes de cofre, menú, oeste y timing — 24 de noviembre de 2026
+
+- El chaleco de la cueva ahora se obtiene abriendo un cofre. Conserva la clave anterior de recogida, no duplica el objeto al volver al mapa y permite reintentar con inventario lleno.
+- El oeste del pueblo recibe 27 elementos estáticos: ocho arbustos, seis grupos de hierba, cinco flores, cuatro rocas, dos bancas y dos jardineras. Distribuidos fuera del camino y accesos.
+- Menú: retirado el resumen de arma/armadura bajo las pestañas; márgenes interiores mayores en los cuatro lados y distribución de inventario ajustada. Se mantiene el marco fijo. Capturas revisadas de Inventario, Estadísticas y Equipo.
+- Aves: rutas en ambos sentidos con orientación calculada respecto a la cámara; dejan de deslizarse de espaldas.
+- QTE: retirado el texto flotante «¡QTE!». Diana dorada fija y destello durante la ventana perfecta; los ataques de puño y armas usan ±40 ms para esta calificación visual, sin modificar sus bonos de daño. El bloqueo mantiene sus reglas de reducción de daño.
+- Validación: prueba de interfaz/cofre 13 PASS; QTE 33 PASS; aves cuatro combinaciones de dirección/cámara verificadas. Capturas del oeste y del indicador perfecto revisadas. Persisten los dos avisos de texturas retenidas al salir de la prueba gráfica de interfaz y los UID duplicados ya registrados en assets de Erland.
+
+## Ambientación sonora por zona — 24/11/2026
+
+Integrada la carpeta sugAmbience mediante diez capas (nueve audios): fuego en planta baja, viento/aves en vecindad y pueblo, fuente localizada, aire/gotas en cueva, bosque y campanillas localizadas en ruinas. Control por SFX, fundidos cruzados, pausa durante encuentros y limpieza al cambiar mapas. Prueba ambiente_audio_test: 54 PASS, cero fallos. Detalle y archivos excluidos en AUDIO_INTEGRACION.md. Pendiente escucha subjetiva y ajuste fino; no cierra mezcla de fase 2.8/7.
+
+## Sotobosque decorativo — 24/11/2026
+
+Ampliada la decoración entre árboles de fondo en World, World_Town y World_ForestRuins: césped y flores bajas predominantes, rocas y nieve intercaladas, con grupos irregulares y alturas variables. Añadido wildflowers al generador; todos los elementos se apoyan mediante el borde visible del sprite. Se reutilizan los límites de bosque para no invadir caminos ni accesos y no se añaden colisiones. Distribución determinista. Prueba sotobosque_test verifica presencia de los cuatro tipos en los tres mapas y límites exteriores de World/Town; ejecución visual sin errores y captura del pueblo revisada. No se ha realizado perfilado de rendimiento integral tras aumentar la densidad.
+
+## Fases 2–3: encargo de troncos — 24/11/2026
+
+Implementado el encargo de Erland: conversación en casa, montón en el sector norte de World (frente a la casa, junto al camino), guardián solitario, recogida única y entrega al regresar. Erland cambia sus líneas según recibido/recogido/entregado. Los troncos se registran como estado de misión y no consumen espacio de inventario. Cuatro claves encargo.troncos.* sobreviven cambios de mapa y se limpian en Nueva partida; guardado en disco sigue pendiente en 2.5C.
+
+Guardián específico con 10 HP y 3 ATQ, velocidad de persecución reducida. El contacto inicia combate; enseñanza separada antes del primer turno de Finn (Atacar y timing) y del primer turno enemigo (bloqueo y perfecto). Tutorial opcional del encuentro, sin texto adicional sobre el QTE. Huir, perder o cancelar no libera el botín. Derrota y recogida únicas; el resto de Jarritos conserva sus parámetros.
+
+Validación ejecutada: troncos_test 11 PASS (transiciones de estado y señales de resultados, recogida, entrega, repetición y reinicio); encuentros_test 34 PASS, cero fallos. Ubicación revisada en captura. Pendiente jugar el recorrido completo con teclado y mando y ajustar balance; las pruebas de misión no sustituyen esa partida manual.
+
+Siguiente bloque: encargo de ofrenda de la abuelita y desbloqueo de Barrida Torbellino al colocarla en la cueva (fases 3–4), seguido del pasaje secreto y acertijo de runas. Esta entrega no cierra toda la fase 3.
+
+Incidencia identificada durante importación: assets/audio/sugAmbience/4.-cueva larga/sr/drip_loop1.wav no es PCM/IEEE float compatible con Godot. No está referenciado por las capas ambientales integradas; pendiente convertirlo si se quiere utilizar.
+## Ajustes del recorrido y tutorial — 24/11/2026
+- Erland advierte de un ruido entre la leña sin explicar las reglas del combate; indica el claro al final del sendero que rodea la roca grande.
+- Troncos y guardián trasladados a ese claro. Eliminado el Jarrito independiente: queda un encuentro solitario.
+- Ampliada la colisión de SwitchC_1_2 para cubrir los laterales del camino sin modificar los ángulos de cámara.
+- Añadidas 34 decoraciones de hierba, flores y rocas a los bordes del sendero, dejando libre el paso.
+- Banner del tutorial centrado debajo del HUD, con ancho limitado y salto de línea. Captura comprobada visualmente.
+- Interacción de diálogo: menu_cursor.ogg a -10 dB en lugar de snd_mysterygo.wav; pendiente valorar su mezcla escuchándolo durante una partida.
+- Validación: troncos_test.gd, 11 PASS y 0 fallos. revisar_recorrido.gd comprueba solapamiento físico del switch en tres posiciones laterales, selección de cámaras a ambos lados y guardián único; genera capturas del claro, sendero y tutorial. No sustituye el recorrido manual completo.
+
+## Encargo, exploración e interfaz — 25/11/2026
+- Troncos detrás del guardián respecto a la entrada del claro; retirada la explicación de combate al examinarlos.
+- Guardián: detección a 5 m, abandono a 9 m; conserva persecución, regreso y encuentro solitario por contacto. Alerta de Jarritos aumentada de -6 a -3 dB.
+- La salida World → pueblo requiere encargo.troncos.entregado. Intentar cruzar antes muestra el pensamiento de Finn; recoger los troncos no desbloquea la salida hasta entregarlos.
+- Aviso Inventario con botón del Input Map, compatible con teclado/mando y oculto durante pausa, diálogos y encuentros.
+- Quinta pestaña Habilidades: muestra Visión/Analizar y Barrida Torbellino únicamente tras aprenderlas; describe sus efectos y costes sin variar el tamaño del menú.
+- Árboles junto al perímetro real de World y pueblo, sin ocupar el suelo transitable ni cambiar sus barreras. Pueblo: 80 árboles de borde, 20 en el cuadrante sureste.
+- Farol cálido pequeño junto al cofre del chaleco en la cueva.
+- Validación: encargo_mejoras_test.gd comprueba bloqueo antes de entrega, persecución real, volumen, habilidades vacías/aprendidas, farol y perímetro. troncos_test.gd: 11 PASS, 0 fallos. pensamiento_test.gd verifica entrada física en salida bloqueada y permanencia en World. Capturas revisadas de pensamiento, menú, cueva y sureste. Pendiente recorrido manual completo y ajuste auditivo de mezcla.
+- Importación: persisten avisos previos de UID de sprites Erland y WAV drip_loop1.wav no PCM, ajenos a estos cambios; el WAV no se utiliza en las escenas.
+
+### Pestaña Habilidades: lista y detalle — 25/11/2026
+- Distribución en dos columnas: lista desplazable de habilidades aprendidas a la izquierda y descripción de la seleccionada a la derecha.
+- Selección por clic o foco de teclado/mando, desplazamiento siguiendo el foco y conservación de la selección al volver a la pestaña.
+- Paneles con márgenes interiores y dimensiones estables; descripción con scroll independiente para textos largos; estado vacío cuando no hay habilidades.
+- Comprobado en Godot con habilidades vacías y dos aprendidas; captura revisada sin desbordamiento. Prueba encargo_mejoras_test.gd actualizada a la vista de lista/detalle y aprobada.
+
+
+## Ofrenda de la abuelita — 25/11/2026
+- La anciana entrega una ofrenda de misión una sola vez y señala el altar junto al primer farol, a la izquierda del cofre de la entrada de la cueva.
+- Retirados el aumento repetible de ataque y el desbloqueo por cinco conversaciones de Npc_Util. Hablar repetidamente ya no concede Barrida Torbellino.
+- La ofrenda se custodia mediante progreso, separada del inventario consumible: no ocupa capacidad, no puede venderse ni consumirse. Estados encargo.ofrenda.recibido, objeto_recibido, colocada y habilidad_desbloqueada.
+- Colocar la ofrenda completa el encargo y concede barrida_vortice inmediatamente; explica su efecto y autodaño. Aparece en el menú Habilidades y en el siguiente combate sin volver al pueblo.
+- Altar accesible sin visión ni habilidad; piedra texturada, farol y flores visibles tras la colocación. Diálogos cambian al volver a la anciana y repetir el altar no da recompensas.
+- ofrenda_test.gd: 14 comprobaciones aprobadas, incluyendo acceso sin encargo, diálogo fallido, conversaciones repetidas, inventario con pila máxima, cambio de mapa, habilidad en arena, recompensa única y Nueva partida. Captura del altar revisada. No equivale a recorrido manual completo; persisten avisos de recursos retenidos al finalizar algunas pruebas headless.
+- El progreso se conserva durante la sesión. Guardado completo en disco sigue pendiente de 2.5C.
+
+## Orden vigente de la misión de la abuela — 25/11/2026
+Esta revisión sustituye el desbloqueo inmediato y la ubicación de entrada descritos en la entrega anterior.
+1. Hablar con la abuela y recibir la ofrenda desbloquea la entrada pueblo → cueva.
+2. Vencer el encuentro doble de Jarritos (grupo guardias_ofrenda) situado antes del brasero, aproximadamente en la mitad del túnel.
+3. Colocar la ofrenda en el brasero (x=43) registra la colocación, pero NO concede Barrida ni acceso al bosque.
+4. Regresar y terminar la conversación con la abuela registra encargo.ofrenda.entregado, concede Barrida Torbellino una sola vez y desbloquea cueva → bosque.
+- Retorno cueva → pueblo siempre disponible. Pensamientos específicos explican cada salida bloqueada.
+- La derrota del grupo se conserva con encargo.ofrenda.guardias_derrotados; huida o derrota no habilitan la colocación.
+- orden_ofrenda_test.gd (también ejecutable mediante ofrenda_test.gd) verifica requisitos, grupo de dos, victoria, colocación sin habilidad, regreso, recompensa única, recarga de cueva y reinicio. Comprobaciones aprobadas; captura del brasero revisada. Se observaron avisos de texturas GL retenidas al cerrar la prueba visual; queda pendiente partida manual completa.
+
+## Presentación local y diálogos — 25/11/2026
+- Abuela: consejos sobre claros, señales, luces y runas como agradecimiento; sin instrucciones de combate ni costes de HP. Se mantiene la recompensa mecánica de Barrida y el acceso al bosque tras entregar el encargo. Retirada también la mención explícita a combate del guardián de ruinas.
+- CasaFinn.tscn: exterior independiente derivado de CasaPorche, fachada verde salvia, tejado rojo, porche y chimenea, alineado con la entrada existente. Los demás modelos no cambian.
+- Bosque del pueblo: la franja vacía exterior entre el límite y el bosque distante se reduce de 9 a 2.5 m; relleno natural, incluido sureste, fuera del suelo jugable.
+- Arenas: scripts/combat/entorno_arena.gd configura suelo, decoraciones y luz para bosque, cueva, ruinas, pueblo y casa. Cada raíz de zona define metadata/entorno_combate. EncuentroCombate ofrece entorno_arena (auto u override) y escenario_personalizado (PackedScene) para futuras zonas. El escenario personalizado se instancia bajo Escenario/EntornoLocal; los combatientes, HUD y cámara siguen en CombatArena.
+- Revisadas capturas de cinco entornos y exterior de Finn; recorrido_fase1_test.gd sin fallos. Mezcla visual final y recorrido manual siguen siendo parte de fase 7.
+
+### 2026-11-25 — Paleta de Finn y profundidad de arenas
+- CasaFinn: fachada crema calida, madera de roble oscura en puertas y estructura; se conserva porche y tejado rojo.
+- Cinco arenas enriquecidas con decoracion por entorno, geometria 3D con sombras y ambientacion animada: troncos/rocas en bosque, formaciones rocosas y hongos en cueva, porticos/muros en ruinas, cercas/bancos en pueblo, vigas/mesas en casa.
+- Pasillos centrales de combate libres; distribucion reproducible con semilla fija.
+- Validacion: entornos_preview.gd ejecutado, cinco PASS; inspeccion de capturas de cinco arenas y exterior de CasaFinn.
+

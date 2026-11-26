@@ -5,7 +5,7 @@ signal recompensas_entregadas(items_entregados: Array[Dictionary], texto_resumen
 
 # Sonidos requeridos para la interacción con el cofre y la rata
 @export var sonido_salida_rata: AudioStream = preload("res://assets/audio/sfx/higuys.mp3")
-@export var sonido_item: AudioStream = preload("res://assets/audio/sfx/snd_item.wav")
+@export var sonido_item: AudioStream = preload("res://assets/audio/acciones_rpg/Audio/recoger_objeto.ogg")
 @export var sonido_desvanecer_inicio: AudioStream = preload("res://assets/audio/sfx/byeguys.mp3")
 @export var sonido_desvanecer_scream: AudioStream = preload("res://assets/audio/sfx/scream.mp3")
 @export var sonido_cristal_roto: AudioStream = preload("res://assets/audio/sfx/snd_glassbreak.wav")
@@ -33,6 +33,8 @@ signal recompensas_entregadas(items_entregados: Array[Dictionary], texto_resumen
 @onready var audio_player: AudioStreamPlayer3D = get_node_or_null("AudioStreamPlayer3D")
 
 # Variables booleanas de estado
+## Clave opcional para conservar el botín directo que todavía no cabe.
+var clave_botin_pendiente: StringName = &""
 var jugador_cerca: bool = false
 var esta_abierto: bool = false
 var rata_en_cabeza: bool = false
@@ -42,7 +44,15 @@ var desvaneciendo: bool = false
 var jugador_actual: CharacterBody3D = null
 var rata_instancia: Node3D = null
 
+func aviso_para(jugador: Node3D) -> String:
+	if not jugador_cerca or jugador != jugador_actual or desvaneciendo:
+		return ""
+	if not esta_abierto:
+		return "Abrir cofre"
+	return "Acercarse al cofre" if contiene_rata and rata_en_cabeza else ""
+
 func _ready() -> void:
+	add_to_group("aviso_interaccion")
 	# Permite que otros eventos (p. ej. el jarrón) reinicien el cofre cuando la rata desaparece
 	add_to_group("cofre")
 	
@@ -112,13 +122,20 @@ func _fase_1_abrir_y_saltar() -> void:
 	# Cambiar visibilidad de los sprites del cofre
 	sprite_cerrado.hide()
 	sprite_abierto.show()
+	var apertura := AudioStreamPlayer3D.new()
+	apertura.stream = preload("res://assets/audio/acciones_rpg/Audio/cofre_abrir.ogg")
+	apertura.bus = &"SFX"
+	add_child(apertura)
+	apertura.finished.connect(apertura.queue_free)
+	apertura.play()
 	cofre_abierto.emit(self)
 	
 	# Entregar recompensas configuradas
 	_entregar_recompensas_cofre()
 	
 	if not contiene_rata:
-		reproducir_sonido(sonido_item)
+		if esta_abierto:
+			reproducir_sonido(sonido_item)
 		return
 	
 	# Asegurar que la rata exista (instanciar si fue liberada anteriormente en el bucle)
@@ -297,10 +314,18 @@ func reproducir_sonido(stream: AudioStream) -> void:
 	if audio_player == null:
 		audio_player = get_node_or_null("AudioStreamPlayer3D")
 	if audio_player and stream:
+		audio_player.bus = &"SFX"
 		audio_player.stream = stream
 		audio_player.play()
 
-func _entregar_recompensas_cofre() -> void:
+func _obtener_botin() -> Array[Dictionary]:
+	var gs = get_node("/root/GameState")
+	if clave_botin_pendiente != &"" and gs.progreso.has(clave_botin_pendiente):
+		var pendientes: Array[Dictionary] = []
+		var cantidades: Dictionary = gs.obtener_progreso(clave_botin_pendiente)
+		for id in cantidades:
+			pendientes.append({"item": ItemDatabase.obtener_item(id), "cant": cantidades[id]})
+		return pendientes
 	var items_a_dar: Array[Dictionary] = []
 	if item_recompensa:
 		items_a_dar.append({"item": item_recompensa, "cant": max(1, cantidad_item)})
@@ -310,6 +335,13 @@ func _entregar_recompensas_cofre() -> void:
 			var cant_pool = pool_items.elegir_cantidad(item_pool)
 			items_a_dar.append({"item": item_pool, "cant": cant_pool})
 	
+	return items_a_dar
+
+
+func _entregar_recompensas_cofre() -> void:
+	var items_a_dar := _obtener_botin()
+	var gs = get_node("/root/GameState")
+	var sobrantes: Dictionary = {}
 	var entregados_reales: Array[Dictionary] = []
 	var partes_texto: Array[String] = []
 	for drop in items_a_dar:
@@ -326,23 +358,21 @@ func _entregar_recompensas_cofre() -> void:
 			entregados_reales.append({"item": it, "cant": cant})
 			partes_texto.append("+%d %s" % [cant, it.nombre])
 		else:
-			var gs = null
-			var GS = load("res://scripts/core/game_state.gd")
-			if GS and GS.instancia != null:
-				gs = GS.instancia
-			elif Engine.has_singleton("GameState"):
-				gs = Engine.get_singleton("GameState")
-			elif is_inside_tree() and get_tree() and get_tree().root.has_node("GameState"):
-				gs = get_tree().root.get_node("GameState")
-			var aceptada: int = cant
-			if gs and gs.has_method("agregar_item"):
-				aceptada = gs.agregar_item(it, cant)
+			var aceptada: int = gs.agregar_item(it, cant)
+			if aceptada < cant and clave_botin_pendiente != &"":
+				sobrantes[it.id] = int(sobrantes.get(it.id, 0)) + cant - aceptada
 			if aceptada > 0:
 				entregados_reales.append({"item": it, "cant": aceptada})
 				partes_texto.append("+%d %s" % [aceptada, it.nombre])
 			elif it != null:
 				partes_texto.append("Inventario lleno (%s)" % it.nombre)
 	
+	if clave_botin_pendiente != &"":
+		gs.marcar_progreso(clave_botin_pendiente, sobrantes)
+		if not sobrantes.is_empty():
+			esta_abierto = false
+			sprite_cerrado.show()
+			sprite_abierto.hide()
 	var resumen: String = "  ·  ".join(partes_texto)
 	if not resumen.is_empty() and is_inside_tree():
 		preload("res://scripts/vfx/nordic_vfx.gd").emitir(get_parent(), &"recogida", global_position + Vector3.UP * 0.55, 0.9)

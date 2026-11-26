@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://bncaupxd63ycj" path="res://assets/sprites/ui/main_menu/Auto.png" id="7_g8g3n"]
 [ext_resource type="Texture2D" uid="uid://ctxial6ffysnf" path="res://assets/sprites/ui/main_menu/Llantas_Auto.png" id="8_8u0te"]
 [ext_resource type="Texture2D" uid="uid://ryqwf8qm465g" path="res://assets/sprites/ui/main_menu/Logo.png" id="9_oiatc"]
-[ext_resource type="FontFile" uid="uid://b7fdrlxoxqo3a" path="res://assets/fonts/BridgeParapet.ttf" id="10_0k4wn"]
 [ext_resource type="AudioStream" uid="uid://cw2yj3alvtw0s" path="res://assets/audio/music/MusicaMenu.mp3" id="10_mg3m2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ControlsMenu.tscn" id="11_crmenu"]
 
@@ -277,7 +276,6 @@ texture_filter = 1
 theme = ExtResource("nordic_theme")
 custom_minimum_size = Vector2(300, 70)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("10_0k4wn")
 theme_override_font_sizes/font_size = 25
 text = "Nueva Partida"
 
@@ -286,7 +284,6 @@ texture_filter = 1
 theme = ExtResource("nordic_theme")
 custom_minimum_size = Vector2(300, 70)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("10_0k4wn")
 theme_override_font_sizes/font_size = 25
 text = "Opciones"
 
@@ -295,7 +292,6 @@ texture_filter = 1
 theme = ExtResource("nordic_theme")
 custom_minimum_size = Vector2(300, 70)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("10_0k4wn")
 theme_override_font_sizes/font_size = 25
 text = "Salir"
 
@@ -320,7 +316,6 @@ offset_left = 20.0
 offset_top = 30.0
 offset_right = 420.0
 offset_bottom = 90.0
-theme_override_fonts/font = ExtResource("10_0k4wn")
 theme_override_font_sizes/font_size = 35
 theme_override_styles/normal = SubResource("StyleBoxFlat_ee60a")
 theme_override_styles/focus = SubResource("StyleBoxFlat_qjd48")
@@ -335,7 +330,6 @@ offset_bottom = 600.0
 
 [node name="LabelVolumen" type="Label" parent="PanelOpciones/ListaOpciones" unique_id=2001000004]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("10_0k4wn")
 theme_override_styles/normal = SubResource("StyleBoxFlat_ff4wq")
 theme_override_styles/focus = SubResource("StyleBoxFlat_nqw28")
 text = "Volumen de Música"
@@ -349,7 +343,6 @@ value = 0.8
 
 [node name="LabelEfectos" type="Label" parent="PanelOpciones/ListaOpciones" unique_id=2001000006]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("10_0k4wn")
 theme_override_styles/normal = SubResource("StyleBoxFlat_7uy2f")
 theme_override_styles/focus = SubResource("StyleBoxFlat_0oadh")
 text = "Volumen de Efectos"
@@ -363,7 +356,6 @@ value = 1.0
 
 [node name="LabelPantalla" type="Label" parent="PanelOpciones/ListaOpciones" unique_id=2001000008]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("10_0k4wn")
 theme_override_styles/normal = SubResource("StyleBoxFlat_ayd4e")
 theme_override_styles/focus = SubResource("StyleBoxFlat_3da5a")
 text = "Pantalla Completa"
@@ -375,7 +367,6 @@ text = "Activar"
 
 [node name="LabelResolucion" type="Label" parent="PanelOpciones/ListaOpciones" unique_id=2001000010]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("10_0k4wn")
 theme_override_styles/normal = SubResource("StyleBoxFlat_8rx73")
 theme_override_styles/focus = SubResource("StyleBoxFlat_ns3en")
 text = "Resolución"
@@ -388,14 +379,12 @@ theme_override_colors/font_color = Color(0.6, 0.8, 1, 0.85)
 alignment = 1
 custom_minimum_size = Vector2(300, 40)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("10_0k4wn")
 
 [node name="BtnControles" type="Button" parent="PanelOpciones/ListaOpciones" unique_id=2001000015]
 texture_filter = 1
 theme = ExtResource("nordic_theme")
 custom_minimum_size = Vector2(300, 55)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("10_0k4wn")
 theme_override_font_sizes/font_size = 20
 text = "Controles"
 
@@ -410,7 +399,6 @@ texture_filter = 1
 theme = ExtResource("nordic_theme")
 custom_minimum_size = Vector2(200, 60)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("10_0k4wn")
 theme_override_font_sizes/font_size = 22
 text = "< Regresar"
 
@@ -429,6 +417,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1153281025]
+bus = &"Music"
 stream = ExtResource("10_mg3m2")
 volume_db = -19.158
 autoplay = true

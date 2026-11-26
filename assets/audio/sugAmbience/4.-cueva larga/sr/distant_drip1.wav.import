@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://mtyhwq1lrhk5"
+path="res://.godot/imported/distant_drip1.wav-06f389bb138af756624076823ac05eb2.sample"
+
+[deps]
+
+source_file="res://assets/audio/sugAmbience/4.-cueva larga/sr/distant_drip1.wav"
+dest_files=["res://.godot/imported/distant_drip1.wav-06f389bb138af756624076823ac05eb2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

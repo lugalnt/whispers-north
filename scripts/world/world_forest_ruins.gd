@@ -18,6 +18,37 @@ const SfxItem = preload("res://assets/audio/sfx/snd_item.wav")
 const ItemMandoble = preload("res://data/items/mandoble_ruinas.tres")
 const TemaNordico = preload("res://assets/sprites/ui/nordic_carved_v1/nordic_gameplay_theme.tres")
 
+# El número de pilares existentes identifica cada recinto.
+const RUNAS := ["Estela_RuinaSE", "Estela_RuinaEste", "Estela_RuinaOeste", "Estela_RuinasNO"]
+const AVANCE_RUNAS := &"ruinas.secuencia_pilares"
+const PISTA_RUNAS := "Cuatro manos tallaron la hoja. Dos la templaron bajo la lluvia. Tres la llevaron al monte. Cinco la dejaron aquí."
+
+func _avance_runas() -> int:
+	return int(_obtener_game_state().obtener_progreso(AVANCE_RUNAS, 0))
+
+func _preparar_runa(indice: int, dlg: InteraccionDialogo) -> void:
+	var avance := _avance_runas()
+	if indice < avance:
+		dlg.cambiar_lineas_rapidas(["La estela sigue encendida."])
+	elif indice != avance:
+		dlg.cambiar_lineas_rapidas(["La luz vacila y se pierde. Un eco vuelve hacia la piedra que sostiene la espada."])
+	elif avance + 1 == RUNAS.size():
+		dlg.cambiar_lineas_rapidas(["Las cuatro estelas resuenan. El sello del mandoble se abre."])
+	else:
+		dlg.cambiar_lineas_rapidas(["Una veta azul prende bajo el musgo. A lo lejos contesta otra piedra."])
+
+func _activar_runa(indice: int) -> void:
+	var avance := _avance_runas()
+	if indice < avance: return
+	var nuevo := avance + 1 if indice == avance else 0
+	_obtener_game_state().marcar_progreso(AVANCE_RUNAS, nuevo)
+	_actualizar_luces_runas()
+	_configurar_pedestal_arma()
+
+func _actualizar_luces_runas() -> void:
+	for i in range(RUNAS.size()):
+		get_node("InscripcionesRuinas/" + RUNAS[i] + "/LuzSello").visible = i < _avance_runas()
+
 var _usa_mando: bool = false
 var _secuencia_jefe_activa: bool = false
 var _pantalla_fin_demo: CanvasLayer = null
@@ -72,15 +103,9 @@ func _actualizar_indicadores_input() -> void:
 			var dlg := estela.get_node_or_null("InteraccionDialogo") as InteraccionDialogo
 			if dlg:
 				_fijar_texto_indicador(dlg, "[%s] Leer inscripción" % btn)
-	var nodo_cofres := get_node_or_null("CofresRuinas")
-	if nodo_cofres:
-		for hijo in nodo_cofres.get_children():
-			var lbl := hijo.get_node_or_null("IndicadorCofre") as Label3D
-			if lbl:
-				lbl.text = "[%s] Abrir cofre" % btn
 	if dialogo_pedestal:
 		var gs = _obtener_game_state()
-		if gs and gs.tiene_progreso(gs.OBJETO_IMPORTANTE_RUINAS):
+		if _avance_runas() < RUNAS.size() or (gs and gs.tiene_progreso(gs.OBJETO_IMPORTANTE_RUINAS)):
 			_fijar_texto_indicador(dialogo_pedestal, "[%s] Examinar pedestal" % btn)
 		else:
 			_fijar_texto_indicador(dialogo_pedestal, "[%s] Empuñar Mandoble" % btn)
@@ -113,6 +138,7 @@ func _poblar_bosque_sobre_arboleda() -> void:
 		"res://assets/sprites/environment/nordic_props_v1/grass_tuft.png",
 		"res://assets/sprites/environment/nordic_props_v1/mossy_rock.png",
 		"res://assets/sprites/environment/nordic_props_v1/snow_bank.png",
+		"res://assets/sprites/environment/nordic_props_v1/wildflowers.png",
 	]
 	var texturas: Array[Texture2D] = []
 	var recortes: Array[Rect2i] = []
@@ -191,11 +217,11 @@ func _poblar_bosque_sobre_arboleda() -> void:
 			var altura: float = rng.randf_range(3.6, 6.2)
 			_instanciar_sprite_bosque(contenedor_bosque, texturas[especie], recortes[especie], p, altura, rng, false)
 
-			if rng.randf() < 0.45:
+			for miembro in rng.randi_range(2, 4):
 				var offset_decor := p + Vector2(rng.randf_range(-1.4, 1.4), rng.randf_range(-1.2, 1.2))
 				if rect.has_point(offset_decor):
-					var tipo_d: int = rng.randi_range(3, 6)
-					var alto_d: float = rng.randf_range(0.42, 0.95) if tipo_d != 3 else rng.randf_range(0.85, 1.35)
+					var tipo_d: int = [3, 4, 4, 4, 5, 6, 7, 7][rng.randi_range(0, 7)]
+					var alto_d: float = rng.randf_range(0.25, 0.6) if tipo_d in [4, 7] else rng.randf_range(0.45, 1.0)
 					_instanciar_sprite_bosque(contenedor_bosque, texturas[tipo_d], recortes[tipo_d], offset_decor, alto_d, rng, true)
 
 
@@ -232,7 +258,7 @@ func _configurar_cofres() -> void:
 		if cofre == null:
 			continue
 		var id_flag: StringName = mapa_cofres[ruta]
-		_crear_indicador_cofre(cofre)
+		cofre.clave_botin_pendiente = StringName(str(id_flag) + ".pendiente")
 		if gs != null and gs.tiene_progreso(id_flag):
 			cofre.esta_abierto = true
 			var cerrado := cofre.get_node_or_null("StaticBody3D/Closed") as Node3D
@@ -246,45 +272,9 @@ func _configurar_cofres() -> void:
 				cofre.recompensas_entregadas.connect(_al_abrir_cofre_ruinas.bind(cofre, id_flag))
 
 
-func _crear_indicador_cofre(cofre: Node3D) -> void:
-	if cofre.has_node("IndicadorCofre"):
-		return
-	var lbl := Label3D.new()
-	lbl.name = "IndicadorCofre"
-	lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	lbl.position = Vector3(0, 1.35, 0)
-	lbl.text = "[%s] Abrir cofre" % _control(&"interact")
-	lbl.font_size = 22
-	lbl.outline_size = 6
-	lbl.outline_modulate = Color.BLACK
-	lbl.modulate = Color(1.0, 0.9, 0.4, 0.0)
-	lbl.no_depth_test = true
-	lbl.render_priority = 10
-	lbl.hide()
-	cofre.add_child(lbl)
-
-
-func _process(delta: float) -> void:
-	var nodo_cofres := get_node_or_null("CofresRuinas")
-	if nodo_cofres == null:
-		return
-	for cofre in nodo_cofres.get_children():
-		var lbl := cofre.get_node_or_null("IndicadorCofre") as Label3D
-		if lbl == null:
-			continue
-		var mostrar: bool = ("jugador_cerca" in cofre and cofre.jugador_cerca) and not ("esta_abierto" in cofre and cofre.esta_abierto)
-		if mostrar:
-			lbl.show()
-			lbl.modulate.a = move_toward(lbl.modulate.a, 1.0, delta * 5.0)
-		else:
-			lbl.modulate.a = move_toward(lbl.modulate.a, 0.0, delta * 6.0)
-			if lbl.modulate.a <= 0.01:
-				lbl.hide()
-
-
 func _al_abrir_cofre_ruinas(items_entregados: Array[Dictionary], texto_resumen: String, cofre: Node3D, id_flag: StringName) -> void:
 	var gs = _obtener_game_state()
-	if gs:
+	if gs and cofre.esta_abierto:
 		gs.marcar_progreso(id_flag, true)
 
 	var descripciones: Array[String] = []
@@ -297,7 +287,9 @@ func _al_abrir_cofre_ruinas(items_entregados: Array[Dictionary], texto_resumen: 
 				detalle += " — %s" % it.descripcion
 			descripciones.append(detalle)
 
-	var mensaje_cofre: String = "¡Abriste el cofre de las ruinas!\nObtuviste: " + (", ".join(descripciones) if not descripciones.is_empty() else texto_resumen)
+	var mensaje_cofre := "Obtuviste: " + ", ".join(descripciones) if not descripciones.is_empty() else texto_resumen
+	if not cofre.esta_abierto:
+		mensaje_cofre += "\nLo que no cabe se queda en el cofre. Puedes volver por ello."
 	cofre.set_meta("ultimo_mensaje_recompensa", mensaje_cofre)
 
 	var jugador := get_active_player()
@@ -329,6 +321,17 @@ func _configurar_inscripciones() -> void:
 			var dlg := estela.get_node_or_null("InteraccionDialogo") as InteraccionDialogo
 			if dlg and not dlg.dialogo_terminado.is_connected(_liberar_referencias_dialogo):
 				dlg.dialogo_terminado.connect(_liberar_referencias_dialogo.bind(dlg))
+	for i in range(RUNAS.size()):
+		var estela := get_node("InscripcionesRuinas/" + RUNAS[i])
+		var luz := OmniLight3D.new()
+		luz.name = "LuzSello"
+		luz.position.y = 1.2
+		luz.light_color = Color(0.35, 0.85, 1.0)
+		estela.add_child(luz)
+		var dlg: InteraccionDialogo = estela.get_node("InteraccionDialogo")
+		dlg.dialogo_iniciado.connect(_preparar_runa.bind(i, dlg))
+		dlg.dialogo_terminado.connect(_activar_runa.bind(i))
+	_actualizar_luces_runas()
 	if dialogo_altar_final and not dialogo_altar_final.dialogo_terminado.is_connected(_liberar_referencias_dialogo):
 		dialogo_altar_final.dialogo_terminado.connect(_liberar_referencias_dialogo.bind(dialogo_altar_final))
 
@@ -343,10 +346,12 @@ func _configurar_pedestal_arma() -> void:
 	var gs = _obtener_game_state()
 	if gs != null and gs.tiene_progreso(gs.OBJETO_IMPORTANTE_RUINAS):
 		_aplicar_estado_pedestal_reclamado()
+	elif _avance_runas() < RUNAS.size():
+		dialogo_pedestal.cambiar_lineas_rapidas([PISTA_RUNAS, "Hay cuatro hendiduras en la piedra, como las de las estelas del recinto."], "Altar del Gran Santuario")
 	else:
 		dialogo_pedestal.cambiar_lineas_rapidas([
 			"Sobre el altar del Gran Santuario reposa el [Mandoble de las Ruinas], grabado con runas boreales.",
-			"Al empuñarlo, una corriente cálida recorre tus brazos. ¡Obtuviste el Mandoble de las Ruinas (+4 ATQ y Salud restaurada)!"
+			"El acero cede bajo mis dedos. Siento que el calor vuelve a mis manos."
 		], "Altar del Gran Santuario")
 	if not dialogo_pedestal.dialogo_terminado.is_connected(_al_terminar_dialogo_pedestal):
 		dialogo_pedestal.dialogo_terminado.connect(_al_terminar_dialogo_pedestal)
@@ -354,10 +359,11 @@ func _configurar_pedestal_arma() -> void:
 
 func _al_terminar_dialogo_pedestal() -> void:
 	_liberar_referencias_dialogo(dialogo_pedestal)
+	if _avance_runas() < RUNAS.size(): return
 	var gs = _obtener_game_state()
 	if gs != null and gs.reclamar_unico(gs.OBJETO_IMPORTANTE_RUINAS):
 		gs.agregar_item(ItemMandoble, 1)
-		gs.aumentar_ataque(4)
+		gs.equipar(ItemMandoble.id)
 		gs.curar_hp(999)
 		_reproducir_sfx_2d(SfxFanfarria)
 		if pedestal_arma:
@@ -422,7 +428,7 @@ func _preparar_lineas_jefe() -> void:
 	if gs != null and gs.tiene_progreso(gs.OBJETO_IMPORTANTE_RUINAS):
 		dialogo_jefe.cambiar_lineas_rapidas([
 			"...Siglos de letargo bajo la escarcha... y al fin despierta el fulgor del Mandoble de las Ruinas...",
-			"Portador del acero antiguo: si deseas cruzar el último umbral del Norte, ¡demuestra tu determinación en combate!"
+			"Portador del acero antiguo: si deseas cruzar el último umbral del Norte, tu camino termina ante este umbral."
 		], "Coloso de las Ruinas")
 	else:
 		dialogo_jefe.cambiar_lineas_rapidas([
@@ -446,12 +452,9 @@ func iniciar_cinematica_y_pelea_jefe(jugador: CharacterBody3D = null) -> void:
 	_activar_camara("Camera10")
 	_reproducir_sfx_2d(SfxRugido)
 
-	if visual_jefe:
-		var escala_orig := visual_jefe.scale
-		var tw := create_tween()
-		tw.tween_property(visual_jefe, "scale", escala_orig * Vector3(1.18, 0.86, 1.18), 0.16)
-		tw.tween_property(visual_jefe, "scale", escala_orig * Vector3(0.92, 1.14, 0.92), 0.18)
-		tw.tween_property(visual_jefe, "scale", escala_orig, 0.14)
+	var animador: AnimationPlayer = visual_jefe.get_node("AnimationPlayer")
+	animador.play(&"Alert")
+	animador.queue(&"Idle")
 
 	_preparar_lineas_jefe()
 	if dialogo_jefe and dialogo_jefe.activo:
@@ -486,9 +489,6 @@ func _ejecutar_combate_jefe(jugador: CharacterBody3D) -> void:
 func _completar_victoria_jefe() -> void:
 	var gs = _obtener_game_state()
 	if gs != null:
-		if gs.reclamar_unico(gs.OBJETO_IMPORTANTE_RUINAS):
-			gs.agregar_item(ItemMandoble, 1)
-			gs.aumentar_ataque(4)
 		gs.marcar_progreso(gs.JEFE_RUINAS_DERROTADO, true)
 		gs.marcar_progreso(gs.DEMO_COMPLETADA, true)
 
@@ -563,7 +563,7 @@ func _mostrar_pantalla_fin_demo() -> void:
 	cuerpo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var niv: int = gs.nivel if gs else 1
 	var atq: int = gs.stats.ataque if (gs and gs.stats) else 2
-	cuerpo.text = "El Coloso de las Ruinas ha caído y el Mandoble ancestral vuelve a brillar.\n\nNivel alcanzado: %d  ·  Ataque: %d\n¡Gracias por jugar la demo!" % [niv, atq]
+	cuerpo.text = "El Coloso de las Ruinas ha caído y el santuario vuelve a estar en calma.\n\nNivel alcanzado: %d  ·  Ataque: %d\n¡Gracias por jugar la demo!" % [niv, atq]
 	vbox.add_child(cuerpo)
 
 	var botones := HBoxContainer.new()

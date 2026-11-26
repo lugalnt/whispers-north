@@ -18,6 +18,7 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _ready() -> void:
 	add_to_group("player")
+	add_child(preload("res://scripts/player/vision_exploracion.gd").new())
 	# Colores del sprite legibles, independientes de la normal del billboard.
 	anim_sprite.shaded = get_parent().scene_file_path.ends_with("World_Cave.tscn")
 	if anim_sprite.shaded:

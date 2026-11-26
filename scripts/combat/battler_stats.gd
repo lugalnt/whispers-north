@@ -21,3 +21,7 @@ extends Resource
 @export var defensa: int = 0
 ## Orden de turno: actúa antes quien tenga más velocidad (empate: aliados primero)
 @export var velocidad: int = 10
+
+## Crítico aleatorio independiente del bonus por QTE.
+@export_range(0.0, 1.0) var probabilidad_critico: float = 0.10
+@export_range(1.0, 3.0) var multiplicador_critico: float = 1.5

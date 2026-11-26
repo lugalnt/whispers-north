@@ -1,5 +1,11 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/world/ambiente_sonoro.gd" id="ambiente_sonoro"]
+[ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/1.-casa/fs/387128__nooneisreal__the-fireplace-3.wav" id="amb_sonido_0"]
+
+[ext_resource type="Script" path="res://scripts/world/musica_zona.gd" id="musica_zona_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/MusicaMenu.mp3" id="musica_zona_stream"]
+
 [ext_resource type="Script" path="res://scripts/world/casa.gd" id="1_n14k2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/environment/materials/nordic_v1/wood_wall.png" id="2_vqaks"]
 [ext_resource type="Texture2D" path="res://assets/sprites/environment/materials/nordic_v1/wood_wall.png" id="3_1jau0"]
@@ -46,7 +52,7 @@ background_mode = 1
 background_color = Color(0.02, 0.02, 0.025, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.79, 0.85, 0.94, 1)
-ambient_light_energy = 0.30
+ambient_light_energy = 0.25
 tonemap_mode = 3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6spt7"]
@@ -224,6 +230,7 @@ atlas = ExtResource("new_wall_herbs")
 region = Rect2(162, 315, 931, 727)
 
 [node name="WorldHouse" type="Node3D" unique_id=118850924]
+metadata/entorno_combate = "casa"
 script = ExtResource("1_n14k2")
 marcador_inicial = "Llegada_Cama"
 camara_inicial = "Camera1"
@@ -270,8 +277,10 @@ material = SubResource("mat_dark_oak_panels")
 
 [node name="LuzCuarto" type="OmniLight3D" parent="Cuarto" unique_id=1049747524]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
-light_color = Color(1, 0.97, 0.92, 1)
-light_energy = 0.40
+light_color = Color(1, 0.86, 0.69, 1)
+light_energy = 0.72
+shadow_enabled = true
+shadow_opacity = 0.68
 omni_range = 8.0
 light_specular = 0.0
 
@@ -325,8 +334,10 @@ material = SubResource("mat_dark_oak_panels")
 
 [node name="LuzPlantaBaja" type="OmniLight3D" parent="PlantaBaja" unique_id=1413302139]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 3.2, 0)
-light_color = Color(1, 0.97, 0.92, 1)
-light_energy = 0.40
+light_color = Color(1, 0.86, 0.69, 1)
+light_energy = 0.72
+shadow_enabled = true
+shadow_opacity = 0.68
 omni_range = 8.0
 light_specular = 0.0
 
@@ -487,10 +498,12 @@ script = ExtResource("12_dialogo")
 nombre_hablante = "Diario"
 lineas_rapidas = Array[String](["Primer día en la casa nueva."])
 radio_interaccion = 1.65
-orientar_npc_al_jugador = false
 activar_objeto_al_terminar = false
 offset_indicador = Vector3(0, 2.2, 0)
 sfx_iniciar = null
+orientar_jugador_al_hablar = false
+orientar_npc_al_jugador = false
+aviso_en_pantalla = true
 
 [node name="CajaMudanza" type="CSGBox3D" parent="Cuarto"]
 position = Vector3(0.9, 0.35, -2.5)
@@ -590,6 +603,8 @@ script = ExtResource("visual_erland")
 [node name="InteraccionDialogo" type="Area3D" parent="PlantaBaja/Erland"]
 script = ExtResource("12_dialogo")
 nombre_hablante = "Papá"
+tamano_indicador = 42
+color_indicador = Color(1, 0.98, 0.87, 1)
 retrato_hablante = ExtResource("portrait_erland")
 lineas_rapidas = Array[String](["¿Dormiste bien? Aún tenemos media casa dentro de estas cajas.", "Si vas a salir, abrígate. El camino lleva al pueblo; allí podrás orientarte.", "Puedes volver cuando quieras. Yo terminaré de ordenar aquí."])
 radio_interaccion = 2.0
@@ -602,10 +617,10 @@ sfx_iniciar = null
 layer = 5
 
 [node name="Margen" type="MarginContainer" parent="Ayuda"]
-offset_left = 24.0
-offset_top = 18.0
-offset_right = 650.0
-offset_bottom = 150.0
+offset_left = 18.0
+offset_top = 68.0
+offset_right = 500.0
+offset_bottom = 148.0
 mouse_filter = 2
 
 [node name="Texto" type="Label" parent="Ayuda/Margen"]
@@ -743,3 +758,131 @@ shaded = true
 texture_filter = 0
 alpha_cut = 1
 cast_shadow = 2
+
+[node name="MusicaZona" type="AudioStreamPlayer" parent="."]
+script = ExtResource("musica_zona_script")
+stream = ExtResource("musica_zona_stream")
+volume_db = -26.0
+bus = &"MusicWorld"
+
+[node name="FuegoInterior" type="Node3D" parent="."]
+script = ExtResource("ambiente_sonoro")
+sonido = ExtResource("amb_sonido_0")
+volumen_db = -30.0
+position = Vector3(38.3, 1, -2.77)
+radio_local = 16.0
+
+[node name="MesaDeTrabajo" type="Node3D" parent="PlantaBaja"]
+position = Vector3(35.15, 0, 0.65)
+
+[node name="Tablero" type="CSGBox3D" parent="PlantaBaja/MesaDeTrabajo"]
+position = Vector3(0, 0.87, 0)
+size = Vector3(1.65, 0.13, 0.82)
+material = SubResource("new_furniture_oak")
+use_collision = true
+
+[node name="Pata1" type="CSGBox3D" parent="PlantaBaja/MesaDeTrabajo"]
+position = Vector3(-0.705, 0.435, -0.335)
+size = Vector3(0.12, 0.87, 0.12)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="Pata2" type="CSGBox3D" parent="PlantaBaja/MesaDeTrabajo"]
+position = Vector3(-0.705, 0.435, 0.335)
+size = Vector3(0.12, 0.87, 0.12)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="Pata3" type="CSGBox3D" parent="PlantaBaja/MesaDeTrabajo"]
+position = Vector3(0.705, 0.435, -0.335)
+size = Vector3(0.12, 0.87, 0.12)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="Pata4" type="CSGBox3D" parent="PlantaBaja/MesaDeTrabajo"]
+position = Vector3(0.705, 0.435, 0.335)
+size = Vector3(0.12, 0.87, 0.12)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="Banqueta" type="Node3D" parent="PlantaBaja"]
+position = Vector3(35.55, 0, 1.39)
+
+[node name="Tablero" type="CSGBox3D" parent="PlantaBaja/Banqueta"]
+position = Vector3(0, 0.43, 0)
+size = Vector3(1.08, 0.13, 0.34)
+material = SubResource("new_furniture_oak")
+use_collision = true
+
+[node name="Pata1" type="CSGBox3D" parent="PlantaBaja/Banqueta"]
+position = Vector3(-0.42, 0.215, -0.095)
+size = Vector3(0.12, 0.43, 0.12)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="Pata2" type="CSGBox3D" parent="PlantaBaja/Banqueta"]
+position = Vector3(-0.42, 0.215, 0.095)
+size = Vector3(0.12, 0.43, 0.12)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="Pata3" type="CSGBox3D" parent="PlantaBaja/Banqueta"]
+position = Vector3(0.42, 0.215, -0.095)
+size = Vector3(0.12, 0.43, 0.12)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="Pata4" type="CSGBox3D" parent="PlantaBaja/Banqueta"]
+position = Vector3(0.42, 0.215, 0.095)
+size = Vector3(0.12, 0.43, 0.12)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="BancoDeLectura" type="Node3D" parent="Cuarto"]
+position = Vector3(-3.55, 0, 1.28)
+
+[node name="Tablero" type="CSGBox3D" parent="Cuarto/BancoDeLectura"]
+position = Vector3(0, 0.5, 0)
+size = Vector3(0.67, 0.13, 0.98)
+material = SubResource("new_furniture_oak")
+use_collision = true
+
+[node name="Pata1" type="CSGBox3D" parent="Cuarto/BancoDeLectura"]
+position = Vector3(-0.215, 0.25, -0.415)
+size = Vector3(0.12, 0.5, 0.12)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="Pata2" type="CSGBox3D" parent="Cuarto/BancoDeLectura"]
+position = Vector3(-0.215, 0.25, 0.415)
+size = Vector3(0.12, 0.5, 0.12)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="Pata3" type="CSGBox3D" parent="Cuarto/BancoDeLectura"]
+position = Vector3(0.215, 0.25, -0.415)
+size = Vector3(0.12, 0.5, 0.12)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="Pata4" type="CSGBox3D" parent="Cuarto/BancoDeLectura"]
+position = Vector3(0.215, 0.25, 0.415)
+size = Vector3(0.12, 0.5, 0.12)
+material = SubResource("mat_dark_oak_panels")
+
+[node name="Cojin" type="CSGBox3D" parent="Cuarto/BancoDeLectura"]
+position = Vector3(0, 0.595, 0)
+size = Vector3(0.61, 0.09, 0.84)
+material = SubResource("mat_woven_wool")
+
+[node name="Libro" type="CSGBox3D" parent="PlantaBaja/MesaDeTrabajo"]
+position = Vector3(-0.38, 0.97, -0.06)
+size = Vector3(0.44, 0.08, 0.32)
+material = SubResource("MatLibro")
+
+[node name="Hojas" type="CSGBox3D" parent="PlantaBaja/MesaDeTrabajo"]
+position = Vector3(-0.38, 1.017, -0.06)
+size = Vector3(0.4, 0.02, 0.29)
+material = SubResource("new_book_pages")
+
+[node name="Cuenco" type="CSGTorus3D" parent="PlantaBaja/MesaDeTrabajo"]
+position = Vector3(0.43, 0.98, 0.03)
+inner_radius = 0.11
+outer_radius = 0.20
+sides = 12
+ring_sides = 6
+material = SubResource("new_furniture_oak")
+
+[node name="Paño" type="CSGBox3D" parent="PlantaBaja/MesaDeTrabajo"]
+position = Vector3(0, 0.95, 0.22)
+size = Vector3(0.3, 0.022, 0.4)
+material = SubResource("mat_woven_wool")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ijva273gdw0d"
+path="res://.godot/imported/aah.ogg-2a6ad1e949a655d8288c448f58a964d7.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/sugAmbience/5.-bosque ruinas/sr/aah.ogg"
+dest_files=["res://.godot/imported/aah.ogg-2a6ad1e949a655d8288c448f58a964d7.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

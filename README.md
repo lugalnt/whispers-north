@@ -31,6 +31,7 @@ Mientras que muchos juegos basados en la cultura y mitología nórdica tratan de
 Demo en Godot 4.7.2 / GL Compatibility. Hay cinco zonas conectadas, casa con tutorial, combate contra Jarritos, inventario de exploración y presentación nórdica integrada. El contenido completo de cueva/bosque, jefe/final, consumibles en combate y guardado completo siguen pendientes. Investigación, puzzles, bestiario y elementos descritos arriba son parte de la visión, no una lista de sistemas terminados.
 
 - [Estado por fases, validaciones y pendientes](docs/AVANCE_DEMO.md)
+- [Ampliación de fases: combate, equipo, visión, audio y jefe](docs/AMPLIACION_FASES.md)
 - [Assets, decoración e iluminación](docs/ASSETS_INTEGRACION.md)
 - [Inventario y pausa](docs/MENU_PAUSA_E_INVENTARIO.md)
 - [Combate](docs/SISTEMA_COMBATE.md) y [Jarrito](docs/JARRITO_COMBATE.md)

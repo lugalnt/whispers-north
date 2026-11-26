@@ -1,0 +1,1866 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v6dps"]
+albedo_color = Color(0.1882353, 0.19607843, 0.22745098, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_11sol"]
+top_radius = 0.5456
+bottom_radius = 0.62
+height = 0.4
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w3a6h"]
+albedo_color = Color(0.7019608, 0.6666667, 0.5294118, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kre8h"]
+top_radius = 0.8096
+bottom_radius = 0.92
+height = 0.85
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0nyep"]
+albedo_color = Color(0.827451, 0.7882353, 0.64705884, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_3e2vj"]
+size = Vector3(0.65, 0.65, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5mdxr"]
+albedo_color = Color(0.92941177, 0.4745098, 0.23921569, 1)
+roughness = 0.95
+emission_enabled = true
+emission = Color(0.92941177, 0.4745098, 0.23921569, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="BoxMesh" id="BoxMesh_r01em"]
+size = Vector3(0.07, 0.28, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7yjce"]
+size = Vector3(0.07, 0.28, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mvrig"]
+size = Vector3(0.07, 0.28, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fjdsh"]
+size = Vector3(0.65, 0.65, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bphfm"]
+size = Vector3(0.07, 0.28, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh_km48a"]
+size = Vector3(0.07, 0.28, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yuvdo"]
+size = Vector3(0.07, 0.28, 0.025)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ow8fm"]
+top_radius = 0.4224
+bottom_radius = 0.48
+height = 0.42
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_v5sdb"]
+top_radius = 0.1936
+bottom_radius = 0.22
+height = 0.5
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jl7h1"]
+top_radius = 0.2992
+bottom_radius = 0.34
+height = 0.75
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_o8li3"]
+size = Vector3(0.055, 0.6, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_540w6"]
+size = Vector3(0.055, 0.6, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jdbt3"]
+size = Vector3(0.055, 0.6, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qimpa"]
+size = Vector3(0.63, 0.48, 0.65)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2evci"]
+size = Vector3(0.16, 0.19, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n8iid"]
+size = Vector3(0.16, 0.19, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ttn3h"]
+size = Vector3(0.16, 0.19, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ww8rl"]
+albedo_color = Color(0.5568628, 0.16078432, 0.2627451, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_loaae"]
+top_radius = 0.0
+bottom_radius = 0.154
+height = 0.55
+radial_segments = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2sb50"]
+top_radius = 0.0
+bottom_radius = 0.224
+height = 0.8
+radial_segments = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ejuay"]
+top_radius = 0.0
+bottom_radius = 0.154
+height = 0.55
+radial_segments = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xiew2"]
+top_radius = 0.44
+height = 0.1
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_c7x1j"]
+top_radius = 0.3432
+bottom_radius = 0.39
+height = 0.13
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_hrr88"]
+size = Vector3(0.1, 0.12, 0.025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0u8jm"]
+albedo_color = Color(0.3764706, 0.41960785, 0.29411766, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_722mo"]
+size = Vector3(0.1, 0.12, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sl6fl"]
+size = Vector3(0.1, 0.12, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r2dgl"]
+size = Vector3(0.1, 0.12, 0.025)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_misvf"]
+top_radius = 0.2728
+bottom_radius = 0.31
+height = 0.52
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2s3ie"]
+top_radius = 0.2112
+bottom_radius = 0.24
+height = 0.18
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wtnug"]
+top_radius = 0.2552
+bottom_radius = 0.29
+height = 0.5
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_pr6da"]
+size = Vector3(0.62, 0.25, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jvgdw"]
+size = Vector3(0.3, 0.04, 0.12)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cwlxh"]
+top_radius = 0.2816
+bottom_radius = 0.32
+height = 0.18
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_lc7es"]
+size = Vector3(0.04, 0.32, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jp874"]
+size = Vector3(0.04, 0.32, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xirbs"]
+size = Vector3(0.04, 0.32, 0.02)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sdsng"]
+top_radius = 0.4224
+bottom_radius = 0.48
+height = 0.42
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pcjj3"]
+top_radius = 0.1936
+bottom_radius = 0.22
+height = 0.5
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wp81f"]
+top_radius = 0.2992
+bottom_radius = 0.34
+height = 0.75
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_4wly6"]
+size = Vector3(0.055, 0.6, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xot3w"]
+size = Vector3(0.055, 0.6, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0n4tv"]
+size = Vector3(0.055, 0.6, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tf4re"]
+size = Vector3(0.63, 0.48, 0.65)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ulf4l"]
+size = Vector3(0.16, 0.19, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6va6u"]
+size = Vector3(0.16, 0.19, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f1010"]
+size = Vector3(0.16, 0.19, 0.12)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8oov7"]
+top_radius = 0.0
+bottom_radius = 0.154
+height = 0.55
+radial_segments = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dhv34"]
+top_radius = 0.0
+bottom_radius = 0.224
+height = 0.8
+radial_segments = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tddyq"]
+top_radius = 0.0
+bottom_radius = 0.154
+height = 0.55
+radial_segments = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sajw0"]
+top_radius = 0.44
+height = 0.1
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bmyx3"]
+top_radius = 0.3432
+bottom_radius = 0.39
+height = 0.13
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_tgju3"]
+size = Vector3(0.1, 0.12, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5hqol"]
+size = Vector3(0.1, 0.12, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j2bam"]
+size = Vector3(0.1, 0.12, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7buwe"]
+size = Vector3(0.1, 0.12, 0.025)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ndw8p"]
+top_radius = 0.2728
+bottom_radius = 0.31
+height = 0.52
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_83vba"]
+top_radius = 0.2112
+bottom_radius = 0.24
+height = 0.18
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0k6kx"]
+top_radius = 0.2552
+bottom_radius = 0.29
+height = 0.5
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_ecm0r"]
+size = Vector3(0.62, 0.25, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wpx8y"]
+size = Vector3(0.3, 0.04, 0.12)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_c2miv"]
+top_radius = 0.2816
+bottom_radius = 0.32
+height = 0.18
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_mc4jp"]
+size = Vector3(0.04, 0.32, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wiier"]
+size = Vector3(0.04, 0.32, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gjdxr"]
+size = Vector3(0.04, 0.32, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ik1x2"]
+size = Vector3(0.45, 0.35, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g6m6b"]
+size = Vector3(0.45, 0.35, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ixvyr"]
+size = Vector3(0.85, 0.12, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b6ir8"]
+size = Vector3(0.85, 0.12, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ktby4"]
+size = Vector3(0.85, 0.12, 0.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jadh5"]
+top_radius = 0.3784
+bottom_radius = 0.43
+height = 0.6
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_b4xy4"]
+size = Vector3(0.55, 0.32, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c36ts"]
+size = Vector3(0.12, 0.48, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_abnb6"]
+size = Vector3(0.2, 0.42, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ncy5l"]
+size = Vector3(0.2, 0.42, 0.16)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xmrnm"]
+top_radius = 0.0
+bottom_radius = 0.112
+height = 0.4
+radial_segments = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_58fip"]
+top_radius = 0.0
+bottom_radius = 0.196
+height = 0.7
+radial_segments = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_na76r"]
+top_radius = 0.0
+bottom_radius = 0.112
+height = 0.4
+radial_segments = 5
+
+[sub_resource type="BoxMesh" id="BoxMesh_xlobx"]
+size = Vector3(0.42, 0.28, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d1c7l"]
+size = Vector3(0.42, 0.28, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i5to1"]
+size = Vector3(0.42, 0.28, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j65bb"]
+size = Vector3(0.42, 0.28, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5hlpg"]
+size = Vector3(0.42, 0.28, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qo64l"]
+size = Vector3(0.42, 0.28, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dc5md"]
+size = Vector3(0.42, 0.28, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ea81k"]
+size = Vector3(0.42, 0.28, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a3owi"]
+size = Vector3(0.42, 0.28, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_enywo"]
+size = Vector3(0.42, 0.28, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jb863"]
+size = Vector3(0.42, 0.28, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3r0j5"]
+size = Vector3(0.42, 0.28, 0.38)
+
+[sub_resource type="Animation" id="Animation_u5ytl"]
+length = 1.2
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.2, 1, 0, -0.05, 0, 0.4, 1, 0, -0.12, 0, 0.6, 1, 0, -0.16, 0, 0.85, 1, 0, -0.12, 0, 1.2, 1, 0, 0, 0)
+tracks/1/type = "scale_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.2, 1, 1, 1, 1, 0.4, 1, 1, 1, 1, 0.6, 1, 1, 1, 1, 0.85, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rig/Brazo-1")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0.14943814, 0, 0, 0.9887711, 0.4, 1, 0.24740396, 0, 0, 0.9689124, 0.6, 1, 0.3428978, 0, 0, 0.9393727, 0.85, 1, 0.24740396, 0, 0, 0.9689124, 1.2, 1, 0, 0, 0, 1)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rig/Pierna-1")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0, 0, 0, 1, 0.4, 1, 0, 0, 0, 1, 0.6, 1, 0, 0, 0, 1, 0.85, 1, 0, 0, 0, 1, 1.2, 1, 0, 0, 0, 1)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rig/Brazo1")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0.14943814, 0, 0, 0.9887711, 0.4, 1, 0.24740396, 0, 0, 0.9689124, 0.6, 1, 0.3428978, 0, 0, 0.9393727, 0.85, 1, 0.24740396, 0, 0, 0.9689124, 1.2, 1, 0, 0, 0, 1)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rig/Pierna1")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0, 0, 0, 1, 0.4, 1, 0, 0, 0, 1, 0.6, 1, 0, 0, 0, 1, 0.85, 1, 0, 0, 0, 1, 1.2, 1, 0, 0, 0, 1)
+tracks/6/type = "scale_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Escombro0")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/7/type = "scale_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Escombro1")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/8/type = "scale_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Escombro2")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/9/type = "scale_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Escombro3")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/10/type = "scale_3d"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Escombro4")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/11/type = "scale_3d"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Escombro5")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/12/type = "scale_3d"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Escombro6")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/13/type = "scale_3d"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Escombro7")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/14/type = "scale_3d"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Escombro8")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/15/type = "scale_3d"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Escombro9")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/16/type = "scale_3d"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Escombro10")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/17/type = "scale_3d"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Escombro11")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+
+[sub_resource type="Animation" id="Animation_51s7h"]
+length = 1.2
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.2, 1, 0, -0.12, 0, 0.4, 1, 0, 0.22, 0, 0.6, 1, 0, 0.35, 0, 0.85, 1, 0, -0.16, 0, 1.2, 1, 0, 0, 0)
+tracks/1/type = "scale_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.2, 1, 1, 1, 1, 0.4, 1, 1, 1, 1, 0.6, 1, 1, 1, 1, 0.85, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rig/Brazo-1")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0.3428978, 0, 0, 0.9393727, 0.4, 1, 0.8912074, 0, 0, 0.4535961, 0.6, 1, 0.9489846, 0, 0, 0.31532237, 0.85, 1, 0.38941833, 0, 0, 0.921061, 1.2, 1, 0, 0, 0, 1)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rig/Pierna-1")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0, 0, 0, 1, 0.4, 1, 0, 0, 0, 1, 0.6, 1, 0, 0, 0, 1, 0.85, 1, 0, 0, 0, 1, 1.2, 1, 0, 0, 0, 1)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rig/Brazo1")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0.3428978, 0, 0, 0.9393727, 0.4, 1, 0.8912074, 0, 0, 0.4535961, 0.6, 1, 0.9489846, 0, 0, 0.31532237, 0.85, 1, 0.38941833, 0, 0, 0.921061, 1.2, 1, 0, 0, 0, 1)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rig/Pierna1")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0, 0, 0, 1, 0.4, 1, 0, 0, 0, 1, 0.6, 1, 0, 0, 0, 1, 0.85, 1, 0, 0, 0, 1, 1.2, 1, 0, 0, 0, 1)
+tracks/6/type = "scale_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Escombro0")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/7/type = "scale_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Escombro1")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/8/type = "scale_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Escombro2")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/9/type = "scale_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Escombro3")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/10/type = "scale_3d"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Escombro4")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/11/type = "scale_3d"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Escombro5")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/12/type = "scale_3d"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Escombro6")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/13/type = "scale_3d"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Escombro7")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/14/type = "scale_3d"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Escombro8")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/15/type = "scale_3d"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Escombro9")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/16/type = "scale_3d"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Escombro10")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/17/type = "scale_3d"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Escombro11")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+
+[sub_resource type="Animation" id="Animation_jv8ox"]
+length = 1.2
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.2, 1, 0, -0.05, 0, 0.4, 1, 0, -0.12, 0, 0.6, 1, 0, -0.16, 0, 0.85, 1, 0, -0.12, 0, 1.2, 1, 0, 0, 0)
+tracks/1/type = "scale_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.2, 1, 1, 1, 1, 0.4, 1, 1, 1, 1, 0.6, 1, 1, 1, 1, 0.85, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rig/Brazo-1")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0.14943814, 0, 0, 0.9887711, 0.4, 1, 0.24740396, 0, 0, 0.9689124, 0.6, 1, 0.3428978, 0, 0, 0.9393727, 0.85, 1, 0.24740396, 0, 0, 0.9689124, 1.2, 1, 0, 0, 0, 1)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rig/Pierna-1")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0, 0, 0, 1, 0.4, 1, 0, 0, 0, 1, 0.6, 1, 0, 0, 0, 1, 0.85, 1, 0, 0, 0, 1, 1.2, 1, 0, 0, 0, 1)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rig/Brazo1")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0.14943814, 0, 0, 0.9887711, 0.4, 1, 0.24740396, 0, 0, 0.9689124, 0.6, 1, 0.3428978, 0, 0, 0.9393727, 0.85, 1, 0.24740396, 0, 0, 0.9689124, 1.2, 1, 0, 0, 0, 1)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rig/Pierna1")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0, 0, 0, 1, 0.4, 1, 0, 0, 0, 1, 0.6, 1, 0, 0, 0, 1, 0.85, 1, 0, 0, 0, 1, 1.2, 1, 0, 0, 0, 1)
+tracks/6/type = "scale_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Escombro0")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/7/type = "scale_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Escombro1")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/8/type = "scale_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Escombro2")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/9/type = "scale_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Escombro3")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/10/type = "scale_3d"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Escombro4")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/11/type = "scale_3d"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Escombro5")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/12/type = "scale_3d"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Escombro6")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/13/type = "scale_3d"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Escombro7")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/14/type = "scale_3d"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Escombro8")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/15/type = "scale_3d"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Escombro9")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/16/type = "scale_3d"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Escombro10")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/17/type = "scale_3d"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Escombro11")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+
+[sub_resource type="Animation" id="Animation_ufn8v"]
+length = 1.2
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.2, 1, 0, -0.12, 0, 0.4, 1, 0, -0.4, 0, 0.6, 1, 0, -0.65, 0, 0.85, 1, 0, -0.8, 0, 1.2, 1, 0, -0.8, 0)
+tracks/1/type = "scale_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.2, 1, 1, 1, 1, 0.4, 1, 1, 1, 1, 0.6, 1, 1, 1, 1, 0.85, 1, 0.001, 0.001, 0.001, 1.2, 1, 0.001, 0.001, 0.001)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rig/Brazo-1")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0.0074999295, 0, 0, 0.99997187, 0.4, 1, -0.009999833, 0, 0, 0.99995, 0.6, 1, 0.009999833, 0, 0, 0.99995, 0.85, 1, 0.004999979, 0, 0, 0.9999875, 1.2, 1, 0, 0, 0, 1)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rig/Pierna-1")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0, 0, 0, 1, 0.4, 1, 0, 0, 0, 1, 0.6, 1, 0, 0, 0, 1, 0.85, 1, 0, 0, 0, 1, 1.2, 1, 0, 0, 0, 1)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rig/Brazo1")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0.0074999295, 0, 0, 0.99997187, 0.4, 1, -0.009999833, 0, 0, 0.99995, 0.6, 1, 0.009999833, 0, 0, 0.99995, 0.85, 1, 0.004999979, 0, 0, 0.9999875, 1.2, 1, 0, 0, 0, 1)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rig/Pierna1")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0, 0, 0, 1, 0.4, 1, 0, 0, 0, 1, 0.6, 1, 0, 0, 0, 1, 0.85, 1, 0, 0, 0, 1, 1.2, 1, 0, 0, 0, 1)
+tracks/6/type = "scale_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Escombro0")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.6, 1, 0.001, 0.001, 0.001, 0.8, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/7/type = "position_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Escombro0")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 0, 1.3, 0, 0.6, 1, 0, 1.3, 0, 0.85, 1, 0, 0.7, 1, 1.2, 1, 0, 0.14, 1.3)
+tracks/8/type = "scale_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Escombro1")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.6, 1, 0.001, 0.001, 0.001, 0.8, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/9/type = "position_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Escombro1")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 0, 1.3, 0, 0.6, 1, 0, 1.3, 0, 0.85, 1, 0.5, 0.7, 0.8660254, 1.2, 1, 0.65, 0.14, 1.125833)
+tracks/10/type = "scale_3d"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Escombro2")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.6, 1, 0.001, 0.001, 0.001, 0.8, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/11/type = "position_3d"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Escombro2")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = PackedFloat32Array(0, 1, 0, 1.3, 0, 0.6, 1, 0, 1.3, 0, 0.85, 1, 0.8660254, 0.7, 0.5, 1.2, 1, 1.125833, 0.14, 0.65)
+tracks/12/type = "scale_3d"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Escombro3")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.6, 1, 0.001, 0.001, 0.001, 0.8, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/13/type = "position_3d"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Escombro3")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = PackedFloat32Array(0, 1, 0, 1.3, 0, 0.6, 1, 0, 1.3, 0, 0.85, 1, 1, 0.7, 6.123032e-17, 1.2, 1, 1.3, 0.14, 7.959941e-17)
+tracks/14/type = "scale_3d"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Escombro4")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.6, 1, 0.001, 0.001, 0.001, 0.8, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/15/type = "position_3d"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Escombro4")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = PackedFloat32Array(0, 1, 0, 1.3, 0, 0.6, 1, 0, 1.3, 0, 0.85, 1, 0.8660254, 0.7, -0.5, 1.2, 1, 1.125833, 0.14, -0.65)
+tracks/16/type = "scale_3d"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Escombro5")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.6, 1, 0.001, 0.001, 0.001, 0.8, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/17/type = "position_3d"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Escombro5")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = PackedFloat32Array(0, 1, 0, 1.3, 0, 0.6, 1, 0, 1.3, 0, 0.85, 1, 0.5, 0.7, -0.8660254, 1.2, 1, 0.65, 0.14, -1.125833)
+tracks/18/type = "scale_3d"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Escombro6")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.6, 1, 0.001, 0.001, 0.001, 0.8, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/19/type = "position_3d"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Escombro6")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = PackedFloat32Array(0, 1, 0, 1.3, 0, 0.6, 1, 0, 1.3, 0, 0.85, 1, 1.2246064e-16, 0.7, -1, 1.2, 1, 1.5919882e-16, 0.14, -1.3)
+tracks/20/type = "scale_3d"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Escombro7")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.6, 1, 0.001, 0.001, 0.001, 0.8, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/21/type = "position_3d"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Escombro7")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = PackedFloat32Array(0, 1, 0, 1.3, 0, 0.6, 1, 0, 1.3, 0, 0.85, 1, -0.5, 0.7, -0.8660254, 1.2, 1, -0.65, 0.14, -1.125833)
+tracks/22/type = "scale_3d"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Escombro8")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.6, 1, 0.001, 0.001, 0.001, 0.8, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/23/type = "position_3d"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Escombro8")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = PackedFloat32Array(0, 1, 0, 1.3, 0, 0.6, 1, 0, 1.3, 0, 0.85, 1, -0.8660254, 0.7, -0.5, 1.2, 1, -1.125833, 0.14, -0.65)
+tracks/24/type = "scale_3d"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Escombro9")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.6, 1, 0.001, 0.001, 0.001, 0.8, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/25/type = "position_3d"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Escombro9")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = PackedFloat32Array(0, 1, 0, 1.3, 0, 0.6, 1, 0, 1.3, 0, 0.85, 1, -1, 0.7, -1.8369095e-16, 1.2, 1, -1.3, 0.14, -2.3879823e-16)
+tracks/26/type = "scale_3d"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Escombro10")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.6, 1, 0.001, 0.001, 0.001, 0.8, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/27/type = "position_3d"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Escombro10")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = PackedFloat32Array(0, 1, 0, 1.3, 0, 0.6, 1, 0, 1.3, 0, 0.85, 1, -0.8660254, 0.7, 0.5, 1.2, 1, -1.125833, 0.14, 0.65)
+tracks/28/type = "scale_3d"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Escombro11")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.6, 1, 0.001, 0.001, 0.001, 0.8, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/29/type = "position_3d"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Escombro11")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = PackedFloat32Array(0, 1, 0, 1.3, 0, 0.6, 1, 0, 1.3, 0, 0.85, 1, -0.5, 0.7, 0.8660254, 1.2, 1, -0.65, 0.14, 1.125833)
+
+[sub_resource type="Animation" id="Animation_r14l2"]
+length = 1.2
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.2, 1, 0, -0.02, 0, 0.4, 1, 0, 0.06, 0, 0.6, 1, 0, 0.09, 0, 0.85, 1, 0, 0.02, 0, 1.2, 1, 0, 0, 0)
+tracks/1/type = "scale_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.2, 1, 1, 1, 1, 0.4, 1, 1, 1, 1, 0.6, 1, 1, 1, 1, 0.85, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rig/Brazo-1")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, -0.09983342, 0, 0, 0.9950042, 0.4, 1, -0.17410813, 0, 0, 0.98472655, 0.6, 1, 0.059964005, 0, 0, 0.99820054, 0.85, 1, -0.0299955, 0, 0, 0.99955004, 1.2, 1, 0, 0, 0, 1)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rig/Pierna-1")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0, 0, 0, 1, 0.4, 1, 0, 0, 0, 1, 0.6, 1, 0, 0, 0, 1, 0.85, 1, 0, 0, 0, 1, 1.2, 1, 0, 0, 0, 1)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rig/Brazo1")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, -0.09983342, 0, 0, 0.9950042, 0.4, 1, -0.17410813, 0, 0, 0.98472655, 0.6, 1, 0.059964005, 0, 0, 0.99820054, 0.85, 1, -0.0299955, 0, 0, 0.99955004, 1.2, 1, 0, 0, 0, 1)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rig/Pierna1")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0, 0, 0, 1, 0.4, 1, 0, 0, 0, 1, 0.6, 1, 0, 0, 0, 1, 0.85, 1, 0, 0, 0, 1, 1.2, 1, 0, 0, 0, 1)
+tracks/6/type = "scale_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Escombro0")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/7/type = "scale_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Escombro1")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/8/type = "scale_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Escombro2")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/9/type = "scale_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Escombro3")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/10/type = "scale_3d"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Escombro4")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/11/type = "scale_3d"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Escombro5")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/12/type = "scale_3d"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Escombro6")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/13/type = "scale_3d"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Escombro7")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/14/type = "scale_3d"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Escombro8")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/15/type = "scale_3d"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Escombro9")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/16/type = "scale_3d"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Escombro10")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/17/type = "scale_3d"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Escombro11")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+
+[sub_resource type="Animation" id="Animation_rb3j4"]
+length = 1.2
+loop_mode = 1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.2, 1, 0, -0.02, 0, 0.4, 1, 0, 0.06, 0, 0.6, 1, 0, 0.09, 0, 0.85, 1, 0, 0.02, 0, 1.2, 1, 0, 0, 0)
+tracks/1/type = "scale_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.2, 1, 1, 1, 1, 0.4, 1, 1, 1, 1, 0.6, 1, 1, 1, 1, 0.85, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rig/Brazo-1")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0.0074999295, 0, 0, 0.99997187, 0.4, 1, -0.009999833, 0, 0, 0.99995, 0.6, 1, 0.009999833, 0, 0, 0.99995, 0.85, 1, 0.004999979, 0, 0, 0.9999875, 1.2, 1, 0, 0, 0, 1)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rig/Pierna-1")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0, 0, 0, 1, 0.4, 1, 0, 0, 0, 1, 0.6, 1, 0, 0, 0, 1, 0.85, 1, 0, 0, 0, 1, 1.2, 1, 0, 0, 0, 1)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rig/Brazo1")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0.0074999295, 0, 0, 0.99997187, 0.4, 1, -0.009999833, 0, 0, 0.99995, 0.6, 1, 0.009999833, 0, 0, 0.99995, 0.85, 1, 0.004999979, 0, 0, 0.9999875, 1.2, 1, 0, 0, 0, 1)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rig/Pierna1")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0, 0, 0, 1, 0.4, 1, 0, 0, 0, 1, 0.6, 1, 0, 0, 0, 1, 0.85, 1, 0, 0, 0, 1, 1.2, 1, 0, 0, 0, 1)
+tracks/6/type = "scale_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Escombro0")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/7/type = "scale_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Escombro1")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/8/type = "scale_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Escombro2")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/9/type = "scale_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Escombro3")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/10/type = "scale_3d"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Escombro4")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/11/type = "scale_3d"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Escombro5")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/12/type = "scale_3d"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Escombro6")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/13/type = "scale_3d"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Escombro7")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/14/type = "scale_3d"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Escombro8")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/15/type = "scale_3d"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Escombro9")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/16/type = "scale_3d"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Escombro10")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/17/type = "scale_3d"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Escombro11")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+
+[sub_resource type="Animation" id="Animation_drg7i"]
+length = 1.2
+loop_mode = 1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.2, 1, 0, -0.02, 0, 0.4, 1, 0, 0.06, 0, 0.6, 1, 0, 0.09, 0, 0.85, 1, 0, 0.02, 0, 1.2, 1, 0, 0, 0)
+tracks/1/type = "scale_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.2, 1, 1, 1, 1, 0.4, 1, 1, 1, 1, 0.6, 1, 1, 1, 1, 0.85, 1, 1, 1, 1, 1.2, 1, 1, 1, 1)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rig/Brazo-1")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, -0.16566756, 0, 0, 0.9861817, 0.4, 1, -0.10268112, 0, 0, 0.9947143, 0.6, 1, 0.10268112, 0, 0, 0.9947143, 0.85, 1, 0.16566756, 0, 0, 0.9861817, 1.2, 1, 4.2861224e-17, 0, 0, 1)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rig/Pierna-1")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, -0.11860224, 0, 0, 0.99294186, 0.4, 1, -0.07340707, 0, 0, 0.99730206, 0.6, 1, 0.07340707, 0, 0, 0.99730206, 0.85, 1, 0.11860224, 0, 0, 0.99294186, 1.2, 1, 3.061516e-17, 0, 0, 1)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rig/Brazo1")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0.16566756, 0, 0, 0.9861817, 0.4, 1, 0.10268112, 0, 0, 0.9947143, 0.6, 1, -0.10268112, 0, 0, 0.9947143, 0.85, 1, -0.16566756, 0, 0, 0.9861817, 1.2, 1, -4.2861224e-17, 0, 0, 1)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rig/Pierna1")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0.11860224, 0, 0, 0.99294186, 0.4, 1, 0.07340707, 0, 0, 0.99730206, 0.6, 1, -0.07340707, 0, 0, 0.99730206, 0.85, 1, -0.11860224, 0, 0, 0.99294186, 1.2, 1, -3.061516e-17, 0, 0, 1)
+tracks/6/type = "scale_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Escombro0")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/7/type = "scale_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Escombro1")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/8/type = "scale_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Escombro2")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/9/type = "scale_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Escombro3")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/10/type = "scale_3d"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Escombro4")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/11/type = "scale_3d"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Escombro5")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/12/type = "scale_3d"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Escombro6")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/13/type = "scale_3d"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Escombro7")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/14/type = "scale_3d"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Escombro8")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/15/type = "scale_3d"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Escombro9")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/16/type = "scale_3d"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Escombro10")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+tracks/17/type = "scale_3d"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Escombro11")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_agwrf"]
+_data = {
+&"Alert": SubResource("Animation_u5ytl"),
+&"Attack": SubResource("Animation_51s7h"),
+&"Charge": SubResource("Animation_jv8ox"),
+&"Defeat": SubResource("Animation_ufn8v"),
+&"Hurt": SubResource("Animation_r14l2"),
+&"Idle": SubResource("Animation_rb3j4"),
+&"Walk": SubResource("Animation_drg7i")
+}
+
+[node name="Coloso" type="Node3D" unique_id=1602600863]
+
+[node name="Rig" type="Node3D" parent="." unique_id=657598754]
+
+[node name="Cintura" type="MeshInstance3D" parent="Rig" unique_id=2111228101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("CylinderMesh_11sol")
+
+[node name="Torso" type="Node3D" parent="Rig" unique_id=2107804749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+
+[node name="Coraza" type="MeshInstance3D" parent="Rig/Torso" unique_id=2006383267]
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("CylinderMesh_kre8h")
+
+[node name="Pecho-1" type="MeshInstance3D" parent="Rig/Torso" unique_id=510917563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.05, -0.73)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("BoxMesh_3e2vj")
+
+[node name="Runa-10" type="MeshInstance3D" parent="Rig/Torso" unique_id=205779379]
+transform = Transform3D(0.8253356, 0.5646425, 0, -0.5646425, 0.8253356, 0, 0, 0, 1, -0.52, 0.05, -0.81)
+material_override = SubResource("StandardMaterial3D_5mdxr")
+mesh = SubResource("BoxMesh_r01em")
+
+[node name="Runa-11" type="MeshInstance3D" parent="Rig/Torso" unique_id=2079482776]
+transform = Transform3D(0.8253356, -0.5646425, 0, 0.5646425, 0.8253356, 0, 0, 0, 1, -0.38, 0.05, -0.81)
+material_override = SubResource("StandardMaterial3D_5mdxr")
+mesh = SubResource("BoxMesh_7yjce")
+
+[node name="Runa-12" type="MeshInstance3D" parent="Rig/Torso" unique_id=363464385]
+transform = Transform3D(0.8253356, 0.5646425, 0, -0.5646425, 0.8253356, 0, 0, 0, 1, -0.24, 0.05, -0.81)
+material_override = SubResource("StandardMaterial3D_5mdxr")
+mesh = SubResource("BoxMesh_mvrig")
+
+[node name="Pecho1" type="MeshInstance3D" parent="Rig/Torso" unique_id=1941943755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.05, -0.73)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("BoxMesh_fjdsh")
+
+[node name="Runa10" type="MeshInstance3D" parent="Rig/Torso" unique_id=210629574]
+transform = Transform3D(0.8253356, 0.5646425, 0, -0.5646425, 0.8253356, 0, 0, 0, 1, 0.24, 0.05, -0.81)
+material_override = SubResource("StandardMaterial3D_5mdxr")
+mesh = SubResource("BoxMesh_bphfm")
+
+[node name="Runa11" type="MeshInstance3D" parent="Rig/Torso" unique_id=1951216029]
+transform = Transform3D(0.8253356, -0.5646425, 0, 0.5646425, 0.8253356, 0, 0, 0, 1, 0.38, 0.05, -0.81)
+material_override = SubResource("StandardMaterial3D_5mdxr")
+mesh = SubResource("BoxMesh_km48a")
+
+[node name="Runa12" type="MeshInstance3D" parent="Rig/Torso" unique_id=1915025491]
+transform = Transform3D(0.8253356, 0.5646425, 0, -0.5646425, 0.8253356, 0, 0, 0, 1, 0.52, 0.05, -0.81)
+material_override = SubResource("StandardMaterial3D_5mdxr")
+mesh = SubResource("BoxMesh_yuvdo")
+
+[node name="Brazo-1" type="Node3D" parent="Rig" unique_id=1616699874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 2.35, 0)
+
+[node name="Hombrera" type="MeshInstance3D" parent="Rig/Brazo-1" unique_id=1567527309]
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("CylinderMesh_ow8fm")
+
+[node name="Junta" type="MeshInstance3D" parent="Rig/Brazo-1" unique_id=662077934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.43, 0)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("CylinderMesh_v5sdb")
+
+[node name="Antebrazo" type="MeshInstance3D" parent="Rig/Brazo-1" unique_id=1067962964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95, 0)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("CylinderMesh_jl7h1")
+
+[node name="Estria0" type="MeshInstance3D" parent="Rig/Brazo-1" unique_id=1815382248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, -0.95, -0.31)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("BoxMesh_o8li3")
+
+[node name="Estria1" type="MeshInstance3D" parent="Rig/Brazo-1" unique_id=109749503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95, -0.31)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("BoxMesh_540w6")
+
+[node name="Estria2" type="MeshInstance3D" parent="Rig/Brazo-1" unique_id=1157857535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, -0.95, -0.31)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("BoxMesh_jdbt3")
+
+[node name="Puno" type="MeshInstance3D" parent="Rig/Brazo-1" unique_id=1435827824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.43, -0.1)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_qimpa")
+
+[node name="Nudillo0" type="MeshInstance3D" parent="Rig/Brazo-1/Puno" unique_id=1171881007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, -0.02, -0.35)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("BoxMesh_2evci")
+
+[node name="Nudillo1" type="MeshInstance3D" parent="Rig/Brazo-1/Puno" unique_id=154777711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, -0.35)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("BoxMesh_n8iid")
+
+[node name="Nudillo2" type="MeshInstance3D" parent="Rig/Brazo-1/Puno" unique_id=1188733046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, -0.02, -0.35)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("BoxMesh_ttn3h")
+
+[node name="Cristal0" type="MeshInstance3D" parent="Rig/Brazo-1" unique_id=1328686923]
+transform = Transform3D(0.9950042, -0.09983342, 0, 0.09983342, 0.9950042, 0, 0, 0, 1, -0.22, 0.4, 0)
+material_override = SubResource("StandardMaterial3D_ww8rl")
+mesh = SubResource("CylinderMesh_loaae")
+
+[node name="Cristal1" type="MeshInstance3D" parent="Rig/Brazo-1" unique_id=1792087279]
+transform = Transform3D(0.97366637, -0.22797753, 0, 0.22797753, 0.97366637, 0, 0, 0, 1, 0, 0.55, 0)
+material_override = SubResource("StandardMaterial3D_ww8rl")
+mesh = SubResource("CylinderMesh_2sb50")
+
+[node name="Cristal2" type="MeshInstance3D" parent="Rig/Brazo-1" unique_id=1809645735]
+transform = Transform3D(0.9358968, -0.35227424, 0, 0.35227424, 0.9358968, 0, 0, 0, 1, 0.22, 0.4, 0)
+material_override = SubResource("StandardMaterial3D_ww8rl")
+mesh = SubResource("CylinderMesh_ejuay")
+
+[node name="BordeHombrera" type="MeshInstance3D" parent="Rig/Brazo-1" unique_id=878201898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("CylinderMesh_xiew2")
+
+[node name="Muneca" type="MeshInstance3D" parent="Rig/Brazo-1" unique_id=1616473957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 0)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("CylinderMesh_c7x1j")
+
+[node name="Desgaste0" type="MeshInstance3D" parent="Rig/Brazo-1" unique_id=1599163499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.75, -0.33)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("BoxMesh_hrr88")
+
+[node name="Desgaste1" type="MeshInstance3D" parent="Rig/Brazo-1" unique_id=780947614]
+transform = Transform3D(0.97589743, -0.21822962, 0, 0.21822962, 0.97589743, 0, 0, 0, 1, 0.15, -0.75, -0.33)
+material_override = SubResource("StandardMaterial3D_0u8jm")
+mesh = SubResource("BoxMesh_722mo")
+
+[node name="Desgaste2" type="MeshInstance3D" parent="Rig/Brazo-1" unique_id=1001983569]
+transform = Transform3D(0.90475166, -0.42593947, 0, 0.42593947, 0.90475166, 0, 0, 0, 1, -0.15, -0.99, -0.33)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("BoxMesh_sl6fl")
+
+[node name="Desgaste3" type="MeshInstance3D" parent="Rig/Brazo-1" unique_id=1605488831]
+transform = Transform3D(0.7899922, -0.61311686, 0, 0.61311686, 0.7899922, 0, 0, 0, 1, 0.15, -0.99, -0.33)
+material_override = SubResource("StandardMaterial3D_0u8jm")
+mesh = SubResource("BoxMesh_r2dgl")
+
+[node name="Pierna-1" type="Node3D" parent="Rig" unique_id=1049982134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, 1.4, 0)
+
+[node name="Muslo" type="MeshInstance3D" parent="Rig/Pierna-1" unique_id=1718419087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, 0)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("CylinderMesh_misvf")
+
+[node name="Rodilla" type="MeshInstance3D" parent="Rig/Pierna-1" unique_id=1668481756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.58, 0)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("CylinderMesh_2s3ie")
+
+[node name="Espinilla" type="MeshInstance3D" parent="Rig/Pierna-1" unique_id=616668700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("CylinderMesh_wtnug")
+
+[node name="Pie" type="MeshInstance3D" parent="Rig/Pierna-1" unique_id=2035498960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, -0.19)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_pr6da")
+
+[node name="Musgo" type="MeshInstance3D" parent="Rig/Pierna-1" unique_id=784466526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1, -0.4)
+material_override = SubResource("StandardMaterial3D_0u8jm")
+mesh = SubResource("BoxMesh_jvgdw")
+
+[node name="Rodillera" type="MeshInstance3D" parent="Rig/Pierna-1" unique_id=1756734006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55, -0.1)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("CylinderMesh_cwlxh")
+
+[node name="Ranura0" type="MeshInstance3D" parent="Rig/Pierna-1" unique_id=320682028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, -0.9, -0.27)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("BoxMesh_lc7es")
+
+[node name="Ranura1" type="MeshInstance3D" parent="Rig/Pierna-1" unique_id=962558513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, -0.27)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("BoxMesh_jp874")
+
+[node name="Ranura2" type="MeshInstance3D" parent="Rig/Pierna-1" unique_id=357747135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, -0.9, -0.27)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("BoxMesh_xirbs")
+
+[node name="Brazo1" type="Node3D" parent="Rig" unique_id=574904648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 2.35, 0)
+
+[node name="Hombrera" type="MeshInstance3D" parent="Rig/Brazo1" unique_id=407618972]
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("CylinderMesh_sdsng")
+
+[node name="Junta" type="MeshInstance3D" parent="Rig/Brazo1" unique_id=1884094592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.43, 0)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("CylinderMesh_pcjj3")
+
+[node name="Antebrazo" type="MeshInstance3D" parent="Rig/Brazo1" unique_id=1297037031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95, 0)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("CylinderMesh_wp81f")
+
+[node name="Estria0" type="MeshInstance3D" parent="Rig/Brazo1" unique_id=1052089385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, -0.95, -0.31)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("BoxMesh_4wly6")
+
+[node name="Estria1" type="MeshInstance3D" parent="Rig/Brazo1" unique_id=151106580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95, -0.31)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("BoxMesh_xot3w")
+
+[node name="Estria2" type="MeshInstance3D" parent="Rig/Brazo1" unique_id=1972117341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, -0.95, -0.31)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("BoxMesh_0n4tv")
+
+[node name="Puno" type="MeshInstance3D" parent="Rig/Brazo1" unique_id=904456427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.43, -0.1)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_tf4re")
+
+[node name="Nudillo0" type="MeshInstance3D" parent="Rig/Brazo1/Puno" unique_id=968823848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, -0.02, -0.35)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("BoxMesh_ulf4l")
+
+[node name="Nudillo1" type="MeshInstance3D" parent="Rig/Brazo1/Puno" unique_id=53550454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, -0.35)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("BoxMesh_6va6u")
+
+[node name="Nudillo2" type="MeshInstance3D" parent="Rig/Brazo1/Puno" unique_id=1957909554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, -0.02, -0.35)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("BoxMesh_f1010")
+
+[node name="Cristal0" type="MeshInstance3D" parent="Rig/Brazo1" unique_id=702852551]
+transform = Transform3D(0.9950042, 0.09983342, 0, -0.09983342, 0.9950042, 0, 0, 0, 1, -0.22, 0.4, 0)
+material_override = SubResource("StandardMaterial3D_ww8rl")
+mesh = SubResource("CylinderMesh_8oov7")
+
+[node name="Cristal1" type="MeshInstance3D" parent="Rig/Brazo1" unique_id=1846925983]
+transform = Transform3D(0.97366637, 0.22797753, 0, -0.22797753, 0.97366637, 0, 0, 0, 1, 0, 0.55, 0)
+material_override = SubResource("StandardMaterial3D_ww8rl")
+mesh = SubResource("CylinderMesh_dhv34")
+
+[node name="Cristal2" type="MeshInstance3D" parent="Rig/Brazo1" unique_id=358349150]
+transform = Transform3D(0.9358968, 0.35227424, 0, -0.35227424, 0.9358968, 0, 0, 0, 1, 0.22, 0.4, 0)
+material_override = SubResource("StandardMaterial3D_ww8rl")
+mesh = SubResource("CylinderMesh_tddyq")
+
+[node name="BordeHombrera" type="MeshInstance3D" parent="Rig/Brazo1" unique_id=311721666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("CylinderMesh_sajw0")
+
+[node name="Muneca" type="MeshInstance3D" parent="Rig/Brazo1" unique_id=1691865380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 0)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("CylinderMesh_bmyx3")
+
+[node name="Desgaste0" type="MeshInstance3D" parent="Rig/Brazo1" unique_id=1981332840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.75, -0.33)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("BoxMesh_tgju3")
+
+[node name="Desgaste1" type="MeshInstance3D" parent="Rig/Brazo1" unique_id=1013420534]
+transform = Transform3D(0.97589743, -0.21822962, 0, 0.21822962, 0.97589743, 0, 0, 0, 1, 0.15, -0.75, -0.33)
+material_override = SubResource("StandardMaterial3D_0u8jm")
+mesh = SubResource("BoxMesh_5hqol")
+
+[node name="Desgaste2" type="MeshInstance3D" parent="Rig/Brazo1" unique_id=56987230]
+transform = Transform3D(0.90475166, -0.42593947, 0, 0.42593947, 0.90475166, 0, 0, 0, 1, -0.15, -0.99, -0.33)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("BoxMesh_j2bam")
+
+[node name="Desgaste3" type="MeshInstance3D" parent="Rig/Brazo1" unique_id=1051072532]
+transform = Transform3D(0.7899922, -0.61311686, 0, 0.61311686, 0.7899922, 0, 0, 0, 1, 0.15, -0.99, -0.33)
+material_override = SubResource("StandardMaterial3D_0u8jm")
+mesh = SubResource("BoxMesh_7buwe")
+
+[node name="Pierna1" type="Node3D" parent="Rig" unique_id=45614399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, 1.4, 0)
+
+[node name="Muslo" type="MeshInstance3D" parent="Rig/Pierna1" unique_id=609475853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, 0)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("CylinderMesh_ndw8p")
+
+[node name="Rodilla" type="MeshInstance3D" parent="Rig/Pierna1" unique_id=301825557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.58, 0)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("CylinderMesh_83vba")
+
+[node name="Espinilla" type="MeshInstance3D" parent="Rig/Pierna1" unique_id=354593015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("CylinderMesh_0k6kx")
+
+[node name="Pie" type="MeshInstance3D" parent="Rig/Pierna1" unique_id=1763403348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, -0.19)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_ecm0r")
+
+[node name="Musgo" type="MeshInstance3D" parent="Rig/Pierna1" unique_id=2097186306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1, -0.4)
+material_override = SubResource("StandardMaterial3D_0u8jm")
+mesh = SubResource("BoxMesh_wpx8y")
+
+[node name="Rodillera" type="MeshInstance3D" parent="Rig/Pierna1" unique_id=874974147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55, -0.1)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("CylinderMesh_c2miv")
+
+[node name="Ranura0" type="MeshInstance3D" parent="Rig/Pierna1" unique_id=1686885371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, -0.9, -0.27)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("BoxMesh_mc4jp")
+
+[node name="Ranura1" type="MeshInstance3D" parent="Rig/Pierna1" unique_id=128834357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, -0.27)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("BoxMesh_wiier")
+
+[node name="Ranura2" type="MeshInstance3D" parent="Rig/Pierna1" unique_id=830463840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, -0.9, -0.27)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("BoxMesh_gjdxr")
+
+[node name="Cadera-1" type="MeshInstance3D" parent="Rig" unique_id=1242244059]
+transform = Transform3D(0.9689124, 0.24740396, 0, -0.24740396, 0.9689124, 0, 0, 0, 1, -0.5, 1.35, -0.4)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_ik1x2")
+
+[node name="Cadera1" type="MeshInstance3D" parent="Rig" unique_id=1108821274]
+transform = Transform3D(0.9689124, -0.24740396, 0, 0.24740396, 0.9689124, 0, 0, 0, 1, 0.5, 1.35, -0.4)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_g6m6b")
+
+[node name="Abdomen0" type="MeshInstance3D" parent="Rig" unique_id=314493058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -0.57)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_ixvyr")
+
+[node name="Abdomen1" type="MeshInstance3D" parent="Rig" unique_id=1863272117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -0.57)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_b6ir8")
+
+[node name="Abdomen2" type="MeshInstance3D" parent="Rig" unique_id=498349597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, -0.57)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_ktby4")
+
+[node name="Cabeza" type="Node3D" parent="Rig" unique_id=1980153534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, -0.04)
+
+[node name="Casco" type="MeshInstance3D" parent="Rig/Cabeza" unique_id=462041215]
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("CylinderMesh_jadh5")
+
+[node name="VisorCerrado" type="MeshInstance3D" parent="Rig/Cabeza" unique_id=417718332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, -0.39)
+material_override = SubResource("StandardMaterial3D_v6dps")
+mesh = SubResource("BoxMesh_b4xy4")
+
+[node name="Nasal" type="MeshInstance3D" parent="Rig/Cabeza" unique_id=1450704687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, -0.46)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("BoxMesh_c36ts")
+
+[node name="Mejilla-1" type="MeshInstance3D" parent="Rig/Cabeza" unique_id=141281493]
+transform = Transform3D(0.9887711, -0.14943814, 0, 0.14943814, 0.9887711, 0, 0, 0, 1, -0.27, -0.1, -0.38)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("BoxMesh_abnb6")
+
+[node name="Mejilla1" type="MeshInstance3D" parent="Rig/Cabeza" unique_id=1272124351]
+transform = Transform3D(0.9887711, 0.14943814, 0, -0.14943814, 0.9887711, 0, 0, 0, 1, 0.27, -0.1, -0.38)
+material_override = SubResource("StandardMaterial3D_0nyep")
+mesh = SubResource("BoxMesh_ncy5l")
+
+[node name="Corona0" type="MeshInstance3D" parent="Rig/Cabeza" unique_id=1983100565]
+transform = Transform3D(0.9800666, -0.19866933, 0, 0.19866933, 0.9800666, 0, 0, 0, 1, -0.25, 0.46, 0.03)
+material_override = SubResource("StandardMaterial3D_ww8rl")
+mesh = SubResource("CylinderMesh_xmrnm")
+
+[node name="Corona1" type="MeshInstance3D" parent="Rig/Cabeza" unique_id=182383506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0.03)
+material_override = SubResource("StandardMaterial3D_ww8rl")
+mesh = SubResource("CylinderMesh_58fip")
+
+[node name="Corona2" type="MeshInstance3D" parent="Rig/Cabeza" unique_id=596066361]
+transform = Transform3D(0.9800666, 0.19866933, 0, -0.19866933, 0.9800666, 0, 0, 0, 1, 0.25, 0.46, 0.03)
+material_override = SubResource("StandardMaterial3D_ww8rl")
+mesh = SubResource("CylinderMesh_na76r")
+
+[node name="Escombro0" type="MeshInstance3D" parent="." unique_id=764847623]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_xlobx")
+
+[node name="Escombro1" type="MeshInstance3D" parent="." unique_id=448635741]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_d1c7l")
+
+[node name="Escombro2" type="MeshInstance3D" parent="." unique_id=1834219743]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_i5to1")
+
+[node name="Escombro3" type="MeshInstance3D" parent="." unique_id=2105050000]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_j65bb")
+
+[node name="Escombro4" type="MeshInstance3D" parent="." unique_id=1533080033]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_5hlpg")
+
+[node name="Escombro5" type="MeshInstance3D" parent="." unique_id=862497797]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_qo64l")
+
+[node name="Escombro6" type="MeshInstance3D" parent="." unique_id=586168020]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_dc5md")
+
+[node name="Escombro7" type="MeshInstance3D" parent="." unique_id=1451059183]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_ea81k")
+
+[node name="Escombro8" type="MeshInstance3D" parent="." unique_id=493770222]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_w3a6h")
+mesh = SubResource("BoxMesh_a3owi")
+
+[node name="Escombro9" type="MeshInstance3D" parent="." unique_id=1007810110]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_ww8rl")
+mesh = SubResource("BoxMesh_enywo")
+
+[node name="Escombro10" type="MeshInstance3D" parent="." unique_id=1354760090]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_ww8rl")
+mesh = SubResource("BoxMesh_jb863")
+
+[node name="Escombro11" type="MeshInstance3D" parent="." unique_id=1345131569]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_ww8rl")
+mesh = SubResource("BoxMesh_3r0j5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=564791937]
+libraries/ = SubResource("AnimationLibrary_agwrf")
+autoplay = &"Idle"

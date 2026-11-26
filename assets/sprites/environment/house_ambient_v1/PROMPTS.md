@@ -57,3 +57,15 @@ Generate a NEW pixel art game sprite using attached chest ONLY as reference for 
 ## flying_bird
 
 Generate a NEW pixel art game sprite using attached chest ONLY as reference for hard crisp opaque pixel clusters and clean transparent cutout quality. Subject: One small northern swallow-like bird flying towards the right in side three-quarter view, slate navy back and wings, ivory belly, forked tail, both wings raised mid-flight. Single static flying pose, no trail. Flat colors, hard pixel edges, no soft shading outside shape. Entire background transparent. NO AURA NO BLOOM NO SHADOW NO GLOW. Subject fills 75% of square canvas. Not a scene or icon badge, only the object.
+
+## falling_leaf_green — 22/11/2026
+
+Herramienta: image_gen integrada. Edición de falling_leaf.png con tree1.png como referencia de copa.
+
+Edit the attached falling leaf sprite (first image) to match the foliage of the actual game tree (second image, STYLE/PALETTE REFERENCE). Replace the amber orange birch leaf with ONE small rounded oval deciduous green leaf, slightly pointed tip, modest gently scalloped edge, short subtle dark green stem and one understated central vein. Use the tree canopy colors: muted medium leafy green highlights, forest green midtone and dark desaturated teal green shadow. No orange, yellow, brown outline or luminous highlights. Make the leaf simpler with broad flat pixel clusters, approximately 16x20 logical pixels enlarged cleanly; no tiny veins, no glossy rendering. Preserve the diagonal orientation from lower left stem to upper right tip, centered single isolated leaf with comfortable transparent margins. Crisp pixel-art silhouette and few flat colors matching tree1.png, no halo, no glow, no blur, no shadows outside object, no scenery, no tree, no text. Transparent background. This is a small particle for falling leaves from broadleaf trees, not a pine needle.
+
+## gliding_bird — 22/11/2026
+
+image_gen integrada. Referencia final de recorte: chest_closed.png; identidad basada en flying_bird.
+
+Create a new single isolated sprite on a SQUARE canvas with truly transparent background. Use attached chest ONLY for hard pixel-art opaque shapes and clean cutout style, do not include a chest. Create a swallow bird into a NEUTRAL STEADY GLIDING POSE. Same swallow identity, slate navy back, ivory belly, small rust red throat, forked tail and pixel art. Flying to the right, body level, wings extended out to the SIDES in the same horizontal plane as the body, completely relaxed straight outstretched wings, NOT raised in a V and NOT a flapping pose. Slight overhead three-quarter view so both extended wings are clearly visible, near wing projects toward bottom left, far wing toward upper right. One complete isolated bird, centered, transparent background, hard pixel clusters, no glow no shadow, no text. Subject fills 70 percent of square canvas. HARD CRISP OUTER EDGES. All pixels outside subject fully transparent. No haze, glow, blur, ambient shadow or halo. No text. Simple flat limited palette.

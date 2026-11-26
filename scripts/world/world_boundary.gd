@@ -68,6 +68,7 @@ func _pared(pos: Vector3, tam: Vector3) -> void:
 	cuerpo.add_child(colision)
 	add_child(cuerpo)
 	cuerpo.global_position = pos
+	_arboles_limite(pos, tam)
 
 func _crear_bosque_distante() -> void:
 	var rutas := [
@@ -77,7 +78,8 @@ func _crear_bosque_distante() -> void:
 		"res://assets/sprites/environment/nordic_props_v1/dense_bush.png",
 		"res://assets/sprites/environment/nordic_props_v1/grass_tuft.png",
 		"res://assets/sprites/environment/nordic_props_v1/mossy_rock.png",
-		"res://assets/sprites/environment/nordic_props_v1/snow_bank.png"]
+		"res://assets/sprites/environment/nordic_props_v1/snow_bank.png",
+		"res://assets/sprites/environment/nordic_props_v1/wildflowers.png"]
 	var texturas: Array[Texture2D] = []
 	var recortes: Array[Rect2i] = []
 	for ruta in rutas:
@@ -110,12 +112,13 @@ func _crear_bosque_distante() -> void:
 		if rng.randf() < 0.12: altura *= 1.25
 		_sprite_bosque(bosque, texturas[especie], recortes[especie], punto, altura, rng, false)
 		# Sotobosque en pequeños grupos, no un objeto idéntico por árbol.
-		if rng.randf() < 0.62:
-			for miembro in rng.randi_range(2, 4):
+		if rng.randf() < 0.85:
+			for miembro in rng.randi_range(3, 6):
 				var decor := punto + Vector2(rng.randf_range(-2.5, 2.5), rng.randf_range(-2.5, 2.5))
 				if not _zona_bosque(decor): continue
-				var tipo := rng.randi_range(3, 6)
-				var alto := rng.randf_range(0.45, 1.2) if tipo != 3 else rng.randf_range(0.9, 1.8)
+				var tipo: int = [3, 4, 4, 4, 5, 6, 7, 7][rng.randi_range(0, 7)]
+				var alto := rng.randf_range(0.25, 0.6) if tipo in [4, 7] else rng.randf_range(0.45, 1.1)
+				if tipo == 3: alto = rng.randf_range(0.7, 1.25)
 				_sprite_bosque(bosque, texturas[tipo], recortes[tipo], decor, alto, rng, true)
 		if posiciones.size() >= 650: break
 	bosque.set_meta("arboles", posiciones.size())
@@ -124,7 +127,7 @@ func _crear_bosque_distante() -> void:
 func _zona_bosque(punto: Vector2) -> bool:
 	var cerca := false
 	for rect in regiones:
-		if rect.grow(9).has_point(punto): return false
+		if rect.grow(2.5 if get_parent().scene_file_path.ends_with("World_Town.tscn") else 9.0).has_point(punto): return false
 		cerca = cerca or rect.grow(32).has_point(punto)
 	return cerca
 
@@ -143,3 +146,19 @@ func _sprite_bosque(bosque: Node3D, textura: Texture2D, recorte: Rect2i, punto: 
 	bosque.add_child(sprite)
 	var pie := (textura.get_height() * 0.5 - recorte.end.y) * sprite.pixel_size
 	sprite.global_position = Vector3(punto.x, altura_suelo - pie - 0.12, punto.y)
+
+func _arboles_limite(pos: Vector3, tam: Vector3) -> void:
+	# Los troncos quedan fuera del suelo transitable, junto a la barrera real.
+	var textura: Texture2D = preload("res://assets/sprites/environment/nordic_props_v1/nordic_pine.png")
+	var recorte := textura.get_image().get_used_rect()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(absf(pos.x * 71 + pos.z * 137))
+	var largo := maxf(tam.x, tam.z)
+	var eje := Vector2.RIGHT if tam.x > tam.z else Vector2.DOWN
+	var normal := Vector2(-eje.y, eje.x)
+	var centro := Vector2(pos.x, pos.z)
+	if contiene(centro + normal * 0.6): normal = -normal
+	for i in range(int(largo / 3.2)):
+		var punto := centro + eje * (-largo / 2 + 1.6 + i * 3.2) + normal * rng.randf_range(1.2, 2.0)
+		if contiene(punto): continue
+		_sprite_bosque(self, textura, recorte, punto, rng.randf_range(3.5, 4.8), rng, false)

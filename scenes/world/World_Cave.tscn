@@ -1,5 +1,17 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/world/Entities/JarritoEscupidor.tscn" id="variante_jarro"]
+[ext_resource type="Script" path="res://scripts/world/ambiente_sonoro.gd" id="ambiente_sonoro"]
+[ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/4.-cueva larga/fs/553080__nox_sound__ambiance_atmosphere_cave_loop_stereo.ogg" id="amb_sonido_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/4.-cueva larga/sr/distant_drip1.wav" id="amb_sonido_1"]
+
+[ext_resource type="Script" path="res://scripts/world/musica_zona.gd" id="musica_zona_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/MusicaMenu.mp3" id="musica_zona_stream"]
+
+[ext_resource type="Script" path="res://scripts/world/vision_revelable.gd" id="vision_punto"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Entities/CaveAmbientSprites.tscn" id="cave_ambient"]
+
 [ext_resource type="Script" path="res://scripts/world/zona_mundo.gd" id="1_2gsow"]
 [ext_resource type="Texture2D" path="res://assets/sprites/environment/materials/nordic_v1/dirt_path.png" id="2_am23e"]
 [ext_resource type="Texture2D" path="res://assets/sprites/environment/materials/rock01_snow_c.png" id="3_blvhu"]
@@ -23,6 +35,28 @@
 [ext_resource type="PackedScene" path="res://scenes/world/Entities/NordicDecor/cave_mushrooms.tscn" id="new_cave_mushrooms"]
 [ext_resource type="PackedScene" path="res://scenes/world/Entities/NordicDecor/cave_stalagmites.tscn" id="new_cave_stalagmites"]
 [ext_resource type="PackedScene" path="res://scenes/world/Entities/NordicDecor/house_firewood.tscn" id="new_house_firewood"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Entities/Chest.tscn" id="equipo_pickup"]
+[ext_resource type="Resource" path="res://data/items/chaleco_cuero.tres" id="equipo_item"]
+
+[ext_resource type="Script" path="res://scripts/world/cofre_chaleco.gd" id="cofre_chaleco"]
+
+[ext_resource type="Script" path="res://scripts/world/encargo_ofrenda.gd" id="encargo_ofrenda"]
+[ext_resource type="Script" path="res://scripts/dialogue/interaccion_dialogo.gd" id="ofrenda_dialogo"]
+[ext_resource type="PackedScene" path="res://scenes/world/Entities/NordicProps/wildflowers.tscn" id="ofrenda_flores"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Entities/NordicDecor/combat_brazier.tscn" id="ofrenda_brasero"]
+[ext_resource type="PackedScene" path="res://scenes/world/Entities/Jarrito.tscn" id="ofrenda_guardian"]
+[ext_resource type="Script" path="res://scripts/world/guardias_ofrenda.gd" id="ofrenda_guardias_script"]
+
+[ext_resource type="Script" path="res://scripts/world/pasaje_vision.gd" id="pasaje_vision"]
+[ext_resource type="Resource" path="res://data/items/pan_centeno.tres" id="pan_secreto"]
+
+[sub_resource type="SphereShape3D" id="ofrenda_area"]
+radius = 1.8
+[sub_resource type="StandardMaterial3D" id="ofrenda_piedra"]
+albedo_color = Color(0.37, 0.39, 0.36, 1)
+roughness = 1.0
 
 [sub_resource type="Environment" id="Environment_pfb61"]
 background_mode = 1
@@ -93,6 +127,7 @@ texture_filter = 0
 roughness = 1.0
 
 [node name="WorldCave" type="Node3D" unique_id=1778051884]
+metadata/entorno_combate = "cueva"
 script = ExtResource("1_2gsow")
 marcador_inicial = "Llegada_DesdePueblo"
 camara_inicial = "Camera1"
@@ -108,11 +143,17 @@ use_collision = true
 size = Vector3(90, 0.5, 7.2)
 material = SubResource("StandardMaterial3D_gnnco")
 
-[node name="ParedFondo" type="CSGBox3D" parent="Tunel" unique_id=1159979884]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 3, -3.4)
-use_collision = true
-size = Vector3(90, 6, 0.4)
+[node name="ParedFondo" type="CSGBox3D" parent="Tunel"]
+position = Vector3(8.75, 3, -3.4)
+size = Vector3(23.5, 6, 0.4)
 material = SubResource("mat_cave_rock")
+use_collision = true
+
+[node name="ParedFondoEste" type="CSGBox3D" parent="Tunel"]
+position = Vector3(56.25, 3, -3.4)
+size = Vector3(61.5, 6, 0.4)
+material = SubResource("mat_cave_rock")
+use_collision = true
 
 [node name="Techo" type="CSGBox3D" parent="Tunel" unique_id=1331995841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 6.2, 0)
@@ -153,21 +194,21 @@ omni_range = 8.0
 
 [node name="LuzGrieta1" type="OmniLight3D" parent="Luces" unique_id=1149915124]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 5.5, -1)
-light_color = Color(1, 0.92, 0.75, 1)
-light_energy = 1.6
-omni_range = 8.0
+light_color = Color(0.72, 0.84, 1, 1)
+light_energy = 1.9
+omni_range = 9.5
 
 [node name="LuzGrieta2" type="OmniLight3D" parent="Luces" unique_id=1573448817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 5.5, -1)
-light_color = Color(1, 0.92, 0.75, 1)
-light_energy = 1.6
-omni_range = 8.0
+light_color = Color(0.72, 0.84, 1, 1)
+light_energy = 1.9
+omni_range = 9.5
 
 [node name="LuzGrieta3" type="OmniLight3D" parent="Luces" unique_id=466259653]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63, 5.5, -1)
-light_color = Color(1, 0.92, 0.75, 1)
-light_energy = 1.6
-omni_range = 8.0
+light_color = Color(0.72, 0.84, 1, 1)
+light_energy = 1.9
+omni_range = 9.5
 
 [node name="LuzBocaEste" type="OmniLight3D" parent="Luces" unique_id=767422453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84.5, 3, 0)
@@ -246,6 +287,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.2, 1.1, 0)
 collision_layer = 0
 script = ExtResource("8_tbwub")
 escena_destino = "res://scenes/world/World_ForestRuins.tscn"
+requisito_encargo = &"encargo.ofrenda.entregado"
+mensaje_bloqueo = "Antes de seguir hacia el bosque, debería terminar el encargo y volver a hablar con la abuela."
 nombre_marcador_destino = "Llegada_DesdeCueva"
 tamano_zona = Vector3(1.2, 3, 6.4)
 
@@ -530,3 +573,190 @@ rotation = Vector3(-0.4363323, 0, 0)
 fov = 60.0
 metadata/sector_centro = Vector2(84, 0)
 metadata/sector_radio = Vector2(9, 7)
+
+[node name="BotinEquipo" parent="." instance=ExtResource("equipo_pickup")]
+position = Vector3(16, 0.05, 1.5)
+script = ExtResource("cofre_chaleco")
+contiene_rata = false
+item_recompensa = ExtResource("equipo_item")
+
+[node name="AmbienteCueva" type="Node3D" parent="."]
+
+[node name="Sector1" parent="AmbienteCueva" instance=ExtResource("cave_ambient")]
+position = Vector3(8, 0.03, -0.3)
+extension = Vector2(6, 1.2)
+altura = 5.7
+gotas = 6
+polvo = 16
+fragmentos = 1
+neblinas = 2
+semilla = 810
+velocidad = 0.85
+
+[node name="Sector2" parent="AmbienteCueva" instance=ExtResource("cave_ambient")]
+position = Vector3(21, 0.03, -0.3)
+extension = Vector2(6, 1.2)
+altura = 5.7
+gotas = 6
+polvo = 16
+fragmentos = 1
+neblinas = 2
+semilla = 811
+velocidad = 0.85
+
+[node name="Sector3" parent="AmbienteCueva" instance=ExtResource("cave_ambient")]
+position = Vector3(42, 0.03, -0.3)
+extension = Vector2(6, 1.2)
+altura = 5.7
+gotas = 6
+polvo = 16
+fragmentos = 1
+neblinas = 2
+semilla = 812
+velocidad = 0.85
+
+[node name="Sector4" parent="AmbienteCueva" instance=ExtResource("cave_ambient")]
+position = Vector3(63, 0.03, -0.3)
+extension = Vector2(6, 1.2)
+altura = 5.7
+gotas = 6
+polvo = 16
+fragmentos = 1
+neblinas = 2
+semilla = 813
+velocidad = 0.85
+
+[node name="Sector5" parent="AmbienteCueva" instance=ExtResource("cave_ambient")]
+position = Vector3(79, 0.03, -0.3)
+extension = Vector2(6, 1.2)
+altura = 5.7
+gotas = 6
+polvo = 16
+fragmentos = 1
+neblinas = 2
+semilla = 814
+velocidad = 0.85
+
+[node name="RunaVisionEntrada" type="Node3D" parent="."]
+position = Vector3(5, 0.1, -2)
+script = ExtResource("vision_punto")
+id_descubrimiento = &"cueva.entrada"
+ensena_vision = true
+texto = "Sigue las grietas de luz.
+La ruta al bosque continúa hacia el este."
+
+[node name="PistaVisionChaleco" type="Node3D" parent="."]
+position = Vector3(14, 0.1, -2.6)
+script = ExtResource("vision_punto")
+id_descubrimiento = &"cueva.refugio"
+texto = "Un viajero dejó protección junto a la pared.
+Junto a los tablones, la pared del fondo vibra al pulso de la runa."
+
+[node name="MusicaZona" type="AudioStreamPlayer" parent="."]
+script = ExtResource("musica_zona_script")
+stream = ExtResource("musica_zona_stream")
+volume_db = -29.0
+bus = &"MusicWorld"
+
+[node name="AireCueva" type="Node3D" parent="."]
+script = ExtResource("ambiente_sonoro")
+sonido = ExtResource("amb_sonido_0")
+volumen_db = -27.0
+
+[node name="GotasCueva" type="Node3D" parent="."]
+script = ExtResource("ambiente_sonoro")
+sonido = ExtResource("amb_sonido_1")
+volumen_db = -23.0
+intervalo = Vector2(4, 11)
+
+[node name="FarolCofre" parent="." instance=ExtResource("decor_farol")]
+position = Vector3(17.1, 0.28, 1.5)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="AltarOfrenda" type="Node3D" parent="."]
+position = Vector3(43, 0.05, -2.0)
+[node name="Brasero" parent="AltarOfrenda" instance=ExtResource("ofrenda_brasero")]
+
+[node name="Ofrenda" parent="AltarOfrenda" instance=ExtResource("ofrenda_flores")]
+position = Vector3(0.8, 0, 0)
+scale = Vector3(0.65, 0.65, 0.65)
+[node name="Farol" parent="AltarOfrenda" instance=ExtResource("decor_farol")]
+position = Vector3(-0.6, 1.05, 0)
+scale = Vector3(0.6, 0.6, 0.6)
+[node name="InteraccionDialogo" type="Area3D" parent="AltarOfrenda"]
+script = ExtResource("ofrenda_dialogo")
+nombre_hablante = "Finn"
+texto_indicador = "Examinar altar"
+orientar_jugador_al_hablar = false
+orientar_npc_al_jugador = false
+aviso_en_pantalla = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AltarOfrenda/InteraccionDialogo"]
+shape = SubResource("ofrenda_area")
+[node name="EncargoOfrenda" type="Node" parent="AltarOfrenda"]
+script = ExtResource("encargo_ofrenda")
+es_altar = true
+
+
+[node name="GuardiasOfrenda" type="Node3D" parent="."]
+script = ExtResource("ofrenda_guardias_script")
+[node name="JarritoA" parent="GuardiasOfrenda" instance=ExtResource("ofrenda_guardian")]
+position = Vector3(37, 0.1, -1.2)
+grupo_encuentro = &"guardias_ofrenda"
+[node name="JarritoB" parent="GuardiasOfrenda" instance=ExtResource("variante_jarro")]
+position = Vector3(38.5, 0.1, 1.2)
+grupo_encuentro = &"guardias_ofrenda"
+
+[node name="PasajeVelado" type="Node3D" parent="."]
+position = Vector3(23, 0, -3.4)
+script = ExtResource("pasaje_vision")
+radio = 5.5
+id_descubrimiento = &"cueva.pasaje"
+texto = "La roca se desvanece y deja al descubierto un antiguo refugio."
+
+[node name="Sello" type="CSGBox3D" parent="PasajeVelado"]
+position = Vector3(0, 3, 0)
+size = Vector3(5, 6, 0.4)
+material = SubResource("mat_fractured_rock")
+use_collision = true
+
+[node name="Refugio" type="Node3D" parent="PasajeVelado"]
+visible = false
+
+[node name="Piso" type="CSGBox3D" parent="PasajeVelado/Refugio"]
+position = Vector3(0, -0.25, -3.9)
+size = Vector3(5.8, 0.5, 7.4)
+material = SubResource("mat_fractured_rock")
+use_collision = true
+
+[node name="FlancoOeste" type="CSGBox3D" parent="PasajeVelado/Refugio"]
+position = Vector3(-2.7, 3, -3.75)
+size = Vector3(0.4, 6, 7.9)
+material = SubResource("mat_cave_rock")
+use_collision = true
+
+[node name="FlancoEste" type="CSGBox3D" parent="PasajeVelado/Refugio"]
+position = Vector3(2.7, 3, -3.75)
+size = Vector3(0.4, 6, 7.9)
+material = SubResource("mat_cave_rock")
+use_collision = true
+
+[node name="Fondo" type="CSGBox3D" parent="PasajeVelado/Refugio"]
+position = Vector3(0, 3, -7.45)
+size = Vector3(5.8, 6, 0.4)
+material = SubResource("mat_cave_rock")
+use_collision = true
+
+
+[node name="Cofre" parent="PasajeVelado/Refugio" instance=ExtResource("equipo_pickup")]
+position = Vector3(0, 0.05, -5.65)
+script = ExtResource("cofre_chaleco")
+contiene_rata = false
+item_recompensa = ExtResource("pan_secreto")
+clave_recompensa = &"botin.refugio_velado"
+
+[node name="Farol" parent="PasajeVelado/Refugio" instance=ExtResource("decor_farol")]
+position = Vector3(-1.5, 1.4, -6.9)
+
+[node name="Hongos" parent="PasajeVelado/Refugio" instance=ExtResource("new_cave_mushrooms")]
+position = Vector3(1.8, 0.03, -4.2)

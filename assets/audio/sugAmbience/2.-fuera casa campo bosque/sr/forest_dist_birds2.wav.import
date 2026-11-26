@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c1gb7t8n1l6bl"
+path="res://.godot/imported/forest_dist_birds2.wav-785660346f389e27d42f6e9d4217a2b6.sample"
+
+[deps]
+
+source_file="res://assets/audio/sugAmbience/2.-fuera casa campo bosque/sr/forest_dist_birds2.wav"
+dest_files=["res://.godot/imported/forest_dist_birds2.wav-785660346f389e27d42f6e9d4217a2b6.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

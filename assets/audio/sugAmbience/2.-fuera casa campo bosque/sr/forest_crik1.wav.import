@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cmxtwiypi6r8k"
+path="res://.godot/imported/forest_crik1.wav-efc5e35032aa46266b57c431943f138b.sample"
+
+[deps]
+
+source_file="res://assets/audio/sugAmbience/2.-fuera casa campo bosque/sr/forest_crik1.wav"
+dest_files=["res://.godot/imported/forest_crik1.wav-efc5e35032aa46266b57c431943f138b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

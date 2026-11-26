@@ -8,7 +8,7 @@ extends CanvasLayer
 signal menu_abierto()
 signal menu_cerrado()
 
-enum Pestana { INVENTARIO, STATS, SISTEMA }
+enum Pestana { INVENTARIO, STATS, SISTEMA, EQUIPO, HABILIDADES }
 
 # ===========================================================================
 # PROPIEDADES CONFIGURABLES DESDE EL EDITOR VISUAL (INSPECTOR)
@@ -50,9 +50,9 @@ enum Pestana { INVENTARIO, STATS, SISTEMA }
 @export var icono_companero: Texture2D = preload("res://assets/sprites/environment/items/Rat.png")
 
 @export_group("Audio y Efectos")
-@export var sfx_abrir: AudioStream = preload("res://assets/audio/sfx/snd_dooropen.wav")
-@export var sfx_cerrar: AudioStream = preload("res://assets/audio/sfx/snd_doorclose.wav")
-@export var sfx_cursor: AudioStream = preload("res://assets/audio/sfx/snd_item.wav")
+@export var sfx_abrir: AudioStream = preload("res://assets/audio/acciones_rpg/Audio/inventario_abrir.ogg")
+@export var sfx_cerrar: AudioStream = preload("res://assets/audio/acciones_rpg/Audio/inventario_cerrar.ogg")
+@export var sfx_cursor: AudioStream = preload("res://assets/audio/acciones_rpg/Audio/menu_cursor.ogg")
 @export var sfx_confirmar: AudioStream = preload("res://assets/audio/sfx/snd_bell_bounce_short.wav")
 @export var sfx_error: AudioStream = null
 
@@ -115,9 +115,13 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 50
 	get_viewport().size_changed.connect(_ajustar_panel)
+	$ContenedorPrincipal.minimum_size_changed.connect(_ajustar_panel.call_deferred)
 	_ajustar_panel.call_deferred()
 	hide()
 	
+	_crear_vista_equipo()
+	_crear_habilidades()
+	get_parent().add_child.call_deferred(preload("res://scripts/ui/aviso_inventario.gd").new())
 	_aplicar_textos_configurados()
 	
 	# Conexión de pestañas
@@ -218,11 +222,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Cambio de pestaña con teclas Q / E, Page Up / Page Down o Bumpers del gamepad (LB / RB)
 	if (event.is_action_pressed("tab_prev") or event.is_action_pressed("ui_page_up")) and not event.is_echo():
 		get_viewport().set_input_as_handled()
-		var ant: int = (int(pestana_actual) - 1 + 3) % 3
+		var ant: int = (int(pestana_actual) - 1 + 5) % 5
 		cambiar_pestana(ant as Pestana)
 	elif (event.is_action_pressed("tab_next") or event.is_action_pressed("ui_page_down")) and not event.is_echo():
 		get_viewport().set_input_as_handled()
-		var sig: int = (int(pestana_actual) + 1) % 3
+		var sig: int = (int(pestana_actual) + 1) % 5
 		cambiar_pestana(sig as Pestana)
 
 ## Abre el menú de pausa y congela el árbol de juego
@@ -260,6 +264,15 @@ func cambiar_pestana(nueva_pestana: Pestana) -> void:
 	vista_inventario.visible = (pestana_actual == Pestana.INVENTARIO)
 	vista_stats.visible = (pestana_actual == Pestana.STATS)
 	vista_sistema.visible = (pestana_actual == Pestana.SISTEMA)
+	vista_habilidades.visible = pestana_actual == Pestana.HABILIDADES
+	if vista_habilidades.visible:
+		_actualizar_habilidades()
+		if vista_habilidades.botones.is_empty(): btn_tab_habilidades.grab_focus()
+		else: vista_habilidades.enfocar()
+	vista_equipo.visible = pestana_actual == Pestana.EQUIPO
+	if vista_equipo.visible:
+		vista_equipo.actualizar()
+		vista_equipo.tarjetas[0].elegir.grab_focus()
 	
 	_actualizar_estilo_pestanas()
 	
@@ -277,7 +290,7 @@ func cambiar_pestana(nueva_pestana: Pestana) -> void:
 				btn_reanudar.grab_focus()
 
 func _actualizar_estilo_pestanas() -> void:
-	var tabs = [btn_tab_inventario, btn_tab_stats, btn_tab_sistema]
+	var tabs = [btn_tab_inventario, btn_tab_stats, btn_tab_sistema, btn_tab_equipo, btn_tab_habilidades]
 	for i in range(tabs.size()):
 		var btn: Button = tabs[i]
 		if i == int(pestana_actual):
@@ -298,7 +311,10 @@ func _actualizar_vista_inventario() -> void:
 	var game_state = _obtener_game_state()
 	var inventario: Inventory = game_state.inventario if game_state else null
 	
-	if inventario == null or inventario.esta_vacio():
+	var lista_items: Array = []
+	if inventario:
+		lista_items = inventario.obtener_lista_items().filter(func(registro): return not registro.item.es_equipable())
+	if lista_items.is_empty():
 		lbl_vacio.show()
 		_limpiar_detalle()
 		if visible and pestana_actual == Pestana.INVENTARIO and is_inside_tree():
@@ -306,7 +322,6 @@ func _actualizar_vista_inventario() -> void:
 		return
 	
 	lbl_vacio.hide()
-	var lista_items: Array = inventario.obtener_lista_items()
 	# Conservar el objeto seleccionado aunque cambie el orden de la lista.
 	for i in range(lista_items.size()):
 		if lista_items[i]["item"].id == _item_seleccionado_id:
@@ -401,7 +416,7 @@ func _on_slot_presionado(item: InventoryItem, slot_idx: int) -> void:
 		_reproducir_sonido(sfx_cursor)
 
 func _mostrar_detalle_item(item: InventoryItem) -> void:
-	if item == null:
+	if item == null or item.es_equipable():
 		_limpiar_detalle()
 		return
 	_item_seleccionado_id = item.id
@@ -569,14 +584,7 @@ func _obtener_game_state():
 	return ml.root.get_node_or_null("GameState") if ml else null
 
 func _reproducir_sonido(stream: AudioStream) -> void:
-	if stream == null or not is_inside_tree():
-		return
-	var player := AudioStreamPlayer.new()
-	player.stream = stream
-	player.process_mode = Node.PROCESS_MODE_ALWAYS
-	get_tree().root.add_child(player)
-	player.finished.connect(player.queue_free)
-	player.play()
+	if is_inside_tree(): get_node("/root/DirectorAudio").reproducir(stream,1)
 
 func _ajustar_panel() -> void:
 	var panel: Control = $ContenedorPrincipal
@@ -601,3 +609,57 @@ func _input(event: InputEvent) -> void:
 func _actualizar_pistas_dispositivo() -> void:
 	var hints = preload("res://scripts/ui/input_hints.gd")
 	lbl_header_pistas.text = "[%s / %s] Pestañas  |  [%s] Cerrar" % [hints.accion(&"tab_prev", _pistas_mando), hints.accion(&"tab_next", _pistas_mando), hints.accion(&"pause", _pistas_mando)]
+
+var vista_equipo: HBoxContainer
+var btn_tab_equipo: Button
+func _crear_vista_equipo() -> void:
+	btn_tab_equipo = Button.new()
+	btn_tab_equipo.text = "Equipo"
+	btn_tab_equipo.custom_minimum_size = Vector2(140,36)
+	$ContenedorPrincipal/Margen/VBox/BarraPestanas.add_child(btn_tab_equipo)
+	btn_tab_equipo.pressed.connect(func(): cambiar_pestana(Pestana.EQUIPO))
+	vista_equipo = preload("res://scripts/ui/vista_equipo.gd").new()
+	$ContenedorPrincipal/Margen/VBox/Vistas.add_child(vista_equipo)
+	vista_equipo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	vista_equipo.hide()
+	for label in [detalle_nombre,detalle_categoria]:
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.max_lines_visible = 2
+		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	detalle_btn_usar.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var caja := detalle_desc.get_parent()
+	var indice := detalle_desc.get_index()
+	caja.remove_child(detalle_desc)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	caja.add_child(scroll)
+	caja.move_child(scroll,indice)
+	scroll.add_child(detalle_desc)
+	detalle_desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+var vista_habilidades: HBoxContainer
+var btn_tab_habilidades: Button
+func _crear_habilidades() -> void:
+	btn_tab_habilidades = Button.new()
+	btn_tab_habilidades.text = "Habilidades"
+	$ContenedorPrincipal/Margen/VBox/BarraPestanas.add_child(btn_tab_habilidades)
+	btn_tab_habilidades.pressed.connect(func(): cambiar_pestana(Pestana.HABILIDADES))
+	for boton in $ContenedorPrincipal/Margen/VBox/BarraPestanas.get_children():
+		boton.custom_minimum_size = Vector2(125, 36)
+		boton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		boton.add_theme_font_size_override("font_size", 16)
+	vista_habilidades = preload("res://scripts/ui/vista_habilidades.gd").new()
+	$ContenedorPrincipal/Margen/VBox/Vistas.add_child(vista_habilidades)
+	vista_habilidades.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	vista_habilidades.hide()
+
+func _actualizar_habilidades() -> void:
+	var gs = _obtener_game_state()
+	var entradas: Array[Dictionary] = []
+	if gs.tiene_progreso(&"habilidad.vision"):
+		entradas.append({"id": "vision", "nombre": "Visión mágica / Analizar", "descripcion": "Revela elementos mágicos durante la exploración. En combate revela la resistencia al aturdimiento y consejos para enfrentarse al enemigo. Analizar consume un turno; cancelar no lo consume."})
+	if gs.tiene_accion("barrida_vortice"):
+		var accion = preload("res://scripts/combat/acciones/accion_barrida_vortice.gd").new()
+		entradas.append({"id": "barrida_vortice", "nombre": accion.nombre, "descripcion": accion.descripcion})
+	vista_habilidades.actualizar(entradas)

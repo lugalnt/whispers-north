@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ol1vqwfsuwp1"
+path="res://.godot/imported/836548__george_papargyris__leaves-rustling.wav-680fb90038ad89f07dd971acd06ed9f7.sample"
+
+[deps]
+
+source_file="res://assets/audio/sugAmbience/2.-fuera casa campo bosque/fs/836548__george_papargyris__leaves-rustling.wav"
+dest_files=["res://.godot/imported/836548__george_papargyris__leaves-rustling.wav-680fb90038ad89f07dd971acd06ed9f7.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

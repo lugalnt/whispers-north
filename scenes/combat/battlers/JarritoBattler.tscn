@@ -1,5 +1,7 @@
 [gd_scene load_steps=8 format=3]
 
+[ext_resource type="AudioStream" path="res://assets/audio/acciones_rpg/Audio/jarrito_impacto.ogg" id="audio_impacto"]
+[ext_resource type="AudioStream" path="res://assets/audio/impactos_fisicos/Audio/jarrito_rotura.ogg" id="audio_rotura"]
 [ext_resource type="Script" path="res://scripts/combat/jarrito_battler.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/combat/battler_stats.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/combat/acciones/accion_embestida_jarrito.gd" id="3"]
@@ -15,12 +17,16 @@ velocidad = 8
 [sub_resource type="Resource" id="Embestida"]
 script = ExtResource("3")
 nombre = "Embestida"
-descripcion = "Embestida corta. Pulsa interactuar a tiempo para esquivarla con un salto."
+descripcion = "Embestida corta. Pulsa interactuar al impacto para bloquear el 65 % del daño; un bloqueo perfecto lo evita por completo."
 poder = 1
 
 [node name="JarritoBattler" type="Node3D"]
 script = ExtResource("1")
+id_analisis = &"jarrito"
+pista_analisis = "El golpe colosal acumula 3 de stun. Bloquea al impacto para reducir el daño."
 nombre = "Jarrito"
+sfx_ataque_golpe = ExtResource("audio_impacto")
+sonido_derrota = ExtResource("audio_rotura")
 margen_inferior_sprite_px = 10
 stats = SubResource("Stats")
 acciones = Array[ExtResource("4")]([SubResource("Embestida")])

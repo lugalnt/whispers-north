@@ -19,10 +19,13 @@ extends Node3D
 ##   - Si una animación está vacía o no existe, se usa un efecto procedural de respaldo.
 
 signal hp_cambiado(hp: int, max_hp: int)
+signal estado_cambiado
 signal derrotado
 
 enum Bando { ALIADO, ENEMIGO }
 
+@export var id_analisis: StringName = &""
+@export_multiline var pista_analisis: String = ""
 @export var nombre: String = "Battler"
 @export var stats: BattlerStats
 ## Acciones disponibles en su turno. El jugador las ve en el menú; la IA elige una.
@@ -50,6 +53,7 @@ enum Bando { ALIADO, ENEMIGO }
 @export var reposo_estatico: bool = true
 @export var anim_caminar: StringName = &""
 @export var anim_ataque: StringName = &""
+@export var anim_derrota: StringName = &""
 @export var anim_herido: StringName = &""
 @export var anim_esquive: StringName = &""
 
@@ -62,7 +66,7 @@ enum Bando { ALIADO, ENEMIGO }
 
 @export_group("Sonidos de Ataque (personalizables)")
 ## Sonido de impacto básico para los ataques del combatiente (editable desde el Inspector)
-@export var sfx_ataque_golpe: AudioStream = preload("res://assets/audio/sfx/snd_doorclose.wav")
+@export var sfx_ataque_golpe: AudioStream = preload("res://assets/audio/impactos_fisicos/Audio/golpe_puno.ogg")
 ## Sonido reproducido al acertar el comando de acción a tiempo
 @export var sfx_ataque_exito: AudioStream = preload("res://assets/audio/sfx/snd_bell_bounce_short.wav")
 ## Sonido para ataques especiales o barridas
@@ -72,6 +76,34 @@ enum Bando { ALIADO, ENEMIGO }
 
 var bando: Bando = Bando.ALIADO
 var hp: int = 1
+@export_range(1, 30) var umbral_aturdimiento: int = 6
+var aturdimiento: int = 0
+var aturdido: bool = false
+var inmunidad_aturdimiento: int = 0
+
+func acumular_aturdimiento(puntos: int) -> bool:
+	if not esta_vivo() or aturdido or inmunidad_aturdimiento > 0 or puntos <= 0:
+		return false
+	aturdimiento = mini(umbral_aturdimiento, aturdimiento + puntos)
+	aturdido = aturdimiento >= umbral_aturdimiento
+	estado_cambiado.emit()
+	return aturdido
+
+## Se consume al llegar su turno; protección hasta terminar su siguiente acción.
+func consumir_aturdimiento() -> bool:
+	if not aturdido or not esta_vivo():
+		return false
+	aturdido = false
+	aturdimiento = 0
+	inmunidad_aturdimiento = 1
+	estado_cambiado.emit()
+	return true
+
+func terminar_turno() -> void:
+	if inmunidad_aturdimiento > 0:
+		inmunidad_aturdimiento -= 1
+		estado_cambiado.emit()
+
 ## Posición a la que vuelve tras cada acción (la pone la arena al colocarlo)
 var posicion_base: Vector3
 
@@ -84,6 +116,9 @@ func inicializar_stats() -> void:
 	if stats == null:
 		stats = BattlerStats.new()
 	hp = stats.max_hp
+	aturdimiento = 0
+	aturdido = false
+	inmunidad_aturdimiento = 0
 
 func _ready() -> void:
 	if visual == null:
@@ -270,6 +305,7 @@ func animar_esquive() -> void:
 
 ## Reacción al recibir un golpe. Usa anim_herido si existe; si no, temblor + destello rojo.
 func animar_herido() -> void:
+	if not esta_vivo(): return
 	_reproducir_sonido(sonido_herido)
 	var hay_anim: bool = reproducir(anim_herido)
 	destello(Color(1.0, 0.35, 0.35))
@@ -291,6 +327,10 @@ func animar_herido() -> void:
 ## Muerte del battler: destello blanco, se hincha, estalla en partículas y desaparece.
 ## TODO: sustituir por animación/efecto definitivo por tipo de criatura.
 func animar_derrota() -> void:
+	if anim_derrota != &"" and reproducir(anim_derrota):
+		_reproducir_sonido(sonido_derrota)
+		await esperar_animacion()
+		return
 	_respirando = false
 	await destello(Color(3.0, 3.0, 3.0), 0.12)
 	var tween: Tween = create_tween()
@@ -357,13 +397,7 @@ func _geometrias() -> Array[GeometryInstance3D]:
 	return lista
 
 func _reproducir_sonido(stream: AudioStream) -> void:
-	if stream == null:
-		return
-	var reproductor: AudioStreamPlayer = AudioStreamPlayer.new()
-	reproductor.stream = stream
-	add_child(reproductor)
-	reproductor.finished.connect(reproductor.queue_free)
-	reproductor.play()
+	if is_inside_tree(): get_node("/root/DirectorAudio").reproducir(stream,2,0.0,"",0.06,self)
 
 ## Ráfaga de partículas (mismo estilo que la explosión de cristal del jarrón en el mundo)
 func _explosion_particulas(posicion: Vector3) -> void:

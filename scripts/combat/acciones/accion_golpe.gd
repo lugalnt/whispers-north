@@ -27,7 +27,7 @@ extends BattlerAction
 @export var mostrar_indicador: bool = true
 
 @export_group("Sonidos")
-@export var sonido_golpe: AudioStream = preload("res://assets/audio/sfx/snd_doorclose.wav")
+@export var sonido_golpe: AudioStream = preload("res://assets/audio/impactos_fisicos/Audio/golpe_puno.ogg")
 @export var sonido_exito: AudioStream = preload("res://assets/audio/sfx/snd_bell_bounce_short.wav")
 
 func _init() -> void:
@@ -48,7 +48,7 @@ func ejecutar(origen: Battler, objetivos: Array[Battler], arena: Node) -> void:
 	_animar_golpe(origen, victima)
 	var pos_indicador: Vector2 = arena.a_pantalla(origen.punto_cabeza() + Vector3.UP * 0.6)
 	var resultado: ComandoAccion.Resultado = await arena.comando.ejecutar(
-			tiempo_impacto, ventana_antes, ventana_despues, pos_indicador, mostrar_indicador)
+			tiempo_impacto, ventana_antes, ventana_despues, pos_indicador, mostrar_indicador, 0.04)
 	var exito: bool = resultado == ComandoAccion.Resultado.EXITO
 
 	# 3. Impacto
@@ -58,8 +58,7 @@ func ejecutar(origen: Battler, objetivos: Array[Battler], arena: Node) -> void:
 	arena.reproducir_sonido(sfx_impacto)
 	if exito:
 		arena.reproducir_sonido(sfx_bien)
-	victima.recibir_danio(danio)
-	arena.mostrar_numero(victima, danio, exito)
+	arena.aplicar_impacto(origen, victima, danio, 1, exito)
 	arena.sacudir_camara(0.18 if exito else 0.08)
 	if victima.esta_vivo():
 		victima.animar_herido()

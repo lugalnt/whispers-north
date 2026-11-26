@@ -81,6 +81,11 @@ func _ejecutar() -> void:
 	await esperar_arena()
 	comprobar(not visual.visible and not jugador.get_node("Sprite2_5D").visible, "Visuales ocultos durante ejecución")
 	# Ejercita la ruta real de huida, incluido su mensaje y sincronización.
+	for semilla in range(1000):
+		gestor.activa.arena.azar_combate.seed = semilla
+		if gestor.activa.arena.azar_combate.randf() < gestor.activa.arena.probabilidad_huida():
+			gestor.activa.arena.azar_combate.seed = semilla
+			break
 	gestor.activa.arena._intentar_huida()
 	await cuadros(140)
 	comprobar(not gestor.ocupado() and resultados.size() == 2, "Huida real cierra y devuelve ambos await")
@@ -204,6 +209,11 @@ func _ejecutar() -> void:
 		await cuadros(1)
 	comprobar(gestor.ocupado() and jarrito.estado == 3, "Jarrito recorre Idle/Alert/Walk/Encounter e inicia reserva")
 	await esperar_arena()
+	for semilla in range(1000):
+		gestor.activa.arena.azar_combate.seed = semilla
+		if gestor.activa.arena.azar_combate.randf() < gestor.activa.arena.probabilidad_huida():
+			gestor.activa.arena.azar_combate.seed = semilla
+			break
 	gestor.activa.arena._intentar_huida()
 	await cuadros(140)
 	comprobar(jarrito.estado == 0 and not jarrito._solicitando and not jugador.is_interacting, "Jarrito se recupera de huida real con controles restaurados")

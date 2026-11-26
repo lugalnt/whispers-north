@@ -21,7 +21,7 @@ Estado general por fases: [AVANCE_DEMO.md](AVANCE_DEMO.md). La integración de c
 
 ## Catálogo de assets generados
 
-Actualizado el 16 de noviembre de 2026 mediante revisión de archivos y referencias de escenas, scripts y recursos. Hay **77 PNG originales en catorce paquetes** (sin contar capturas de revisión). «Generado» significa que el archivo está disponible; «integrado» significa que existe una referencia en el juego. La creación de un material o una escena reutilizable no implica que se haya colocado en un mapa.
+Actualizado el 16 de noviembre de 2026 mediante revisión de archivos y referencias de escenas, scripts y recursos. Hay **89 PNG originales en dieciséis paquetes** (sin contar capturas de revisión). «Generado» significa que el archivo está disponible; «integrado» significa que existe una referencia en el juego. La creación de un material o una escena reutilizable no implica que se haya colocado en un mapa.
 
 Las rutas de esta tabla son relativas a `res://`. Los README de cada paquete conservan sus prompts de `image_gen`, instrucciones y limitaciones de generación; este documento registra el estado de integración posterior.
 
@@ -95,7 +95,7 @@ Los materiales usan filtro Nearest y escalas adaptadas. Las superficies nuevas n
 
 ## Comprobación
 
-- Catálogo: 77 PNG en catorce paquetes; los dos atlas del camino ya están integrados en World y World_Town; las seis maderas, ocho superficies complementarias y cuatro VFX tienen usos conectados en el proyecto. El panorama nuevo está integrado y revisado como se detalla arriba. Las pruebas siguientes conservan su historial previo.
+- Catálogo: 89 PNG en dieciséis paquetes; los dos atlas del camino ya están integrados en World y World_Town; las seis maderas, ocho superficies complementarias y cuatro VFX tienen usos conectados en el proyecto. El panorama nuevo está integrado y revisado como se detalla arriba. Las pruebas siguientes conservan su historial previo.
 - `assets_nordic_test.gd`: carga/render de escenas y recursos, 0 fallos; inspeccionada la casa con la nueva paleta.
 - `presentation_test.gd`: opciones dentro del panel, estadísticas dentro del marco, vegetación registrada para apoyo, veinte muestras de encuadre en cinco zonas y vida útil de cuatro VFX, 0 fallos. Capturas revisadas de opciones, pausa y World en formato ancho y ventana 900 × 700. Son muestras automatizadas, no una revisión manual de cada punto del mapa ni garantía contra toda oclusión por edificios.
 - Regresiones ejecutadas: recorrido_fase1, casa_fase2, inventario_fase25, grupo_jarrito y encuentros; consultar el registro de avance para resultados finales.
@@ -232,3 +232,111 @@ Por elección del usuario, los tres NPCs usan ahora los primeros diseños genera
 
 ### Nuevo panel de diálogo — 17/11/2026
 Integrado nordic_dialogue_v1/dialogue_panel.png en NordicDialogueBalloon. Importación limitada a 768×256, región útil (0,24,768,208) y nine-slice 68/62 px para conservar tallas. Retrato izquierdo de 180×180, nombre encima del texto a la derecha, márgenes protegidos y panel de 286 px incluido margen exterior. Retrato opcional cuando el diálogo no aporta imagen. Captura ui_dialogue_preview con Erland revisada en Godot.
+
+## Assets QTE — 21/11/2026
+
+- Paquete: `assets/sprites/ui/nordic_qte_v1/`. Seis PNG RGBA de 1254 × 1254, generados con image_gen integrada. README y PROMPTS.md incluidos.
+- button_base, timing_ring, direction_arrow, result_success, result_miss y result_early. Cubren botón/anillo, direcciones por rotación y los resultados EXITO/FALLO/ANTICIPADO de ComandoAccion. Etiquetas de entrada y feedback textual permanecen dinámicos.
+- Validación: inspección visual, integridad PNG, dimensiones y alfa 0–255; centro del anillo transparente comprobado.
+- Estado: generados, sin asignación al combate. Pendientes calibración de radio/centrado, escala, lectura a tamaño real y animación. No hay cambios de timing, entrada ni gameplay, ni pruebas Godot realizadas para este paquete.
+
+### Integración de QTE — 22/11/2026
+
+Los seis assets de nordic_qte_v1 están conectados a ComandoAccion: botón/anillo, flechas rotadas, acierto/fallo/anticipado. Atlas de silueta visible cacheado, filtro nearest y proporciones conservadas. La etiqueta del botón y el texto del resultado siguen dinámicos. Vista gráfica revisada y pruebas de familias de armas sin fallos; tiempos y reglas intactos.
+
+## Animación ambiental — 22/11/2026
+
+- Sin nuevos PNG originales: el catálogo mantiene su cantidad. Auditoría de pendientes y guía en ANIMACIONES_PENDIENTES.md.
+- AmbientSprites.tscn y ambient_sprites.gd: caída/balanceo/giro de hojas, vuelo oscilante de libélulas y planeo de aves. Reutilizan los tres sprites existentes, con cantidad/área/altura/velocidad/semilla configurables y pausa del árbol. Prefab disponible y AmbientPreview.tscn ejecutable; no distribuidos por mapas.
+- combat_brazier.tscn incorpora brazier_flicker.gd: variación suave de energía en su luz existente; afecta sus instancias en combate y ruinas. El cuerpo y dibujo de llama permanecen estáticos.
+- Validación: ambient_animation_test.gd completado en headless y Compatibility; movimiento de 17 elementos, pausa, luz y 100 segundos de ciclos. Captura de muestra revisada. Avisos del entorno por permisos de log/caché, sin fallos de la prueba.
+- Pendientes: aleteo dibujado para aves/libélulas, cuadros de llama y reloj; caminar/gestos de Erland y tres aldeanos. La animación procedural no sustituye estos spritesheets. Captura de revisión excluida del catálogo original.
+
+## Hoja adaptada a las copas — 22/11/2026
+
+- Nueva variante house_ambient_v1/falling_leaf_green.png, 1254 × 1254 RGBA, generada con image_gen a partir de la hoja anterior y tree1.png como referencia de follaje. Forma ovalada y verdes medios con sombras verde azulado, sin tonos otoñales.
+- ambient_sprites.gd usa ahora esta variante; conserva caída, giro, balanceo y tamaño normalizado. falling_leaf.png se conserva como alternativa otoñal. Es una hoja para árboles frondosos, no una acícula de pino.
+- Revisión visual y validación PNG/alfa completadas. Prompt registrado en PROMPTS.md. No se modifica el arte de los árboles.
+
+## Ambientación en mapas — 22/11/2026
+
+Integrado AmbientSprites en World (jardín exterior de la casa, sendero y arboleda), World_Town (jardín de la fuente, oeste, este y camino a la cueva), World_ForestRuins (entrada, sendero y claro) y bordes posteriores de CombatArena. Doce volúmenes con semillas diferentes, 136 hojas, 18 libélulas y 7 aves en total entre escenas; no se cargan todos simultáneamente en exploración. La arena solo lleva 12 hojas laterales para conservar la lectura de QTE y combatientes.
+
+Texturas de hoja verde, libélula y ave con recorte alfa compartido, escala física normalizada y variación de ±15 %. Reciben iluminación y respetan profundidad. Movimiento procedural existente, sin colisiones ni input, pausado con el árbol; coordenadas locales compatibles con la arena trasladada a Y=200. Interiores y cueva conservan sus efectos propios, sin fauna exterior. No se han creado cuadros nuevos de aleteo.
+
+## Validación de integración ambiental — 22/11/2026
+
+Ambientación animada integrada en exterior de casa, pueblo, bosque y arena. Se reutilizan hoja verde, libélula y ave con movimiento procedural y recepción de iluminación. Validaciones ejecutadas: ambient_animation_test.gd (movimiento, pausa, parpadeo y 100 segundos simulados) y ambient_maps_test.gd (cuatro escenas, 161 elementos, recursos, iluminación y altura local de arena), sin errores. Prueba gráfica Compatibility del pueblo revisada. Pendiente recorrido visual completo y benchmark; aleteo dibujado no disponible en los assets actuales. Detalles en ASSETS_INTEGRACION.md y ANIMACIONES_PENDIENTES.md.
+
+## Cobertura exterior ampliada — 22/11/2026
+
+Añadidos 24 arbustos en grupos irregulares alrededor de la casa, con escalas 0.68–0.94, recepción de luz y colisión del prefab. Acceso a la puerta libre. Ambientación ampliada de 12 a 29 volúmenes: patios y caminos de vecindad, calles/plaza del pueblo, recorrido del bosque y ruinas, y fondo de combate. Cantidades totales por escena: vecindad 128, pueblo 116, bosque 205, arena 24. Incluyen hojas, libélulas y aves; mantienen las animaciones y la pausa existentes. Casa interior y cueva excluidas explícitamente.
+
+Validación de esta ampliación: ambient_maps_test.gd pasa en headless y Compatibility (473 elementos repartidos entre cuatro escenas; exclusión de casa/cueva). Captura del exterior de casa revisada; se recolocaron los grupos que invadían el sendero. No se realizó benchmark de rendimiento ni recorrido visual completo.
+
+## Planeo y partículas de cueva — 22/11/2026
+
+- house_ambient_v1/gliding_bird.png: nueva variante 1254 × 1254 RGBA con alas extendidas en planeo neutral. Activa en ambient_sprites.gd; conserva desplazamiento/oscilación sin necesitar ciclo de aleteo. flying_bird.png permanece como original anterior.
+- cave_ambient_v1: cuatro sprites, cave_water_drop, cave_dust_mote, cave_rock_chip (1254 × 1254) y cave_mist (2172 × 724). Todos RGBA; neblina con alfa parcial hasta 156/255. Generados con image_gen integrada; prompts y guía incluidos.
+- Verificados visualmente e integridad PNG/alfa. Partículas de cueva disponibles como arte, pendientes de emisores y colocación en World_Cave. No hay daño por desprendimientos ni nuevas colisiones.
+
+Corrección de distribución de arbustos: los 24 arbustos se reparten ahora por toda World.tscn (ArbustosVecindad), con solo tres próximos a la casa, separados por sectores y escalas 0.58–0.72. Se eliminó el sombreado dinámico adicional en estos sprites con iluminación dibujada, igualando el tratamiento de vegetación existente mediante modulación suave y conservando sombras proyectadas. Vista general y cámara de casa revisadas en Compatibility; carga de cuatro escenas validada.
+
+## Animaciones de cueva — 22/11/2026
+
+Implementado `res://scenes/world/Entities/CaveAmbientSprites.tscn` con `scripts/world/cave_ambient_sprites.gd`: gotas aceleradas con intervalos, polvo suspendido oscilante, fragmentos con caída/giro ocasional y neblina baja con desplazamiento y fundidos. Reutiliza los cuatro PNG originales; no requiere spritesheets. Recorte alfa compartido, escala física, iluminación y profundidad activadas, sin colisión ni daño.
+
+Por defecto: 8 gotas, 20 motas, 3 fragmentos y 3 capas de bruma. Cantidades, extensión X/Z, altura, velocidad y semilla editables en Inspector; cero desactiva cada tipo. El origen corresponde al suelo local. Instanciar por zonas y ajustar altura al techo y terreno; no hay detección automática de obstáculos. Respeta la pausa del árbol.
+
+Vista de prueba: `res://scenes/world/Tests/CaveAmbientPreview.tscn` (F6). No colocado todavía en World_Cave. Validación headless Godot 4.7.2: `tests/cave_ambient_animation_test.gd` pasa con 34 sprites, los cuatro tipos visibles en movimiento, pausa/reanudación y 120 segundos simulados con posiciones y alfa válidos. No se realizó revisión gráfica de esta escena ni benchmark.
+
+## Integración en la cueva — 24/11/2026
+
+World_Cave instancia CaveAmbientSprites en cinco sectores (X=8, 21, 42, 63 y 79), a 0.03 sobre el suelo y con altura de emisión 5.7, bajo el techo. Total: 30 gotas, 80 motas de polvo, 5 fragmentos ocasionales y 10 capas de bruma. Cantidades fijas y semillas distintas; sin colisión, daño ni bloqueo del paso. Se conserva la pausa del árbol y la profundidad.
+
+Gotas y fragmentos reciben luz local. Polvo y bruma emplean color tenue sin sombreado adicional para conservar lectura en sectores oscuros; no emiten luz ni iluminan la cueva. La bruma conserva mezcla alfa suave. Los sprites de hojas, insectos y aves siguen excluidos de los interiores.
+
+Validación: cave_ambient_animation_test.gd pasa (cuatro tipos, movimiento, pausa y 120 segundos simulados); cave_ambient_map_test.gd pasa (125 sprites en cinco sectores dentro de los límites del túnel durante 30 segundos simulados por sector). Captura del escenario real revisada en Compatibility. No se realizó benchmark ni recorrido manual completo.
+
+## Jarrito Escupidor y Jarrito Kamikaze — 25/11/2026
+
+Dos variantes nuevas en `assets/creatures/JarritoEscupidor` y `assets/creatures/JarritoKamikaze`, con modelo GLB, escena nativa TSCN, atlas PNG RGBA, JSON de regiones, SpriteFrames y prefab AnimatedSprite3D. Se conserva el Jarrito original. Geometría/UV y cinco animaciones base proceden de su GLB; boquilla, bandas, refuerzos, fisura, rostro y efectos son geometría nueva creada por `tools/build_jarrito_variants.gd`.
+
+Cada modelo incluye Idle, Walk, Alert, Encounter, Flame, Charge, Attack, Hurt y Defeat. Escupidor: ataque visual de ascua desde boquilla. Kamikaze: expansión, destello y esquirlas, con final destruido. Cuatro animaciones 2D de cuatro cuadros: idle, attack, hurt y defeat (32 cuadros en total); solo idle en bucle. Atlas originales generados con image_gen, prompts guardados. Escupidor 1254×1254 y Kamikaze 1230×1278; usar las regiones de frames.tres, no asumir celdas de 64 píxeles.
+
+Vista conjunta: `scenes/world/Tests/JarritoVariantsPreview.tscn` (F6). Assets visuales preparados; todavía no hay nuevos Battler/IA, daño a distancia, autodestrucción de gameplay ni colocación en mapas. El controlador futuro del Kamikaze debe retirar al enemigo después de Attack y no volver a Idle. El ascua del Escupidor es visual.
+
+Validación: jarrito_variants_test.gd pasa en Godot 4.7.2 Compatibility, verifica las pistas de las escenas nativas, carga ambos GLB exportados, reproduce Attack/Hurt/Defeat y comprueba los 32 cuadros y sus bucles. Captura conjunta revisada en tests/jarrito_variants_preview.png. El importador mostró avisos existentes de safe-save y UID duplicados de Erland; la prueba gráfica terminó sin errores.
+
+
+### Jarritos sin rostro — 25/11/2026
+
+Eliminadas las caras de Escupidor y Kamikaze: nodos de cejas/boca retirados del generador, GLB y TSCN regenerados; ambos atlas editados con image_gen sin ojos, cejas ni bocas en sus 16 cuadros. Se conservan dimensiones, regiones, nombres de animación y detalles distintivos. El generador ya no vuelve a crear rostros.
+
+### Sprites Jarrito a 64×64 — revisión vigente
+
+Escupidor y Kamikaze rediseñados con image_gen tomando Jarro_Combat.png como referencia directa: contornos escalonados, cerámica moteada, llamas angulares y ausencia de rostros. Exportación técnica mediante Godot (normalize_jarrito_atlases.gd): cada PNG mide 256×256, con 16 regiones de 64×64, alfa binario y paleta compartida de 17 colores. frames.tres y JSON actualizados; prefabs y battlers usan pixel_size 0.04, igual al original, con margen inferior de 4 píxeles. Modelos 3D intactos. Prompts guardados en PROMPT_64.md de cada variante. Esta revisión sustituye los atlas grandes y la escala 0.008 anteriores.
+
+### Coherencia de animación Jarritos — revisión posterior al video
+
+Analizado el video de 48.82 s y los cuadros/tiempos de Jarro_Combat.json y jarrito_frames.tres. El original mantiene estable la vasija en reposo mientras cambia la llama; las variantes anteriores cambiaban más la silueta y usaban cuatro cuadros uniformes por estado. Rediseñados ambos atlas desde una hoja de referencia de las 19 poses originales, usando image_gen y normalización técnica en Godot.
+
+Estado vigente: atlas 1216×64 por variante, 19 cuadros 64×64, paleta cerámica compartida, proporciones y apoyo ajustados al original. Idle 4/0.56 s, attack 6/0.85 s, hurt 3/0.34 s, defeat 6/0.93 s. Copiados los tiempos por cuadro, no solo el promedio. Cuerpo de idle estable, sin rostros. Battlers con margen inferior 10 px y pixel_size 0.04. Escupidor emite ascua turquesa a 0.51 s e impacta a 1.06 s, manteniendo vuelo de 0.55 s; Kamikaze resuelve impacto a 0.68 s como la embestida base. El destello y daño del Kamikaze siguen siendo responsabilidad de su acción; el atlas termina en vasija rota, igual al original. Modelos 3D intactos.
+
+Fuentes y prompts dentro de cada variante; generador vigente tools/match_jarrito_animations.gd. Los recuentos anteriores de 16 cuadros/atlas 256×256 quedan sustituidos por esta revisión.
+
+Validación de esta revisión: jarrito_variants_test.gd pasa en Godot 4.7.2 Compatibility con 38 cuadros, tamaños 64×64, tiempos individuales idénticos al original, bucles correctos y píxeles visibles del cuerpo estables en idle. Comparativa original/Escupidor/Kamikaze revisada en tests/jarrito_matched_comparison.png. Se verificó carga/render de los assets; no se repitió una partida completa del laboratorio.
+
+### Corrección de reposo y llama
+
+Ambas variantes incorporan salto de reposo de 0/2/1/0 píxeles en sus cuatro cuadros, conservando el dibujo del cuerpo y el ciclo de 0.56 s. Sustituye la indicación anterior de cuerpo inmóvil. Se añadió contorno negro a las llamas con image_gen y se regeneraron los atlas de 19 cuadros 64×64. Fuentes actualizadas y prompt en PROMPT_OUTLINE.md. jarrito_variants_test.gd verifica tiempos, tamaños y desplazamiento del cuerpo, y pasa en Godot 4.7.2. Comparativa revisada visualmente.
+
+## Coloso de las Ruinas — assets 25/11/2026
+
+Nuevo paquete `assets/creatures/Coloso` basado en guardian_ruinas_boss.png: modelo articulado por nodos rígidos en GLB/TSCN, piedra beige, juntas oscuras, placas, runas y cristales carmesí. Siete clips 3D: Idle, Walk, Alert, Charge, Attack, Hurt, Defeat. Derrota con 12 escombros y restablecimiento al iniciar otro clip. Generador Godot en tools/build_coloso.gd; no requiere Blender.
+
+Atlas RGBA 768×512, 24 cuadros 128×128, paleta de 20 colores y contornos oscuros. SpriteFrames/JSON: idle seis cuadros (0.80 s), attack seis (1.20 s), hurt seis (0.70 s), defeat seis (1.40 s). Reposo con rebote de 0/1/2/3/1/0 píxeles y dibujo estable. Transparencia binaria, Nearest y sin resplandor difuso. Fuente generada con image_gen integrada; PROMPTS.md documenta referencia e instrucciones. Prefab ColosoSprite.tscn.
+
+Vista: scenes/world/Tests/ColosoPreview.tscn (F6). Pendiente integrar en BossRuinasBattler/World_ForestRuins y sincronizar Aplastamiento Rúnico: la entrega crea assets, sin modificar HP, daño ni encuentros. El salto visual debe coordinarse con el desplazamiento procedural de la acción al integrar. No hay caminar 2D dedicado.
+
+Validación: coloso_assets_test.gd pasa en Godot 4.7.2 Compatibility; carga GLB/TSCN, siete clips y rutas válidas, derrota/restablecimiento de escombros, 24 cuadros 128×128 y bucles. Captura tests/coloso_preview.png revisada visualmente. Importación con aviso ambiental de safe-save; prueba de assets terminada sin errores. No se ejecutó combate integrado porque aún usa el arte anterior.
