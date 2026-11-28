@@ -1,0 +1,73 @@
+[gd_resource type="SpriteFrames" load_steps=18 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/player/defense_v1/finn_defense.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="F0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F1"]
+atlas = ExtResource("1")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F2"]
+atlas = ExtResource("1")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F3"]
+atlas = ExtResource("1")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F4"]
+atlas = ExtResource("1")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F5"]
+atlas = ExtResource("1")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F6"]
+atlas = ExtResource("1")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F7"]
+atlas = ExtResource("1")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F8"]
+atlas = ExtResource("1")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F9"]
+atlas = ExtResource("1")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F10"]
+atlas = ExtResource("1")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F11"]
+atlas = ExtResource("1")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F12"]
+atlas = ExtResource("1")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F13"]
+atlas = ExtResource("1")
+region = Rect2(160, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F14"]
+atlas = ExtResource("1")
+region = Rect2(192, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F15"]
+atlas = ExtResource("1")
+region = Rect2(224, 32, 32, 32)
+
+[resource]
+animations = [
+{"frames": [{"duration": 0.050, "texture": SubResource("F0")}, {"duration": 0.050, "texture": SubResource("F1")}, {"duration": 0.070, "texture": SubResource("F2")}, {"duration": 0.100, "texture": SubResource("F3")}, {"duration": 0.080, "texture": SubResource("F4")}, {"duration": 0.060, "texture": SubResource("F5")}, {"duration": 0.060, "texture": SubResource("F6")}, {"duration": 0.050, "texture": SubResource("F7")}], "loop": false, "name": &"block", "speed": 1.0},
+{"frames": [{"duration": 0.040, "texture": SubResource("F8")}, {"duration": 0.040, "texture": SubResource("F9")}, {"duration": 0.070, "texture": SubResource("F10")}, {"duration": 0.100, "texture": SubResource("F11")}, {"duration": 0.100, "texture": SubResource("F12")}, {"duration": 0.120, "texture": SubResource("F13")}, {"duration": 0.100, "texture": SubResource("F14")}, {"duration": 0.050, "texture": SubResource("F15")}], "loop": false, "name": &"jump", "speed": 1.0}
+]

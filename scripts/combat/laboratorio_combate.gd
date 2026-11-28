@@ -121,7 +121,7 @@ func _crear_interfaz() -> void:
 	_estado = Label.new()
 	_estado.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lista.add_child(_estado)
-	for datos in [["Combate individual · 1 Jarrito", iniciar_prueba.bind(false)], ["Combate grupal · 3 Jarritos", iniciar_prueba.bind(true)], ["Jefe · Coloso de las Ruinas", _iniciar_encuentro.bind($Coloso)], ["Actualizar catálogo y reponer objetos", recargar_catalogo]]:
+	for datos in [["Combate individual · 1 ánfora ígnea", iniciar_prueba.bind(false)], ["Combate grupal · 3 ánforas", iniciar_prueba.bind(true)], ["Jefe · Coloso de las Ruinas", _iniciar_encuentro.bind($Coloso)], ["Actualizar catálogo y reponer objetos", recargar_catalogo]]:
 		var boton := Button.new()
 		boton.text = datos[0]
 		boton.custom_minimum_size.y = 44

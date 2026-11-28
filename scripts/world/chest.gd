@@ -65,7 +65,9 @@ func _ready() -> void:
 		rata_instancia.hide()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not jugador_cerca or desvaneciendo:
+	if not is_instance_valid(jugador_actual) or aviso_para(jugador_actual).is_empty():
+		return
+	if "is_interacting" in jugador_actual and jugador_actual.is_interacting:
 		return
 		
 	if event.is_action_pressed("interact") and not event.is_echo():
@@ -91,13 +93,13 @@ func interactuar(jugador: CharacterBody3D = null) -> void:
 
 # Detecta cuando el jugador entra en el área del cofre
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	if body is CharacterBody3D or body.name.begins_with("Player"):
+	if body is CharacterBody3D and (body.is_in_group("player") or body.name.begins_with("Player")):
 		jugador_cerca = true
 		jugador_actual = body as CharacterBody3D
 
 # Detecta cuando el jugador sale del área del cofre
 func _on_area_3d_body_exited(body: Node3D) -> void:
-	if body is CharacterBody3D or body.name.begins_with("Player"):
+	if body == jugador_actual:
 		jugador_cerca = false
 
 # FASE 1: Abrir cofre y salto parabólico de la rata hacia la cabeza del Player
@@ -359,6 +361,9 @@ func _entregar_recompensas_cofre() -> void:
 			partes_texto.append("+%d %s" % [cant, it.nombre])
 		else:
 			var aceptada: int = gs.agregar_item(it, cant)
+			if clave_botin_pendiente != &"" and it.categoria == InventoryItem.Categoria.CLAVE and it.cantidad_maxima == 1 and gs.inventario.obtener_cantidad(it.id) == 1 and aceptada == 0:
+				partes_texto.append("Ya tienes %s" % it.nombre)
+				continue
 			if aceptada < cant and clave_botin_pendiente != &"":
 				sobrantes[it.id] = int(sobrantes.get(it.id, 0)) + cant - aceptada
 			if aceptada > 0:
@@ -376,7 +381,8 @@ func _entregar_recompensas_cofre() -> void:
 	var resumen: String = "  ·  ".join(partes_texto)
 	if not resumen.is_empty() and is_inside_tree():
 		preload("res://scripts/vfx/nordic_vfx.gd").emitir(get_parent(), &"recogida", global_position + Vector3.UP * 0.55, 0.9)
-		_mostrar_texto_flotante_cofre(resumen, global_position + Vector3.UP * 1.1)
+		if clave_botin_pendiente == &"":
+			_mostrar_texto_flotante_cofre(resumen, global_position + Vector3.UP * 1.1)
 	recompensas_entregadas.emit(entregados_reales, resumen)
 
 

@@ -1,53 +1,6 @@
 # Ampliación del plan de la demo — 19 de noviembre de 2026
 
-## Actualización vigente: recorrido, presentación y duración — 25/11/2026
-
-Esta sección prevalece sobre las entregas históricas. La estimación de duración es un análisis del contenido y código actuales, no una partida completa cronometrada.
-
-### Cambios implementados
-
-- Visión mágica: se aprende únicamente al pulsar la acción de interacción junto a la runa de entrada de la cueva (alcance 2.5 m). Acercarse no la desbloquea. Indicador «Examinar runa»; respeta los bloqueos de interacción/encuentro. El desbloqueo habilita visión en exploración y Analizar en combate, se conserva durante la sesión y se reinicia con Nueva partida.
-- Ofrenda: recibir el encargo de la abuela abre la cueva; vencer al grupo doble permite colocar la ofrenda en el brasero de mitad del túnel. Volver a hablar con la abuela concede Barrida Torbellino y abre el paso al bosque. Colocar la ofrenda por sí sola no concede esas recompensas. Los consejos de la abuela se presentan como exploración.
-- Casa de Finn: fachada crema cálido y madera oscura, porche y tejado rojo. Sustituye la paleta verde salvia anterior.
-- Arenas según lugar del encuentro: bosque, cueva, ruinas, pueblo y casa. Decoración y ambientación animada por entorno; troncos y rocas 3D, formaciones de cueva, pórticos y muros, cercas, vigas y mesas. Zona central libre para los combatientes. Se conserva la opción de escenario personalizado.
-- Estado real de ruinas: cuatro encuentros normales (dos individuales y dos dobles), más el Coloso. El mandoble aún se obtiene mediante el pedestal; el acertijo sigue pendiente. El acceso al jefe todavía no exige derrotar todos los Jarritos.
-
-### Objetivo de duración
-
-Objetivo solicitado: demo de aproximadamente **20 minutos**.
-
-| Tramo actual | Estimación de primera partida |
-| --- | --- |
-| Casa, diario y Erland | 1–2 min |
-| Encargo de troncos, guardián y entrega | 3–4 min |
-| Pueblo, abuela y búsqueda de la cueva | 1–2 min |
-| Cueva, runa, equipo, combate doble, ofrenda y regreso | 4–5 min |
-| Regreso a la cueva, bosque y ruinas | 4–6 min |
-| Coloso y cierre | 2–3 min |
-| Total | **15–22 min** |
-
-Punto medio aproximado: 18 minutos. Ruta conocida evitando encuentros: estimación de 10–14 minutos, no medición. Supuestos: lectura normal, algo de exploración, sin derrotas; equipo, dominio de QTE y encuentros opcionales modifican la duración. No se cuenta la decoración como contenido jugable adicional ni los pendientes como ya implementados.
-
-### Recomendaciones pendientes de implementación y validación
-
-1. Priorizar el acertijo de runas ya previsto para el mandoble: objetivo de 2–3 minutos, pista clara y poco recorrido repetido. Tres activaciones son una propuesta de diseño, no una configuración ya aprobada o implementada.
-2. Completar el pasaje/cofre secreto de visión en la cueva: 1–2 minutos opcionales y recompensa útil.
-3. Introducir las variantes a distancia y kamikaze previstas sustituyendo encuentros repetitivos; no aumentar automáticamente el número de combates.
-4. Balancear el Coloso hacia aproximadamente 2 minutos. Actualmente tiene 40 HP; medir con el equipo real antes de cambiar estadísticas o patrones.
-5. Realizar tres pruebas con personas que no conozcan el mapa. Cronometrar por tramo desde Nueva partida hasta el final y registrar derrotas, desvíos, tiempo de orientación y tiempo de combate.
-
-Meta de ajuste propuesta: **18–22 minutos de recorrido principal y 22–25 con secretos**, pendiente de medición. No ampliar el mapa ni añadir misiones de relleno antes de esas pruebas. La recomendación de no exigir limpiar todos los Jarritos solo para alargar la demo NO cambia por sí misma el requisito todavía planificado de fase 6; resolver esa decisión de diseño antes de implementarlo.
-
-### Evidencia y límites
-
-- `vision_test.gd`: última ejecución, 16 comprobaciones aprobadas, 0 fallos; incluye proximidad sin aprendizaje, interacción lejana, interacción válida, persistencia de sesión, combate y reinicio.
-- `entornos_preview.gd`: cinco arenas cargadas correctamente; capturas de las cinco y exterior de Finn revisadas.
-- `encuentros_test.gd`: 34 comprobaciones, 0 fallos tras enriquecer las arenas.
-- Son resultados de las entregas anteriores a esta actualización documental; no se han repetido al editar estos documentos. Pendientes: partida completa cronometrada, revisión con mando, balance, mezcla final y guardado/carga en disco. No se declara cerrada la fase 7.
-
-## Estado vigente — 25 de noviembre de 2026
-
-Este resumen sustituye los estados de las entradas históricas inferiores. «Implementada» indica funcionalidad disponible; no equivale a haber cerrado toda la revisión manual. Estado contrastado con código y validaciones registradas. Las pruebas nuevas de 2.6 constan en la entrega del 24/11 al final del documento.
+## Estado por fase · 27 de noviembre de 2026
 
 | Fase | Estado actual | Qué falta para cerrarla |
 | --- | --- | --- |
@@ -58,20 +11,22 @@ Este resumen sustituye los estados de las entradas históricas inferiores. «Imp
 | 2.5B — Objetos en combate | Implementada | Comprobación manual con mando físico; consumo, selección y cancelación ya funcionan. |
 | 2.5C — Organización y persistencia | Parcial | Guardado/carga completos en disco: inventario, equipo, encargos de troncos y ofrenda, secuencia de runas, descubrimientos y derrotas requeridas. Actualmente se conserva estado durante la sesión. |
 | 2.5D — Equipamiento | Funcional; cierre parcial | Arte definitivo del chaleco, revisión de colocación del botín, balance y mando. Espada, hacha, mandoble y chaleco ya funcionan; comparación, ranuras y bonos están integrados. |
-| 2.6 — Combate ampliado | Funcional; cierre parcial | Bloqueo, aturdimiento con inmunidad, críticos, huida probabilística e iniciativa estable implementados. Faltan balance jugando, prueba manual con mando y arte definitivo; interacción con el futuro kamikaze en fase 5. |
-| 2.7 — Visión mágica | Parcial: base funcional | Aprendizaje por interacción con la runa de la cueva, pistas y análisis de resistencia al stun implementados. Falta integrar pasaje/cofre secreto de fase 4 y validación final con mando. |
-| 2.8 — Audio y música | Base funcional; mezcla pendiente | Límites/prioridades de SFX, alertas agrupadas, canales musicales, pistas editables por zona y restauración tras encuentros implementados. Faltan selección de pistas definitivas por entorno y revisión auditiva. Véase AUDIO_INTEGRACION.md. |
+| 2.6 — Combate ampliado | Implementado, pendiente de balance | Bloqueo, esquive, aturdimiento, críticos, huida e iniciativa disponibles. Falta medir la dificultad del recorrido con el equipo que se obtiene en la historia. |
+| 2.7 — Visión mágica | Implementada en exploración y combate | La runa enseña el control, las pistas se muestran por separado y el pulso abre el refugio. En combate, Analizar consume un turno y suma 30 puntos porcentuales de crítico al siguiente golpe de Finn contra esa criatura. Falta probar la experiencia con mando físico. |
+| 2.8 — Audio y música | Pistas integradas, mezcla pendiente | Hay música para exploración, menús, encuentros normales y jefe. Falta revisar los niveles durante una partida completa. [Temas por escena](AUDIO_INTEGRACION.md) |
 | 3 — Vecindad y pueblo | Encargos implementados; revisión pendiente | Troncos de Erland y ofrenda de la abuelita implementados. Falta recorrido manual completo con teclado y mando. |
-| 4 — Cueva | Parcial | Ofrenda y Barrida Torbellino implementadas; chaleco colocado. Faltan Jarrito a distancia, pasaje/cofre secreto mediante visión y validación de botín con inventario lleno. |
-| 5 — Bosque y ruinas | Parcial | Acertijo de la espada colosal: una runa por zona de ruinas, identificada por su cantidad de pilares, y orden de activación indicado junto a la espada. Además, Jarrito kamikaze, grupos mixtos, secretos y registro de derrotas requeridas. |
-| 6 — Jefe y final | Parcial; base implementada | Puerta condicionada a todos los Jarritos requeridos, contador de faltantes, persistencia del requisito y adaptación del jefe a las nuevas reglas. Jefe, recompensa y final ya tienen flujo implementado. |
+| 4 — Cueva | Recorrido y secreto implementados | El combate doble incluye al Ánfora lanzascuas. El brasero permite completar la ofrenda y el refugio guarda pan de centeno. Falta medir si los jugadores encuentran la pista del pasaje sin ayuda. |
+| 5 — Bosque y ruinas | Acertijo y variante implementados | Cuatro estelas desbloquean el mandoble. Hay encuentros con el Ánfora fulminante. Falta validar la lectura de las pistas y el ritmo de los encuentros en una primera partida. |
+| 6 — Jefe y final | Jugables en la historia | El Coloso tiene 48 HP y cuatro ataques. La victoria activa el final. Sigue abierta la decisión de exigir la derrota de los enemigos de las ruinas antes de desafiarlo. |
 | 7 — Pulido y validación | Parcial | Balance para una demo de unos 20 minutos, revisión visual/auditiva, accesibilidad, partida completa cronometrada con teclado y mando y limpieza de avisos de recursos retenidos en pruebas. |
 
-El arco fue eliminado por petición del usuario: no es un pendiente ni debe reintroducirse para cerrar equipamiento. La infraestructura genérica de distancia permanece sin arma disponible. El Jarrito a distancia de fase 4 es un enemigo distinto y sigue planificado.
+### Próxima validación
 
-Apoyo ya disponible: `scenes/combat/tests/LaboratorioCombate.tscn`, con catálogo automático de equipo y combates contra uno y tres Jarritos. Evidencia registrada: familias de armas 23 comprobaciones tras retirar el arco, catálogo 9, laboratorio 10 y equipamiento 14; son resultados previos, no una ejecución nueva.
+1. Cronometrar con jugadores nuevos el tramo obligatorio y el desvío del refugio por separado. Registrar cuánto tardan en interpretar las estelas y en derrotar al jefe con el equipo que llevan al llegar.
+2. Recorrer la demo con mando físico. Comprobar los avisos de habilidad, la lectura de pistas y los cuatro ataques del Coloso. El laboratorio permite repetir el combate de forma aislada. [Laboratorio de combate](LABORATORIO_COMBATE.md)
+3. Completar la persistencia de la partida de la fase 2.5C y comprobar que encargos, equipo, estelas, refugio y jefe se restauran al cargar.
 
-**Siguiente trabajo recomendado:** continuar fase 4 con pasaje/cofre secreto mediante visión y Jarrito a distancia; después acertijo de fase 5 y persistencia completa de 2.5C antes de cerrar fase 6. La ofrenda de la abuelita (3–4) ya está implementada, pendiente de recorrido manual.
+Las secciones fechadas que siguen recogen el plan y las entregas anteriores. El último playtest y la estimación de duración están en el [avance de la demo](AVANCE_DEMO.md).
 
 ## Encargos y acertijo añadidos — 22 de noviembre de 2026
 

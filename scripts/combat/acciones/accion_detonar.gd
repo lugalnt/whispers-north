@@ -5,7 +5,7 @@ func ejecutar(origen: Battler, objetivos: Array[Battler], arena: Node) -> void:
 	if not origen.has_meta(&"mecha_encendida"):
 		origen.set_meta(&"mecha_encendida", true)
 		origen.visual.modulate = Color(1, 0.55, 0.35)
-		await arena.mostrar_mensaje("¡El Jarrito enciende su mecha!", 0.9)
+		await arena.mostrar_mensaje("¡El ánfora enciende su mecha!", 0.9)
 		return
 	var victima := objetivos[0]
 	await origen.caminar_hasta(victima.posicion_frente(origen), 0.4)

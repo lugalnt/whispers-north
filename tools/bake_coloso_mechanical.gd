@@ -5,6 +5,7 @@ var base: Array[Vector2] = []
 var viewport: SubViewport
 var rig: Node2D
 var palette: Array[Color] = []
+var rune_effect: Node2D
 func _initialize(): run.call_deferred()
 func part(parent: Node2D, index: int, pos: Vector2, size: Vector2i, pivot: Vector2) -> Node2D:
 	var src := Image.load_from_file(DIR+"source/mechanical_parts.png")
@@ -64,6 +65,7 @@ func pose(anim: String, frame: int):
 		parts[i].rotation=0
 		parts[i].modulate=Color.WHITE
 	rig.position=Vector2(32,32)
+	rune_effect.hide()
 	var k:=frame%8
 	# The feet stay planted in idle; hips, chest, head and arm joints settle at different times.
 	var hip: float = [0,0,1,1,0,0,-1,0][k]
@@ -98,9 +100,41 @@ func pose(anim: String, frame: int):
 		parts[0].rotation=-deg_to_rad(hit)*1.5
 		parts[5].rotation=-deg_to_rad(hit)*2
 		parts[6].rotation=deg_to_rad(hit)
-	# Rest pose: broad hunched torso, head nested in the shoulders and heavy forward fists.
-	# Mechanical motion remains additive, so returning to idle keeps this silhouette.
-	var rest_angles := [-4.0,-3.0,0.0,10.0,-6.0,8.0,-4.0,7.0,-5.0]
+	if anim=="attack_punch":
+		# Rear shoulder winds up; one fist shoots forward while the other guards.
+		var twist: float = [0,5,9,9,-10,-10,-4,0][k]
+		parts[1].rotation=deg_to_rad(twist)
+		parts[0].rotation=-deg_to_rad(twist)*0.6
+		parts[3].rotation=deg_to_rad([0,-8,-12,-12,54,54,24,0][k])
+		parts[5].rotation=deg_to_rad([0,-28,-55,-55,22,22,10,0][k])
+		parts[4].rotation=deg_to_rad([0,-8,-15,-15,-12,-12,-6,0][k])
+		parts[6].rotation=deg_to_rad([0,18,30,30,22,22,12,0][k])
+		parts[2].rotation=deg_to_rad(twist*0.25)
+	if anim=="attack_stomp":
+		# The supporting leg stays planted; raised knee then a short piston-like drop.
+		var lift: float = [0,4,10,14,14,0,0,0][k]
+		parts[7].position.y-=lift
+		parts[7].rotation=deg_to_rad([0,8,18,25,25,-8,-3,0][k])
+		parts[1].position.x += [0,1,3,4,4,-2,-1,0][k]
+		parts[1].position.y += [0,0,-1,-2,-2,4,2,0][k]
+		parts[2].rotation=deg_to_rad([0,-2,-5,-7,-7,3,1,0][k])
+		parts[3].rotation=deg_to_rad([0,5,12,18,18,-4,-2,0][k])
+		parts[4].rotation=deg_to_rad([0,-6,-14,-20,-20,4,2,0][k])
+	if anim=="attack_rune":
+		# Both elbows open a channel in front of the chest, hold, then recoil.
+		var opening: float = [0,8,16,24,24,32,12,0][k]
+		parts[3].rotation=deg_to_rad(opening)
+		parts[4].rotation=-deg_to_rad(opening)
+		parts[5].rotation=-deg_to_rad(opening*2.0)
+		parts[6].rotation=deg_to_rad(opening*2.0)
+		parts[0].rotation=deg_to_rad([0,3,5,5,5,-5,-2,0][k])
+		parts[1].position.y += [0,0,-1,-1,-1,2,1,0][k]
+		rune_effect.visible=k>=2 and k<=6
+		rune_effect.position=Vector2(-2,2)
+		rune_effect.scale=Vector2.ONE*[0.0,0.0,0.45,0.7,0.7,1.3,0.5,0.0][k]
+		rune_effect.rotation=deg_to_rad([0,0,0,45,45,90,90,0][k])
+	# Shoulders rest over the hips, with a slight inward bend at the elbows.
+	var rest_angles := [-2.0,-1.0,0.0,-6.0,5.0,-10.0,9.0,2.0,-2.0]
 	for i in 9: parts[i].rotation += deg_to_rad(rest_angles[i])
 	if anim=="defeat":
 		var fall: float = [0,0.08,0.2,0.38,0.6,0.85,1,1][k]
@@ -121,22 +155,34 @@ func run():
 	viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS
 	root.add_child(viewport)
 	rig=Node2D.new();viewport.add_child(rig)
-	part(rig,7,Vector2(50,86),Vector2i(28,34),Vector2(14,3))
-	part(rig,8,Vector2(79,86),Vector2i(28,34),Vector2(14,3))
-	part(rig,2,Vector2(64,85),Vector2i(41,23),Vector2(20,10))
-	var torso=part(rig,1,Vector2(64,61),Vector2i(51,41),Vector2(25,13))
-	var left=part(torso,3,Vector2(-23,-3),Vector2i(34,39),Vector2(17,18))
-	var right=part(torso,4,Vector2(23,-3),Vector2i(34,39),Vector2(17,18))
-	var fore_left = part(left,5,Vector2(-1,13),Vector2i(31,39),Vector2(15,7))
-	var fore_right = part(right,6,Vector2(1,13),Vector2i(31,39),Vector2(15,7))
+	part(rig,7,Vector2(52,78),Vector2i(23,42),Vector2(12,3))
+	part(rig,8,Vector2(76,78),Vector2i(23,42),Vector2(12,3))
+	part(rig,2,Vector2(64,76),Vector2i(34,22),Vector2(17,10))
+	var torso=part(rig,1,Vector2(64,49),Vector2i(43,43),Vector2(21,12))
+	var left=part(torso,3,Vector2(-21,-1),Vector2i(24,37),Vector2(13,15))
+	var right=part(torso,4,Vector2(21,-1),Vector2i(24,37),Vector2(11,15))
+	var fore_left = part(left,5,Vector2(-5,18),Vector2i(20,32),Vector2(13,5))
+	var fore_right = part(right,6,Vector2(5,18),Vector2i(20,32),Vector2(7,5))
 	socket(left,8)
 	socket(right,8)
 	socket(fore_left,7)
 	socket(fore_right,7)
-	part(torso,0,Vector2(-3,-10),Vector2i(28,32),Vector2(14,24))
-	var sheet:=Image.create(1536,1152,false,Image.FORMAT_RGBA8)
-	for row in 6:
-		var anim: String=["idle","walk","charge","attack","hurt","defeat"][row]
+	part(torso,0,Vector2(0,-11),Vector2i(24,29),Vector2(12,23))
+	rune_effect=Node2D.new()
+	torso.add_child(rune_effect)
+	for i in 4:
+		var glyph := Polygon2D.new()
+		glyph.polygon=PackedVector2Array([Vector2(0,-5),Vector2(4,0),Vector2(0,5),Vector2(-4,0)])
+		glyph.color=Color("23252c")
+		glyph.position=Vector2(cos(i*PI/2),sin(i*PI/2))*11
+		rune_effect.add_child(glyph)
+		var inset:=Polygon2D.new()
+		inset.polygon=PackedVector2Array([Vector2(0,-3),Vector2(2,0),Vector2(0,3),Vector2(-2,0)])
+		inset.color=Color("ffd08a")
+		glyph.add_child(inset)
+	var sheet:=Image.create(1536,1728,false,Image.FORMAT_RGBA8)
+	for row in 9:
+		var anim: String=["idle","walk","charge","attack","hurt","defeat","attack_punch","attack_stomp","attack_rune"][row]
 		for frame in 8:
 			pose(anim,frame)
 			await process_frame
@@ -148,5 +194,6 @@ func run():
 				preview.save_png("res://tests/coloso_rest_pose.png")
 			sheet.blit_rect(im,Rect2i(0,0,192,192),Vector2i(frame*192,row*192))
 	assert(sheet.save_png(DIR+"combat/Coloso_Mechanical.png")==OK)
-	print("MECHANICAL_BAKE_OK 48 frames, 9 articulated parts")
+	sheet.get_region(Rect2i(0,1152,1536,576)).save_png("res://tests/coloso_extra_attacks.png")
+	print("MECHANICAL_BAKE_OK 72 frames, 9 articulated parts")
 	quit()

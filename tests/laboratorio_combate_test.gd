@@ -33,6 +33,9 @@ func ejecutar() -> void:
 			comprobar(gestor.activa.arena.enemigos.size() == (3 if tipo == "Grupo" else 1), "Formación correcta: " + tipo)
 			if tipo == "Coloso":
 				comprobar(gestor.activa.arena.enemigos[0].nombre == "Coloso de las Ruinas" and not lab._encuentro.permitir_huida, "Jefe real y huida bloqueada")
+			var pista := "ancient_gust.ogg" if tipo == "Coloso" else "frosylva.ogg"
+			var musica: AudioStreamPlayer = gestor.activa.arena.reproductor_musica
+			comprobar(musica.playing and musica.stream.resource_path.get_file() == pista and musica.stream.loop, "Música en bucle: " + tipo)
 			comprobar(gestor.activa.arena.aliados[0].stats.ataque == gs.stats.ataque, "Equipo aplicado en la arena")
 			lab._encuentro.cancelar_combate("test")
 			await create_timer(0.1).timeout

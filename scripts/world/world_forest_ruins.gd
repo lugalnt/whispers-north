@@ -12,7 +12,7 @@ const ID_COFRE_SE: StringName = &"cofre.ruinas_se"
 const ID_COFRE_ESTE: StringName = &"cofre.ruinas_este"
 const ID_COFRE_NO: StringName = &"cofre.ruinas_no"
 
-const SfxFanfarria = preload("res://assets/audio/sfx/snd_moss_fanfare.wav")
+const SfxFanfarria = preload("res://assets/audio/sfx/cadencia_de_logro.wav")
 const SfxRugido = preload("res://assets/audio/sfx/Roar_0.wav")
 const SfxItem = preload("res://assets/audio/sfx/snd_item.wav")
 const ItemMandoble = preload("res://data/items/mandoble_ruinas.tres")
@@ -272,42 +272,16 @@ func _configurar_cofres() -> void:
 				cofre.recompensas_entregadas.connect(_al_abrir_cofre_ruinas.bind(cofre, id_flag))
 
 
-func _al_abrir_cofre_ruinas(items_entregados: Array[Dictionary], texto_resumen: String, cofre: Node3D, id_flag: StringName) -> void:
+func _al_abrir_cofre_ruinas(_items_entregados: Array[Dictionary], texto_resumen: String, cofre: Node3D, id_flag: StringName) -> void:
 	var gs = _obtener_game_state()
 	if gs and cofre.esta_abierto:
 		gs.marcar_progreso(id_flag, true)
 
-	var descripciones: Array[String] = []
-	for entry in items_entregados:
-		var it: InventoryItem = entry.get("item")
-		var cant: int = int(entry.get("cant", 1))
-		if it != null:
-			var detalle: String = "%dx [%s]" % [cant, it.nombre]
-			if not it.descripcion.is_empty():
-				detalle += " — %s" % it.descripcion
-			descripciones.append(detalle)
-
-	var mensaje_cofre := "Obtuviste: " + ", ".join(descripciones) if not descripciones.is_empty() else texto_resumen
+	var mensaje := texto_resumen
 	if not cofre.esta_abierto:
-		mensaje_cofre += "\nLo que no cabe se queda en el cofre. Puedes volver por ello."
-	cofre.set_meta("ultimo_mensaje_recompensa", mensaje_cofre)
-
-	var jugador := get_active_player()
-	# Mostrar diálogo informativo en partida interactiva
-	if jugador != null and jugador.is_physics_processing() and DisplayServer.get_name() != "headless":
-		var dlg_temp := InteraccionDialogo.new()
-		dlg_temp.mostrar_indicador = false
-		dlg_temp.orientar_npc_al_jugador = false
-		dlg_temp.orientar_jugador_al_hablar = false
-		dlg_temp.sfx_iniciar = null
-		dlg_temp.nombre_hablante = "Cofre de las Ruinas"
-		dlg_temp.lineas_rapidas = [mensaje_cofre]
-		cofre.add_child(dlg_temp)
-		dlg_temp.dialogo_terminado.connect(func():
-			_liberar_referencias_dialogo(dlg_temp)
-			dlg_temp.queue_free()
-		, CONNECT_ONE_SHOT)
-		dlg_temp.iniciar_dialogo(jugador)
+		mensaje += "\nEl resto queda en el cofre."
+	cofre.set_meta("ultimo_mensaje_recompensa", mensaje)
+	get_tree().call_group("hud_exploracion", "mostrar_hallazgo", mensaje)
 
 
 # ---------------------------------------------------------------------------

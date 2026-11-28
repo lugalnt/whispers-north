@@ -4,7 +4,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/1.-casa/fs/387128__nooneisreal__the-fireplace-3.wav" id="amb_sonido_0"]
 
 [ext_resource type="Script" path="res://scripts/world/musica_zona.gd" id="musica_zona_script"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/MusicaMenu.mp3" id="musica_zona_stream"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/peritune/morning_snowfields.ogg" id="musica_zona_stream"]
 
 [ext_resource type="Script" path="res://scripts/world/casa.gd" id="1_n14k2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/environment/materials/nordic_v1/wood_wall.png" id="2_vqaks"]
@@ -416,6 +416,18 @@ position = Vector3(-3.05, 0.35, -1.65)
 size = Vector3(1.55, 0.7, 2.25)
 use_collision = true
 material = SubResource("new_furniture_oak")
+
+[node name="Descanso" type="Area3D" parent="Cuarto/Cama"]
+position = Vector3(0, 0.35, 1.05)
+script = ExtResource("12_dialogo")
+nombre_hablante = "Finn"
+lineas_rapidas = Array[String](["Un rato bajo la manta y me siento como nuevo."])
+radio_interaccion = 1.1
+texto_indicador = "Descansar"
+orientar_jugador_al_hablar = false
+orientar_npc_al_jugador = false
+activar_objeto_al_terminar = false
+aviso_en_pantalla = true
 
 [node name="Colchon" type="CSGBox3D" parent="Cuarto"]
 position = Vector3(-3.05, 0.77, -1.65)

@@ -20,6 +20,8 @@ implemente el remapeo desde Opciones solo hay que modificar estas mismas accione
 | `move_left` | Mover izquierda | `A`, `←` | Stick izq. ←, D-pad ← |
 | `move_right` | Mover derecha | `D`, `→` | Stick izq. →, D-pad → |
 | `interact` | Interactuar (puertas, cofres, arbustos, NPCs, empujar al jarrón embrujado, etc.) | `Z`, `E`, `Enter`, `Espacio` | Botón A (abajo) |
+| `ui_cancel` | Volver al menú anterior o cancelar el objetivo de combate | `Escape`, `X` | Botón derecho (B en Xbox, círculo en PlayStation) |
+| `vision_magica` | Activar el pulso durante la exploración | `V` | Botón superior · Y en Xbox, triángulo en PlayStation, X en Nintendo |
 | `pause` | Abrir / Cerrar Menú de Pausa (Inventario, Stats, Opciones) | `Escape`, `P` | Botón Start (Menú) |
 | `tab_prev` | Pestaña anterior en menús con tabs | `Q`, `Page Up` | Botón LB / L1 (Hombro Izq.) |
 | `tab_next` | Pestaña siguiente en menús con tabs | `E`, `Page Down` | Botón RB / R1 (Hombro Der.) |
@@ -140,6 +142,10 @@ Recomendaciones para implementarlo:
 - `pot.gd` (jarrón embrujado) usa `interact` dentro de `_unhandled_input` para empujar al jarrón.
 
 
-## Visión mágica — 24/11/2026
+## Visión mágica en exploración
 
-Visión mágica: acción `vision_magica`, teclado V y mando Y / Triángulo / X (Nintendo). Solo exploración libre; se aprende cerca de la runa de entrada de la cueva. En combate se usa Habilidades → Analizar.
+Finn aprende la habilidad al interactuar con la runa de la entrada de la cueva. El aviso de aprendizaje muestra la asignación de `vision_magica` para el dispositivo activo. Si se cambia entre teclado y mando mientras está visible, la etiqueta se actualiza. Al pulsar el botón cerca de varias pistas, sus avisos aparecen por turnos. En combate se accede al análisis desde **Habilidades → Analizar**.
+
+### Cinemática de la plaza
+
+Usa acciones existentes: `interact`/`ui_accept` para avanzar el diálogo y `ui_cancel`/`pause` para saltar. Las pistas se adaptan a teclado o mando. Mientras está activa consume estas entradas y bloquea exploración/menú; al terminar o saltar restaura el control. No añade bindings. Detalles: [CINEMATICA_PUEBLO.md](CINEMATICA_PUEBLO.md).

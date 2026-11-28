@@ -7,6 +7,7 @@ var _vista := -1
 
 func _ready() -> void:
 	var imagen := HOJA.get_image()
+	if imagen.is_compressed(): imagen.decompress()
 	for celda in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]:
 		var origen: Vector2i = celda * 627
 		var limites := imagen.get_region(Rect2i(origen, Vector2i(627, 627))).get_used_rect()

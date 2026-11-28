@@ -49,7 +49,7 @@ func _terminar() -> void:
 	else:
 		if gs.tiene_progreso(COLOCADA) and not gs.tiene_progreso(ENTREGADO):
 			gs.marcar_progreso(ENTREGADO)
-			gs.desbloquear_accion("barrida_vortice")
+			gs.desbloquear_accion("barrida_vortice", "Barrida Torbellino")
 			gs.marcar_progreso(HABILIDAD)
 		gs.reclamar_unico(RECIBIDO)
 		gs.reclamar_unico(OBJETO)

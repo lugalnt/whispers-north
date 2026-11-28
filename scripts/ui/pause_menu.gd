@@ -240,6 +240,7 @@ func abrir_menu() -> void:
 	var t := get_tree() if is_inside_tree() else null
 	if t != null:
 		t.paused = true
+	$MusicaPausa.play()
 	cambiar_pestana(Pestana.INVENTARIO)
 	menu_abierto.emit()
 
@@ -249,6 +250,7 @@ func cerrar_menu() -> void:
 		return
 	if _panel_controles_activo and is_instance_valid(_panel_controles_activo):
 		_cerrar_menu_controles()
+	$MusicaPausa.stop()
 	_reproducir_sonido(sfx_cerrar)
 	hide()
 	var t := get_tree() if is_inside_tree() else null
@@ -658,7 +660,7 @@ func _actualizar_habilidades() -> void:
 	var gs = _obtener_game_state()
 	var entradas: Array[Dictionary] = []
 	if gs.tiene_progreso(&"habilidad.vision"):
-		entradas.append({"id": "vision", "nombre": "Visión mágica / Analizar", "descripcion": "Revela elementos mágicos durante la exploración. En combate revela la resistencia al aturdimiento y consejos para enfrentarse al enemigo. Analizar consume un turno; cancelar no lo consume."})
+		entradas.append({"id": "vision", "nombre": "Visión mágica / Analizar", "descripcion": "Revela elementos mágicos durante la exploración. Analizar consume un turno y revela la resistencia al aturdimiento. El próximo golpe de Finn contra esa criatura gana 30 puntos porcentuales de probabilidad de crítico."})
 	if gs.tiene_accion("barrida_vortice"):
 		var accion = preload("res://scripts/combat/acciones/accion_barrida_vortice.gd").new()
 		entradas.append({"id": "barrida_vortice", "nombre": accion.nombre, "descripcion": accion.descripcion})

@@ -27,11 +27,15 @@ enum EstadoTurno { ESPERANDO, TURNO_JUGADOR, SELECCIONANDO_OBJETIVO, ACCION_EN_C
 
 @export_group("Audio")
 @export var musica_combate: AudioStream
-## Jingle o fanfarria de inicio de combate
-@export var jingle_inicio: AudioStream = preload("res://assets/audio/sfx/snd_mysterygo.wav")
-@export var sonido_victoria: AudioStream = preload("res://assets/audio/sfx/snd_bell_bounce_short.wav")
-@export var sonido_derrota: AudioStream = preload("res://assets/audio/sfx/scream.mp3")
-@export var sonido_huida: AudioStream = preload("res://assets/audio/sfx/snd_dooropen.wav")
+## Con un sonido personalizado se sustituye el gesto de preparación del arma.
+@export var jingle_inicio: AudioStream
+@export var sonido_victoria: AudioStream = preload("res://assets/audio/sfx/cadencia_de_logro.wav")
+@export var sonido_derrota: AudioStream = preload("res://assets/audio/impactos_fisicos/Audio/impactSoft_heavy_000.ogg")
+const PASOS_HUIDA = [
+	preload("res://assets/audio/acciones_rpg/Audio/footstep00.ogg"),
+	preload("res://assets/audio/acciones_rpg/Audio/footstep01.ogg"),
+	preload("res://assets/audio/acciones_rpg/Audio/footstep02.ogg"),
+]
 @export var sonido_cursor: AudioStream = preload("res://assets/audio/acciones_rpg/Audio/menu_cursor.ogg")
 
 @export_group("Textos de la Interfaz (HUD)")
@@ -292,9 +296,6 @@ func inicializar(escenas_aliados: Array, escenas_enemigos: Array, jugador_mundo:
 		contenedor_enemigos.add_child(battler)
 		battler.inicializar_stats()
 		battler.bando = Battler.Bando.ENEMIGO
-		if escenas_enemigos.size() > 1:
-			var letra = String.chr(65 + i)
-			battler.nombre = "%s %s" % [battler.nombre, letra]
 		enemigos.append(battler)
 		battler.hp_cambiado.connect(_on_battler_hp_cambiado.bind(battler))
 		battler.derrotado.connect(_on_battler_derrotado.bind(battler))
@@ -455,13 +456,27 @@ func _ajustar_encuadre_camara_y_combatientes() -> void:
 			b.posicion_base = b.global_position if b.is_inside_tree() else b.position
 	_cam_pos_original = camara.transform.origin
 
+func reproducir_inicio(personalizado: AudioStream = null) -> void:
+	if _jingle_reproducido:
+		return
+	_jingle_reproducido = true
+	var sonido := personalizado if personalizado != null else jingle_inicio
+	var volumen := 0.0
+	if sonido == null:
+		var gs = _obtener_game_state()
+		if gs and (gs.esta_equipado("espada_corta") or gs.esta_equipado("mandoble_ruinas")):
+			sonido = preload("res://assets/audio/acciones_rpg/Audio/drawKnife3.ogg")
+			volumen = 8.0
+		else:
+			sonido = preload("res://assets/audio/acciones_rpg/Audio/cloth3.ogg")
+			volumen = -4.0
+	get_node("/root/DirectorAudio").reproducir(sonido, 3, volumen, "", 0.06, self)
+
 ## Arranca el combate y comienza el bucle de turnos
 func comenzar_combate() -> void:
 	if camara:
 		camara.make_current()
-	if jingle_inicio and not _jingle_reproducido:
-		reproducir_sonido(jingle_inicio)
-		_jingle_reproducido = true
+	reproducir_inicio()
 	if musica_combate:
 		reproductor_musica.bus = &"MusicCombat"
 		reproductor_musica.stream = musica_combate
@@ -477,11 +492,11 @@ func comenzar_combate() -> void:
 func _bucle_de_turnos() -> void:
 	while true:
 		# Comprobar condiciones de fin
-		if _todos_muertos(enemigos):
-			await _finalizar_victoria()
-			return
 		if _todos_muertos(aliados):
 			await _finalizar_derrota()
+			return
+		if _todos_muertos(enemigos):
+			await _finalizar_victoria()
 			return
 
 		# Ordenar combatientes vivos por velocidad descendente
@@ -720,10 +735,6 @@ func _renderizar_botones_menu() -> void:
 	_indice_menu_accion = 0
 	_actualizar_resaltado_menu()
 
-func _vecino_vertical_menu() -> int:
-	var vecino: int = _indice_menu_accion ^ 2
-	return vecino if vecino < _botones_menu.size() else _indice_menu_accion
-
 func _seleccionar_indice_menu(nuevo_indice: int, reproducir_sfx: bool = true) -> void:
 	if _botones_menu.is_empty():
 		return
@@ -806,6 +817,11 @@ func _elegir_objetivo(accion: BattlerAction) -> Battler:
 		return null
 
 	_indice_objetivo = 0
+	var pistas := preload("res://scripts/ui/input_hints.gd")
+	var mando := _menu_con_mando
+	banner_turno.text = "[%s] Confirmar   ·   [%s] Volver" % [pistas.accion(&"interact", mando), pistas.accion(&"ui_cancel", mando)]
+	banner_turno.modulate.a = 1.0
+	banner_turno.show()
 	selector_objetivo.show()
 	_actualizar_posicion_selector()
 
@@ -816,156 +832,77 @@ func _elegir_objetivo(accion: BattlerAction) -> Battler:
 		await get_tree().process_frame
 
 	selector_objetivo.hide()
+	banner_turno.hide()
 	return _objetivo_elegido
 
-var _ultimo_tiempo_stick_v: int = 0
-var _ultimo_tiempo_stick_h: int = 0
-var _stick_v_activo: bool = false
-var _stick_h_activo: bool = false
+# Un movimiento deliberado produce un paso, incluso si el mando envía ruido
+# en ambos ejes mientras la palanca permanece inclinada.
+var _inclinacion := Vector2.ZERO
+var _paso_stick_consumido := false
+var _menu_con_mando := false
 
-
-const RETARDO_INICIAL_STICK_MS: int = 280
-const REPETICION_STICK_MS: int = 180
-const UMBRAL_ACTIVACION_STICK: float = 0.45
-const UMBRAL_RETORNO_STICK: float = 0.25
-
-## Evalúa si un evento vertical del stick o entrada debe avanzar un paso en el menú
-func _debe_procesar_paso_menu_v(event: InputEvent) -> bool:
-	if event.is_echo():
-		return false
-	
-	if event is InputEventJoypadMotion:
-		if event.axis != JOY_AXIS_LEFT_Y:
-			return false
-		var axis_val := absf(event.axis_value)
-		if axis_val < UMBRAL_ACTIVACION_STICK:
-			return false
-		
-		var ahora := Time.get_ticks_msec()
-		if not _stick_v_activo:
-			_stick_v_activo = true
-			_ultimo_tiempo_stick_v = ahora
-			return true
-		else:
-			if ahora - _ultimo_tiempo_stick_v >= RETARDO_INICIAL_STICK_MS:
-				_ultimo_tiempo_stick_v = ahora - (RETARDO_INICIAL_STICK_MS - REPETICION_STICK_MS)
-				return true
-			return false
-	
-	return true
-
-## Evalúa si un evento horizontal del stick o entrada debe avanzar un paso
-func _debe_procesar_paso_menu_h(event: InputEvent) -> bool:
-	if event.is_echo():
-		return false
-	
-	if event is InputEventJoypadMotion:
-		if event.axis != JOY_AXIS_LEFT_X:
-			return false
-		var axis_val := absf(event.axis_value)
-		if axis_val < UMBRAL_ACTIVACION_STICK:
-			return false
-		
-		var ahora := Time.get_ticks_msec()
-		if not _stick_h_activo:
-			_stick_h_activo = true
-			_ultimo_tiempo_stick_h = ahora
-			return true
-		else:
-			if ahora - _ultimo_tiempo_stick_h >= RETARDO_INICIAL_STICK_MS:
-				_ultimo_tiempo_stick_h = ahora - (RETARDO_INICIAL_STICK_MS - REPETICION_STICK_MS)
-				return true
-	return true
-
-## Compatibilidad: redirige al filtro vertical por defecto
-func _debe_procesar_paso_menu(event: InputEvent) -> bool:
-	return _debe_procesar_paso_menu_v(event)
+func _input(event: InputEvent) -> void:
+	# Escape también abre la pausa del mundo. La selección activa tiene prioridad.
+	if event.is_action_pressed("ui_cancel") and (_estado == EstadoTurno.SELECCIONANDO_OBJETIVO or (_estado == EstadoTurno.TURNO_JUGADOR and (_menu_habilidades or _menu_objetos))):
+		_unhandled_input(event)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_echo(): return
+	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
+		_menu_con_mando = true
+	elif event is InputEventKey or event is InputEventMouseButton:
+		_menu_con_mando = false
 	if event is InputEventJoypadMotion:
-		if event.axis == JOY_AXIS_LEFT_Y and absf(event.axis_value) < UMBRAL_RETORNO_STICK:
-			_stick_v_activo = false
-		elif event.axis == JOY_AXIS_LEFT_X and absf(event.axis_value) < UMBRAL_RETORNO_STICK:
-			_stick_h_activo = false
-
-	if _estado == EstadoTurno.TURNO_JUGADOR:
-		if _botones_menu.is_empty():
+		match event.axis:
+			JOY_AXIS_LEFT_X: _inclinacion.x = event.axis_value
+			JOY_AXIS_LEFT_Y: _inclinacion.y = event.axis_value
+			_: return
+		if maxf(absf(_inclinacion.x), absf(_inclinacion.y)) < 0.28:
+			_paso_stick_consumido = false
+		if _paso_stick_consumido or absf(event.axis_value) < 0.60:
 			return
+		if _estado in [EstadoTurno.TURNO_JUGADOR, EstadoTurno.SELECCIONANDO_OBJETIVO]:
+			_paso_stick_consumido = true
 
-		if (_menu_objetos or _menu_habilidades) and event.is_action_pressed("ui_cancel") and not event.is_echo():
-			get_viewport().set_input_as_handled()
+	var direccion := Vector2i.ZERO
+	var exacto := event is InputEventJoypadMotion
+	for lado: String in ["up", "down", "left", "right"]:
+		if event.is_action_pressed("ui_" + lado, false, exacto) or event.is_action_pressed("move_" + lado, false, exacto):
+			match lado:
+				"up": direccion = Vector2i.UP
+				"down": direccion = Vector2i.DOWN
+				"left": direccion = Vector2i.LEFT
+				"right": direccion = Vector2i.RIGHT
+			break
+	var cancelar := event.is_action_pressed("ui_cancel")
+	var confirmar := event.is_action_pressed("ui_accept") or event.is_action_pressed("interact")
+	if _estado == EstadoTurno.TURNO_JUGADOR and not _botones_menu.is_empty():
+		if cancelar and (_menu_objetos or _menu_habilidades):
 			_seleccion_menu_resultado = "volver"
-			return
-		# Navegación vertical: ui_up/ui_down o move_up/move_down (flechas, WASD, stick, d-pad)
-		if event.is_action_pressed("ui_up") or event.is_action_pressed("move_up"):
-			if not _debe_procesar_paso_menu_v(event):
-				return
-			get_viewport().set_input_as_handled()
-			var nuevo: int = _vecino_vertical_menu()
-			_seleccionar_indice_menu(nuevo, true)
-
-		elif event.is_action_pressed("ui_down") or event.is_action_pressed("move_down"):
-			if not _debe_procesar_paso_menu_v(event):
-				return
-			get_viewport().set_input_as_handled()
-			var nuevo: int = _vecino_vertical_menu()
-			_seleccionar_indice_menu(nuevo, true)
-
-		elif event.is_action_pressed("ui_left") or event.is_action_pressed("move_left") or event.is_action_pressed("ui_right") or event.is_action_pressed("move_right"):
-			if not _debe_procesar_paso_menu_h(event): return
-			get_viewport().set_input_as_handled()
-			var vecino: int = _indice_menu_accion ^ 1
-			if vecino < _botones_menu.size():
-				_seleccionar_indice_menu(vecino, true)
-
-		# Confirmar: ui_accept o interact (Z, E, Enter, Espacio, Gamepad A)
-		elif event.is_action_pressed("ui_accept") or event.is_action_pressed("interact"):
-			if event.is_echo():
-				return
-			get_viewport().set_input_as_handled()
+		elif confirmar:
 			_confirmar_opcion_menu(_indice_menu_accion)
-
-	elif _estado == EstadoTurno.SELECCIONANDO_OBJETIVO:
-		# Navegación entre objetivos: flechas, WASD, stick, d-pad
-		if event.is_action_pressed("ui_left") or event.is_action_pressed("move_left"):
-			if not _debe_procesar_paso_menu_h(event):
-				return
-			get_viewport().set_input_as_handled()
-			_cambiar_objetivo(-1)
-
-		elif event.is_action_pressed("ui_right") or event.is_action_pressed("move_right"):
-			if not _debe_procesar_paso_menu_h(event):
-				return
-			get_viewport().set_input_as_handled()
-			_cambiar_objetivo(1)
-
-		elif event.is_action_pressed("ui_up") or event.is_action_pressed("move_up"):
-			if not _debe_procesar_paso_menu_v(event):
-				return
-			get_viewport().set_input_as_handled()
-			_cambiar_objetivo(-1)
-
-		elif event.is_action_pressed("ui_down") or event.is_action_pressed("move_down"):
-			if not _debe_procesar_paso_menu_v(event):
-				return
-			get_viewport().set_input_as_handled()
-			_cambiar_objetivo(1)
-
-		# Confirmar objetivo: ui_accept o interact (Z, E, Enter, Espacio, Gamepad A)
-		elif event.is_action_pressed("ui_accept") or event.is_action_pressed("interact"):
-			if event.is_echo():
-				return
-			get_viewport().set_input_as_handled()
+		elif direccion != Vector2i.ZERO:
+			var columna := _indice_menu_accion % 2 + direccion.x
+			var indice := _indice_menu_accion + direccion.x + 2 * direccion.y
+			if columna >= 0 and columna < 2 and indice >= 0 and indice < _botones_menu.size():
+				_seleccionar_indice_menu(indice, true)
+		else:
+			return
+	elif _estado == EstadoTurno.SELECCIONANDO_OBJETIVO and not _seleccion_objetivo_terminada:
+		if cancelar:
+			_objetivo_elegido = null
+			_seleccion_objetivo_terminada = true
+		elif confirmar and not _objetivos_validos.is_empty():
 			reproducir_sonido(sonido_cursor)
 			_objetivo_elegido = _objetivos_validos[_indice_objetivo]
 			_seleccion_objetivo_terminada = true
-
-		elif event.is_action_pressed("ui_cancel"):
-			if event.is_echo():
-				return
-			get_viewport().set_input_as_handled()
-			_objetivo_elegido = null
-			_seleccion_objetivo_terminada = true
+		elif direccion != Vector2i.ZERO:
+			_cambiar_objetivo(direccion.x + direccion.y)
+		else:
+			return
+	else:
+		return
+	get_viewport().set_input_as_handled()
 
 func _cambiar_objetivo(direccion: int) -> void:
 	if _objetivos_validos.is_empty():
@@ -1000,19 +937,27 @@ func _procesar_turno_ia(battler: Battler) -> void:
 		await esperar(0.5)
 		return
 
-	var accion: BattlerAction = battler.acciones[randi() % battler.acciones.size()]
+	var accion: BattlerAction = battler.elegir_accion_ia(azar_combate)
+	if accion == null:
+		return
 
 	# Elegir un objetivo vivo del bando contrario
 	var candidatos: Array[Battler] = []
-	for a in aliados:
+	var contrarios: Array[Battler] = aliados if battler.bando == Battler.Bando.ENEMIGO else enemigos
+	var amigos: Array[Battler] = enemigos if battler.bando == Battler.Bando.ENEMIGO else aliados
+	var grupo: Array[Battler] = amigos if accion.objetivo == BattlerAction.Objetivo.ALIADO else contrarios
+	if accion.objetivo == BattlerAction.Objetivo.UNO_MISMO:
+		grupo = [battler]
+	for a in grupo:
 		if a.esta_vivo():
 			candidatos.append(a)
 
 	if candidatos.is_empty():
 		return
 
-	var objetivo: Battler = candidatos[randi() % candidatos.size()]
-	await accion.ejecutar(battler, [objetivo], self)
+	if accion.objetivo != BattlerAction.Objetivo.TODOS_ENEMIGOS:
+		candidatos = [candidatos[azar_combate.randi_range(0, candidatos.size() - 1)]]
+	await accion.ejecutar(battler, candidatos, self)
 
 # ---------------------------------------------------------------------------
 # Huida y Resoluciones
@@ -1028,7 +973,12 @@ func _intentar_huida() -> bool:
 		return false
 	_estado = EstadoTurno.TERMINADO
 	_sincronizar_estado_global()
-	reproducir_sonido(sonido_huida)
+	reproductor_musica.stop()
+	var pasos := create_tween()
+	var director := get_node("/root/DirectorAudio")
+	for i in PASOS_HUIDA.size():
+		pasos.tween_callback(director.reproducir.bind(PASOS_HUIDA[i], 3, -2.0 - 4.0 * i, "", 0.06, self))
+		pasos.tween_interval(0.19)
 	await _mostrar_progreso_final(ResultadoCombate.HUIDA)
 	combate_terminado.emit(ResultadoCombate.HUIDA)
 	return true
@@ -1113,7 +1063,7 @@ func esperar(segundos: float) -> void:
 func reproducir_sonido(stream: AudioStream) -> void:
 	if not is_inside_tree() or stream == null: return
 	var prioridad := 2
-	if stream in [sonido_victoria, sonido_derrota, sonido_huida, jingle_inicio] or "bloqueo" in stream.resource_path:
+	if stream in [sonido_victoria, sonido_derrota] or "bloqueo" in stream.resource_path:
 		prioridad = 3
 	var p: AudioStreamPlayer = get_node("/root/DirectorAudio").reproducir(stream,prioridad,0.0,"",0.06,self)
 	if p != null and stream == sonido_victoria:
@@ -1470,7 +1420,11 @@ func resolver_huida() -> bool:
 func aplicar_impacto(origen: Battler, victima: Battler, base: int, puntos_stun: int = 0, qte: bool = false, bloqueado: bool = false, perfecto: bool = false) -> Dictionary:
 	if not victima.esta_vivo() or base <= 0:
 		return {"danio": 0, "critico": false}
-	var critico: bool = azar_combate.randf() < origen.stats.probabilidad_critico
+	var probabilidad := origen.stats.probabilidad_critico
+	if victima.debilidad_analizada and origen.controlado_por_jugador and origen.bando != victima.bando:
+		probabilidad = minf(1.0, probabilidad + 0.30)
+		victima.debilidad_analizada = false
+	var critico: bool = azar_combate.randf() < probabilidad
 	var danio: int = maxi(1, roundi(base * origen.stats.multiplicador_critico)) if critico else base
 	if perfecto:
 		danio = 0
@@ -1478,6 +1432,8 @@ func aplicar_impacto(origen: Battler, victima: Battler, base: int, puntos_stun: 
 		critico = false
 	elif bloqueado: danio = maxi(1, roundi(danio * 0.35))
 	danio = victima.recibir_danio(danio)
+	if bloqueado and victima.esta_vivo() and victima.has_method("animar_bloqueo"):
+		victima.animar_bloqueo()
 	mostrar_numero(victima, danio, critico)
 	var aturdido_ahora: bool = not bloqueado and victima.acumular_aturdimiento(puntos_stun)
 	if aturdido_ahora:

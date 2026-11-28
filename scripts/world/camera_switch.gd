@@ -127,6 +127,11 @@ enum ModoSwitch {
 ## Tiempo de enfriamiento en segundos entre cambios de cámara para evitar parpadeos rápidos en el borde.
 @export var cooldown_cambio: float = 0.25
 
+## Desplazamiento horizontal suave entre cámaras paralelas del mismo sendero.
+@export_range(0.0, 1.0) var duracion_paneo: float = 0.0
+var _paneo: Tween
+var _cam_paneo: Camera3D
+var _offset_original: float
 var _ultimo_tiempo_cambio: float = -999.0
 var _label_editor: Label3D = null
 var _mesh_editor: MeshInstance3D = null
@@ -272,6 +277,18 @@ func _activar_camara(nueva_cam: Camera3D, previa: Camera3D = null) -> void:
 				if absf(uv_act.x - 0.5) + 0.12 < absf(uv_nva.x - 0.5):
 					return
 	
+	if duracion_paneo > 0.0:
+		var saliente := get_viewport().get_camera_3d()
+		if saliente and saliente.global_basis.x.dot(nueva_cam.global_basis.x) > 0.99:
+			var origen := saliente.get_camera_transform().origin
+			if _paneo and _paneo.is_valid():
+				_paneo.kill()
+				_cam_paneo.h_offset = _offset_original
+			_cam_paneo = nueva_cam
+			_offset_original = nueva_cam.h_offset
+			nueva_cam.h_offset += (origen - nueva_cam.get_camera_transform().origin).dot(nueva_cam.global_basis.x.normalized())
+			_paneo = nueva_cam.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			_paneo.tween_property(nueva_cam, "h_offset", _offset_original, duracion_paneo)
 	nueva_cam.make_current()
 	_ultimo_tiempo_cambio = Time.get_ticks_msec() / 1000.0
 	camara_cambiada.emit(nueva_cam, previa)

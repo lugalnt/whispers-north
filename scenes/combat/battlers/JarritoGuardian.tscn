@@ -13,6 +13,7 @@ script = ExtResource("2")
 max_hp = 10
 ataque = 3
 velocidad = 8
+probabilidad_critico = 0.0
 
 [sub_resource type="Resource" id="Embestida"]
 script = ExtResource("3")
@@ -24,7 +25,7 @@ poder = 1
 script = ExtResource("1")
 id_analisis = &"jarrito"
 pista_analisis = "El golpe colosal acumula 3 de stun. Bloquea al impacto para reducir el daño."
-nombre = "Jarrito guardián"
+nombre = "Ánfora centinela"
 sfx_ataque_golpe = ExtResource("audio_impacto")
 sonido_derrota = ExtResource("audio_rotura")
 margen_inferior_sprite_px = 10

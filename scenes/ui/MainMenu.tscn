@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bncaupxd63ycj" path="res://assets/sprites/ui/main_menu/Auto.png" id="7_g8g3n"]
 [ext_resource type="Texture2D" uid="uid://ctxial6ffysnf" path="res://assets/sprites/ui/main_menu/Llantas_Auto.png" id="8_8u0te"]
 [ext_resource type="Texture2D" uid="uid://ryqwf8qm465g" path="res://assets/sprites/ui/main_menu/Logo.png" id="9_oiatc"]
-[ext_resource type="AudioStream" uid="uid://cw2yj3alvtw0s" path="res://assets/audio/music/MusicaMenu.mp3" id="10_mg3m2"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/peritune/glistening_ripples.ogg" id="10_mg3m2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ControlsMenu.tscn" id="11_crmenu"]
 
 [ext_resource type="Theme" path="res://assets/sprites/ui/nordic_carved_v1/nordic_menu_theme.tres" id="nordic_theme"]

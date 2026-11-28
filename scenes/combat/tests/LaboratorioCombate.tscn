@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/combat/battlers/JarritoEscupidorBattler.tscn" id="Escupidor"]
 [ext_resource type="PackedScene" path="res://scenes/combat/battlers/JarritoKamikazeBattler.tscn" id="Kamikaze"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/peritune/ancient_gust.ogg" id="musica_coloso"]
 [ext_resource type="PackedScene" path="res://scenes/combat/battlers/BossRuinasBattler.tscn" id="JefeRuinas"]
 [ext_resource type="Script" path="res://scripts/combat/laboratorio_combate.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/combat/encuentro_combate.gd" id="2"]
@@ -37,6 +38,7 @@ probabilidad_pool = 0.0
 [node name="Coloso" type="Node" parent="."]
 script = ExtResource("2")
 enemigos = Array[PackedScene]([ExtResource("JefeRuinas")])
+musica_combate = ExtResource("musica_coloso")
 entorno_arena = "ruinas"
 permitir_huida = false
 exp_recompensa = 0

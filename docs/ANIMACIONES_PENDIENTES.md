@@ -56,12 +56,10 @@ Validación: cave_ambient_animation_test.gd pasa (cuatro tipos, movimiento, paus
 
 ## Variantes Jarrito — 25/11/2026
 
-Escupidor y Kamikaze: modelos con Idle, Walk, Alert, Encounter, Flame, Charge, Attack, Hurt y Defeat; sprites con idle, attack, hurt y defeat (16 cuadros por variante). Assets terminados y probados en JarritoVariantsPreview; pendiente integración de IA/acciones de combate y colocación. No hay sprites 2D de caminar. Detalles en ASSETS_INTEGRACION.md y README de cada variante.
+Escupidor y Kamikaze: modelos con Idle, Walk, Alert, Encounter, Flame, Charge, Attack, Hurt y Defeat; sprites con idle, attack, hurt y defeat (16 cuadros por variante). Assets terminados y probados en JarritoVariantsPreview; La integración jugable posterior coloca la variante a distancia en la cueva y la fulminante en las ruinas. No hay sprites 2D de caminar. Detalles en ASSETS_INTEGRACION.md y README de cada variante.
 
 Revisión de Jarritos tras video: las dos variantes pasan a 19 cuadros por atlas (4 idle, 6 attack, 3 hurt, 6 defeat), con tiempos y proporciones del original. Reemplaza la entrega anterior de 16 cuadros. Mantienen 64×64 y sin rostro. Ver ASSETS_INTEGRACION.md y PROMPT_MATCH_ORIGINAL.md de cada variante.
 
-## Coloso — 25/11/2026
+## Coloso · 27 de noviembre de 2026
 
-Disponibles siete clips 3D y cuatro animaciones de sprite (24 cuadros 128×128) en assets/creatures/Coloso. Contornos oscuros, rebote pequeño de reposo, ataque de aplastamiento y derrumbe final. Falta conectarlos al jefe existente y sincronizar el contacto del ataque; caminar 2D no incluido. Vista ColosoPreview.tscn.
-
-Coloso 26/11: sprite articulado mecánico activo con 48 cuadros (idle/walk/charge/attack/hurt/defeat); caminata y ataque sincronizados en BossRuinasBattler. Sustituye el atlas de 24 cuadros y su rebote global. Modelo 3D anterior sin cambios.
+El sprite de combate tiene nueve animaciones de ocho cuadros y los cuatro ataques ya se ejecutan en la historia y en el laboratorio. La postura erguida y los nuevos pivotes de hombro y codo se aplican a todo el atlas. El modelo de exploración dispone de siete clips 3D. Siguen pendientes los equivalentes 3D específicos de puñetazo, pisotón y descarga rúnica. [Archivos y regeneración](../assets/creatures/Coloso/README.md)

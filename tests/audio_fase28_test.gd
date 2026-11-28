@@ -8,7 +8,7 @@ func run() -> void:
 	var d = root.get_node("DirectorAudio")
 	var coord = root.get_node("CoordinadorEncuentros")
 	check(AudioServer.get_bus_index("Music") >= 0 and AudioServer.get_bus_index("MusicWorld") >= 0 and AudioServer.get_bus_index("MusicCombat") >= 0,"Canales musicales disponibles")
-	var stream: AudioStream = load("res://assets/audio/music/MusicaMenu.mp3")
+	var stream: AudioStream = load("res://assets/audio/music/peritune/glistening_ripples.ogg")
 	var p := AudioStreamPlayer.new()
 	p.stream = stream
 	root.add_child(p)
@@ -47,8 +47,11 @@ func run() -> void:
 	await process_frame
 	for zona in ["World_House","World","World_Town","World_Cave","World_ForestRuins"]:
 		var mapa: Node = load("res://scenes/world/"+zona+".tscn").instantiate()
-		var musica = mapa.get_node("MusicaZona")
-		check(musica.stream != null and musica.bus == &"MusicWorld", "Perfil editable de música: "+zona)
+		var musica = mapa.get_node_or_null("MusicaZona")
+		if zona == "World_Cave":
+			check(musica != null and musica.stream.resource_path == "res://assets/audio/music/peritune/rainwalk.ogg" and mapa.get_node("ResonanciaAltar").sonido != null, "Rainwalk acompaña el ambiente del altar")
+		else:
+			check(musica != null and musica.stream != null and musica.bus == &"MusicWorld", "Perfil editable de música: "+zona)
 		mapa.free()
 	var nuevo := AudioStreamPlayer.new()
 	nuevo.set_script(load("res://scripts/world/musica_zona.gd"))

@@ -1,6 +1,6 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=14 format=3]
 
-[ext_resource type="Script" path="res://scripts/combat/battler.gd" id="1_battler"]
+[ext_resource type="Script" path="res://scripts/combat/coloso_battler.gd" id="1_battler"]
 [ext_resource type="Script" path="res://scripts/combat/battler_stats.gd" id="2_stats"]
 [ext_resource type="Script" path="res://scripts/combat/acciones/accion_aplastamiento_mecanico.gd" id="3_embestida"]
 [ext_resource type="Script" path="res://scripts/combat/battler_action.gd" id="4_action"]
@@ -11,16 +11,18 @@
 
 [sub_resource type="Resource" id="Resource_boss_stats"]
 script = ExtResource("2_stats")
-max_hp = 40
-ataque = 4
+max_hp = 48
+ataque = 5
 defensa = 1
 velocidad = 7
+probabilidad_critico = 0.0
 
 [sub_resource type="Resource" id="Resource_embestida_colosal"]
 script = ExtResource("3_embestida")
 duracion_acercarse = 0.65
 fraccion_acercamiento = 0.5
 duracion_carga = 0.45
+carga_previa = true
 tiempo_impacto = 0.66
 altura_salto = 0.0
 ventana_antes = 0.24
@@ -29,18 +31,60 @@ sonido_carga = ExtResource("6_roar")
 sonido_golpe = ExtResource("7_heavy_hit")
 nombre = "Aplastamiento Rúnico"
 descripcion = "El Coloso carga sus brazos y descarga ambos puños. Pulsa interactuar justo antes del impacto para esquivar."
-poder = 2
+poder = 3
+
+[sub_resource type="Resource" id="Resource_puno"]
+script = ExtResource("3_embestida")
+nombre = "Puñetazo de Piedra"
+descripcion = "Golpe lateral. Bloquea al contacto; el bloqueo perfecto evita todo el daño."
+animacion = &"attack_punch"
+tiempo_impacto = 0.54
+esquivable = false
+ventana_antes = 0.22
+ventana_despues = 0.07
+aviso = "Recoge un brazo · bloquea el puño"
+sonido_golpe = ExtResource("7_heavy_hit")
+
+[sub_resource type="Resource" id="Resource_pisoton"]
+script = ExtResource("3_embestida")
+nombre = "Pisotón Sísmico"
+descripcion = "Una onda alcanza a todo el grupo. Un esquive a tiempo protege a todos."
+objetivo = 1
+poder = 1
+animacion = &"attack_stomp"
+tiempo_impacto = 0.70
+acercarse = false
+onda_suelo = true
+ventana_antes = 0.24
+ventana_despues = 0.07
+aviso = "Levanta una pierna · esquiva la onda"
+sonido_golpe = ExtResource("7_heavy_hit")
+
+[sub_resource type="Resource" id="Resource_runa"]
+script = ExtResource("3_embestida")
+nombre = "Descarga Rúnica"
+descripcion = "Dispara desde el pecho. Bloquea cuando llegue la runa, no cuando se ilumine."
+poder = 1
+animacion = &"attack_rune"
+tiempo_impacto = 0.72
+tiempo_vuelo = 0.4
+acercarse = false
+esquivable = false
+ventana_antes = 0.22
+ventana_despues = 0.07
+aviso = "Enciende el pecho · bloquea la runa al llegar"
+sonido_golpe = ExtResource("7_heavy_hit")
 
 [node name="BossRuinasBattler" type="Node3D"]
 script = ExtResource("1_battler")
 id_analisis = &"coloso"
-pista_analisis = "Resiste más stun que un Jarrito común. Acumula golpes pesados para quitarle una acción."
+pista_analisis = "Puño → pisotón → runa → aplastamiento. Bloquea puño/runa; esquiva los golpes al suelo. Cuatro golpes pesados lo aturden."
 nombre = "Coloso de las Ruinas"
 umbral_aturdimiento = 12
 stats = SubResource("Resource_boss_stats")
-acciones = Array[ExtResource("4_action")]([SubResource("Resource_embestida_colosal")])
+acciones = Array[ExtResource("4_action")]([SubResource("Resource_embestida_colosal"), SubResource("Resource_puno"), SubResource("Resource_pisoton"), SubResource("Resource_runa")])
 radio = 0.9
-altura = 2.65
+altura = 4.08
 sprite_mira_a_la_derecha = false
 anim_reposo = &"idle"
 reposo_estatico = false
@@ -48,12 +92,13 @@ anim_caminar = &"walk"
 anim_ataque = &"attack"
 anim_herido = &"hurt"
 anim_derrota = &"defeat"
-margen_inferior_sprite_px = 42
+margen_inferior_sprite_px = 43
+margen_superior_sprite_px = 47
 respiracion = 0.0
 color_particulas_derrota = Color(0.95, 0.3, 0.28, 1)
 sonido_herido = ExtResource("7_heavy_hit")
 sonido_derrota = ExtResource("8_explosion")
 
 [node name="Visual" parent="." instance=ExtResource("sprite_coloso")]
-pixel_size = 0.025
+pixel_size = 0.040
 billboard = 2

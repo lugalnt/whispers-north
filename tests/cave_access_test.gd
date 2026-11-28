@@ -2,6 +2,7 @@ extends SceneTree
 func _initialize() -> void: run.call_deferred()
 func run() -> void:
 	root.get_node("GameState").nueva_partida()
+	root.get_node("GameState").marcar_progreso(&"encargo.ofrenda.recibido")
 	var zona = load("res://scenes/world/World_Town.tscn").instantiate()
 	root.add_child(zona)
 	current_scene = zona

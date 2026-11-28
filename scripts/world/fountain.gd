@@ -2,8 +2,7 @@
 class_name Fountain
 extends StaticBody3D
 
-## Controlador de la fuente de agua animada (Pokémon B2W2) para Whispers of the North.
-## Gestiona la animación de flujo continuo de agua y cascada mediante UV scrolling en AnimationPlayer.
+## Fuente nórdica: chorros, gotas, ondas y corriente superficial en un ciclo compartido.
 
 @export_group("Animación de Agua")
 ## Si es true, el agua fluye continuamente.
@@ -33,7 +32,7 @@ extends StaticBody3D
 		if _audio_player:
 			_audio_player.max_distance = distancia_audio
 
-@onready var _anim_player: AnimationPlayer = $AnimationPlayer
+@onready var _anim_player: AnimationPlayer = $Visual/AnimationPlayer
 @onready var _audio_player: AudioStreamPlayer3D = $AudioStreamPlayer3D
 
 func _ready() -> void:
@@ -42,7 +41,7 @@ func _ready() -> void:
 
 func _actualizar_estado_animacion() -> void:
 	if _anim_player == null:
-		_anim_player = get_node_or_null("AnimationPlayer")
+		_anim_player = get_node_or_null("Visual/AnimationPlayer")
 	if _anim_player == null:
 		return
 	
@@ -69,13 +68,3 @@ func _actualizar_audio() -> void:
 			_audio_player.play()
 	else:
 		_audio_player.stop()
-
-var _tiempo_salpicar: float = 0.0
-
-func _process(delta: float) -> void:
-	if Engine.is_editor_hint() or not animar_agua or not is_visible_in_tree():
-		return
-	_tiempo_salpicar += delta
-	if _tiempo_salpicar >= 0.9:
-		_tiempo_salpicar = 0.0
-		preload("res://scripts/vfx/nordic_vfx.gd").emitir(self, &"agua", global_position + Vector3.UP * 1.6, 0.75)

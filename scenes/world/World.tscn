@@ -4,11 +4,12 @@
 [ext_resource type="PackedScene" path="res://scenes/world/Entities/EncargoTroncos.tscn" id="encargo_troncos"]
 
 [ext_resource type="Script" path="res://scripts/world/ambiente_sonoro.gd" id="ambiente_sonoro"]
+[ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/2.-fuera casa campo bosque/fs/836548__george_papargyris__leaves-rustling.wav" id="hojas_sendero"]
 [ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/2.-fuera casa campo bosque/sr/forest_treewind3.wav" id="amb_sonido_0"]
 [ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/2.-fuera casa campo bosque/sr/forest_dist_birds1.wav" id="amb_sonido_1"]
 
 [ext_resource type="Script" path="res://scripts/world/musica_zona.gd" id="musica_zona_script"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/MusicaMenu.mp3" id="musica_zona_stream"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/peritune/morning_snowfields.ogg" id="musica_zona_stream"]
 
 [ext_resource type="PackedScene" path="res://scenes/world/Entities/NordicProps/dense_bush.tscn" id="house_bush"]
 
@@ -46,6 +47,7 @@
 [ext_resource type="Texture2D" uid="uid://di2aidiplimjr" path="res://assets/sprites/environment/materials/nordic_wood_v1/dark_oak_panels.png" id="tex_dark_oak_panels"]
 [ext_resource type="Texture2D" uid="uid://mq318avwp1sc" path="res://assets/sprites/environment/materials/nordic_wood_v1/red_painted_siding.png" id="tex_red_painted_siding"]
 
+[ext_resource type="Script" path="res://scripts/world/cofre_chaleco.gd" id="cofre_unico"]
 [ext_resource type="Resource" path="res://data/items/espada_corta.tres" id="espada_cofre"]
 
 [ext_resource type="PackedScene" path="res://scenes/world/Entities/CasaFinn.tscn" id="casa_finn"]
@@ -2598,6 +2600,8 @@ transform = Transform3D(1.0027877, 0, -1.4551915e-11, 0, 1, 0, -9.313226e-10, 0,
 transform = Transform3D(0.43260226, 0, -3.0559022e-10, 0, 0.33737203, 0, -5.5879354e-09, 0, 0.13652273, 0.973495, -0.30568847, -0.00091838837)
 
 [node name="Chest" parent="." unique_id=1324083416 instance=ExtResource("11_16fjv")]
+script = ExtResource("cofre_unico")
+clave_recompensa = &"botin.espada_vecindad"
 contiene_rata = false
 item_recompensa = ExtResource("espada_cofre")
 cantidad_item = 1
@@ -2631,19 +2635,19 @@ size = Vector2i(256, 140)
 scale = Vector2(0.25, 0.25)
 
 [node name="MainPath_Sect1" type="Node3D" parent="." unique_id=1700198585]
-transform = Transform3D(-8.06893e-08, 0, -1.8703802, 0, 0.7817187, 0, 1.845956, 0, -8.1756916e-08, -0.14830804, 0.5023184, 12.653308)
+transform = Transform3D(-8.06893e-08, 0, -1.8703802, 0, 0.7817187, 0, 1.845956, 0, -8.1756916e-08, -0.14830804, 0.526, 12.653308)
 script = ExtResource("16_0duuj")
 source_scene = ExtResource("17_d0ueh")
 metadata/_custom_type_script = "uid://ojlc0i8sf3xn"
 
 [node name="MainPath_Sect2" type="Node3D" parent="." unique_id=740408155]
-transform = Transform3D(-8.06893e-08, 0, -3.6331053, 0, 0.7817187, 0, 1.845956, 0, -1.5880808e-07, 20.069908, 0.5023184, 35.254128)
+transform = Transform3D(-8.06893e-08, 0, -3.6331053, 0, 0.7817187, 0, 1.845956, 0, -1.5880808e-07, 19.45, 0.515, 35.254128)
 script = ExtResource("16_0duuj")
 source_scene = ExtResource("18_d0ueh")
 metadata/_custom_type_script = "uid://ojlc0i8sf3xn"
 
 [node name="MainPath_Sect3" type="Node3D" parent="." unique_id=1451491033]
-transform = Transform3D(-8.06893e-08, 0, -3.6331053, 0, 0.7817187, 0, 1.845956, 0, -1.5880808e-07, -20.446087, 0.5023184, 20.506474)
+transform = Transform3D(-8.06893e-08, 0, -3.6331053, 0, 0.7817187, 0, 1.845956, 0, -1.5880808e-07, -19.82, 0.515, 20.506474)
 script = ExtResource("16_0duuj")
 source_scene = ExtResource("19_i08rc")
 metadata/_custom_type_script = "uid://ojlc0i8sf3xn"
@@ -3024,10 +3028,18 @@ altura = 4.0
 semilla = 504
 velocidad = 0.75
 
+[node name="HojasSendero" type="Node3D" parent="."]
+position = Vector3(8, 0.52, 16)
+script = ExtResource("ambiente_sonoro")
+sonido = ExtResource("hojas_sendero")
+volumen_db = -9.0
+radio_local = 30.0
+intervalo = Vector2(9, 22)
+
 [node name="MusicaZona" type="AudioStreamPlayer" parent="."]
 script = ExtResource("musica_zona_script")
 stream = ExtResource("musica_zona_stream")
-volume_db = -23.0
+volume_db = -24.0
 bus = &"MusicWorld"
 
 [node name="VientoArboles" type="Node3D" parent="."]

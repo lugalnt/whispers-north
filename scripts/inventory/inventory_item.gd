@@ -42,5 +42,11 @@ enum FamiliaArma { LIGERA, COLOSAL, DISTANCIA }
 @export var bonus_defensa: int = 0
 @export var bonus_velocidad: int = 0
 
+@export_group("Agarre visual del arma")
+## Punto de la empuñadura en el icono, de 0 a 1 desde la esquina superior izquierda.
+@export var agarre_arma: Vector2 = Vector2(0.72, 0.28)
+## Dirección de la hoja en el icono: 0=derecha, 90=arriba, -90=abajo.
+@export_range(-180.0, 180.0) var angulo_hoja: float = -135.0
+
 func es_equipable() -> bool:
 	return categoria == Categoria.OBJETO and ranura != Ranura.NINGUNA

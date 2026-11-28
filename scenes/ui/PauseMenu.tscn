@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://45k6ixti2rk" path="res://assets/sprites/ui/icon.png" id="2_icon"]
 [ext_resource type="Texture2D" uid="uid://c45qesr1rijmr" path="res://assets/sprites/player/test_hero_portrait.png" id="2_n5dsq"]
 
+[ext_resource type="AudioStream" path="res://assets/audio/music/peritune/deep_frost_calling.ogg" id="musica_pausa"]
+
 [ext_resource type="Theme" path="res://assets/sprites/ui/nordic_carved_v1/nordic_gameplay_theme.tres" id="nordic_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal"]
@@ -52,6 +54,11 @@ texto_inventario_vacio = "Está vacío."
 texto_titulo_perfil = "El Fuki"
 texto_companero_activo = "La Dani🐀 "
 retrato_protagonista = ExtResource("2_n5dsq")
+
+[node name="MusicaPausa" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("musica_pausa")
+bus = &"Music"
+volume_db = -24.0
 
 [node name="FondoOscuro" type="ColorRect" parent="." unique_id=470923178]
 anchors_preset = 15

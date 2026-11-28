@@ -7,9 +7,13 @@ var accion: Label
 var mando := false
 const DURACION_ACCION := 4.0
 var panel_accion := Panel.new()
+var aprendizajes: Array[String] = []
+var tiempo_aprendizaje := 0.0
 var objetivo_id := 0
 var restante := 0.0
 var hallazgo := ""
+var hallazgos_pendientes: Array[String] = []
+var habilidad_actual := ""
 var ultimo_ancho := 0.0
 
 func _ready() -> void:
@@ -18,10 +22,16 @@ func _ready() -> void:
 	etiqueta = _crear_aviso()
 	etiqueta.get_parent().position = Vector2(18, 18)
 	add_to_group("hud_exploracion")
+	get_node("/root/GameState").habilidad_aprendida.connect(func(nombre: String): aprendizajes.append(nombre))
 	panel_accion.theme = TEMA
 	panel_accion.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel_accion.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	panel_accion.add_theme_stylebox_override("panel", TEMA.get_stylebox("normal", "Button"))
+	var marco := TEMA.get_stylebox("normal", "Button").duplicate() as StyleBoxTexture
+	marco.content_margin_left = 24
+	marco.content_margin_right = 24
+	marco.content_margin_top = 12
+	marco.content_margin_bottom = 12
+	panel_accion.add_theme_stylebox_override("panel", marco)
 	add_child(panel_accion)
 	panel_accion.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	accion = Label.new()
@@ -31,9 +41,7 @@ func _ready() -> void:
 	accion.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	accion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel_accion.add_child(accion)
-	accion.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	accion.offset_left = 16
-	accion.offset_right = -16
+	accion.position = Vector2(24, 12)
 	panel_accion.hide()
 
 func _crear_aviso() -> Label:
@@ -66,8 +74,8 @@ func _input(event: InputEvent) -> void:
 		mando = false
 
 func mostrar_hallazgo(texto: String) -> void:
-	hallazgo = texto
-	restante = 6.0
+	if not texto.is_empty() and texto != hallazgo and not hallazgos_pendientes.has(texto):
+		hallazgos_pendientes.append(texto)
 
 func _process(delta: float) -> void:
 	var coordinador = get_node_or_null("/root/CoordinadorEncuentros")
@@ -80,6 +88,20 @@ func _process(delta: float) -> void:
 		hide()
 		return
 	etiqueta.text = "Inventario   [%s]" % CONTROLES.accion(&"pause", mando)
+	if tiempo_aprendizaje <= 0 and not aprendizajes.is_empty():
+		tiempo_aprendizaje = 4.0
+		habilidad_actual = aprendizajes.pop_front()
+	if tiempo_aprendizaje > 0:
+		var mensaje := "Habilidad aprendida · " + habilidad_actual
+		if habilidad_actual == "Visión mágica":
+			mensaje += "\n[%s] Usar al explorar" % CONTROLES.accion(&"vision_magica", mando)
+		_ajustar_aviso(mensaje)
+		tiempo_aprendizaje -= delta
+		panel_accion.show()
+		return
+	if hallazgo.is_empty() and not hallazgos_pendientes.is_empty():
+		hallazgo = hallazgos_pendientes.pop_front()
+		restante = 6.0
 	var verbo := ""
 	var cercano := 0
 	var distancia := INF
@@ -115,13 +137,15 @@ func _ajustar_aviso(texto: String) -> void:
 	ultimo_ancho = ancho
 	var fuente := accion.get_theme_font("font")
 	var tam := accion.get_theme_font_size("font_size")
-	var maximo := maxf(48, minf(350, ancho - 68))
-	var medida := fuente.get_multiline_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, tam)
-	var interior := clampf(ceilf(medida.x) + 2, 48, maximo)
-	medida = fuente.get_multiline_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, interior, tam)
-	var alto := ceilf(medida.y) + 16 + maxf(0, accion.get_theme_constant("line_spacing")) * maxf(0, ceilf(medida.y / fuente.get_height(tam)) - 1)
-	panel_accion.offset_left = 18
-	panel_accion.offset_right = 18 + interior + 32
-	panel_accion.offset_bottom = -18
-	panel_accion.offset_top = -18 - alto
+	var disponible := maxf(1.0, ancho - 36.0 - 48.0)
+	var natural := fuente.get_multiline_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x
+	var interior := minf(ceilf(natural) + 2.0, minf(350.0, disponible))
+	# El ancho de composición debe ser definitivo antes de medir las líneas.
+	accion.size.x = interior
 	accion.text = texto
+	var alto_texto := accion.get_minimum_size().y
+	accion.size = Vector2(interior, alto_texto)
+	panel_accion.offset_left = 18
+	panel_accion.offset_right = 18 + interior + 48
+	panel_accion.offset_top = -18 - alto_texto - 24
+	panel_accion.offset_bottom = -18

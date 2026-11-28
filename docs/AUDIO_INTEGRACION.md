@@ -48,3 +48,19 @@ Implementación: ambiente_sonoro.gd, recursos exportados editables en cada escen
 Fuera de la selección: pasos de madera/escalera (requieren sincronización de movimiento), FairyPop/aah (efectos puntuales), grabación FLAC del parque y otras capas redundantes. Se conserva todo el paquete original. Selección por organización, identificación de archivos y revisión técnica de duración/formato; escucha subjetiva y mezcla final en juego pendientes, no se afirma audición completa.
 
 Validación ejecutada: ambiente_audio_test.gd, 54 comprobaciones aprobadas: carga de las cinco zonas, duración válida, bucles cruzados, eventos espaciados, pausa/restauración de combate, atenuación y limpieza. Los nueve audios seleccionados cargan correctamente. La importación general del paquete produjo además un aviso get_multiple_md5; no se reprodujo en la carga de los audios utilizados. Persisten los avisos previos de UID duplicados de Erland.
+
+## Música de la demo · 27/11/2026
+
+Música de [PeriTune](https://peritune.com/). El juego usa las versiones OGG en bucle. Las cinco zonas de exploración conservan sus capas ambientales y suspenden la música durante los encuentros.
+
+| Escena o evento | Tema | Versión del archivo original |
+| --- | --- | --- |
+| Menú principal | Glistening Ripples | Original |
+| Menú de pausa | Deep Frost Calling | Original |
+| Casa de Finn y vecindad | Morning Snowfields | Loop |
+| Pueblo | Sylblanc | Loop |
+| Cueva | Rainwalk | Loop |
+| Bosque y ruinas durante la exploración | Frozen Fjord | Original |
+| Combates normales | Frosylva | Original |
+| Coloso de las Ruinas, incluida la prueba de laboratorio | Ancient Gust | Loop |
+| Desvío secreto del árbol | Glass Cradle | Instrumental loop |

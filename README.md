@@ -26,9 +26,11 @@ Mientras que muchos juegos basados en la cultura y mitología nórdica tratan de
 
 ---
 
-## Estado del proyecto — 16 de noviembre de 2026
+## Estado de la demo · 27 de noviembre de 2026
 
-Demo en Godot 4.7.2 / GL Compatibility. Hay cinco zonas conectadas, casa con tutorial, combate contra Jarritos, inventario de exploración y presentación nórdica integrada. El contenido completo de cueva/bosque, jefe/final, consumibles en combate y guardado completo siguen pendientes. Investigación, puzzles, bestiario y elementos descritos arriba son parte de la visión, no una lista de sistemas terminados.
+La demo en Godot 4.7.2 se puede jugar desde la casa de Finn hasta el Coloso de las Ruinas. El recorrido incluye el encargo de leña de papá, la ofrenda de la abuela, la runa que enseña visión mágica y el acertijo del mandoble. El refugio oculto de la cueva es opcional. El combate por turnos incluye equipo, consumibles, habilidades y defensas al ritmo del ataque.
+
+El objetivo es una primera partida de unos 20 minutos. Quedan por medir el recorrido completo y el balance con jugadores nuevos, y por completar el guardado de partida en disco.
 
 - [Estado por fases, validaciones y pendientes](docs/AVANCE_DEMO.md)
 - [Ampliación de fases: combate, equipo, visión, audio y jefe](docs/AMPLIACION_FASES.md)

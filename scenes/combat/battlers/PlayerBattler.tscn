@@ -34,6 +34,7 @@ radio = 0.5
 anim_reposo = &"walk_side"
 anim_caminar = &"walk_side"
 anim_ataque = &"punch_down_site"
+anim_esquive = &"jump"
 sfx_ataque_golpe = ExtResource("7_ufsl7")
 sfx_ataque_exito = ExtResource("8_7aayp")
 sfx_ataque_especial = ExtResource("9_mysnp")

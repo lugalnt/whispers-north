@@ -266,8 +266,7 @@ func _iniciar_transicion(jugador: Node3D) -> void:
 	var tw_out = canvas.create_tween()
 	tw_out.tween_interval(0.1)
 	tw_out.tween_property(rect, "modulate:a", 0.0, duracion_fundido).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	await tw_out.finished
-	canvas.queue_free()
+	tw_out.tween_callback(canvas.queue_free)
 
 func _jugador_tiene_rata(jugador: Node3D) -> bool:
 	if jugador == null:

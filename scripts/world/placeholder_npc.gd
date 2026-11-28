@@ -29,7 +29,7 @@ extends CharacterBody3D
 ## Si es true, al terminar cada diálogo aumenta el stat de ataque del jugador por 'aumento_ataque'.
 @export var aumentar_ataque_al_terminar: bool = false
 @export var aumento_ataque: int = 1
-@export var sfx_recompensa: AudioStream = preload("res://assets/audio/sfx/snd_moss_fanfare.wav")
+@export var sfx_recompensa: AudioStream = preload("res://assets/audio/sfx/cadencia_de_logro.wav")
 ## Si es true, muestra una notificación visual en pantalla y sobre el jugador al otorgar la recompensa.
 @export var mostrar_mensaje_recompensa: bool = true
 ## Texto del mensaje mostrado al otorgar la recompensa.
@@ -180,10 +180,8 @@ func _comprobar_desbloqueo_ataque() -> void:
 	if interacciones_agotadas:
 		var gs = _obtener_game_state()
 		if gs and gs.has_method("desbloquear_accion") and not gs.tiene_accion(id_ataque_a_desbloquear):
-			gs.desbloquear_accion(id_ataque_a_desbloquear)
+			gs.desbloquear_accion(id_ataque_a_desbloquear, nombre_ataque_desbloqueado)
 			print("[PlaceholderNPC] ¡Ataque '%s' desbloqueado para el jugador!" % nombre_ataque_desbloqueado)
-			if mostrar_mensaje_recompensa:
-				_mostrar_mensaje_notificacion("¡Nuevo Ataque Desbloqueado!", "'%s' listo para usar en combate" % nombre_ataque_desbloqueado)
 
 ## Ejecuta la explosión cómica del NPC con la animación de realistic explosion y sonido
 func explotar() -> void:
@@ -255,14 +253,15 @@ func explotar() -> void:
 ## Otorga +1 de Ataque al jugador en GameState y reproduce la fanfarria
 func _otorgar_aumento_ataque() -> void:
 	var gs = _obtener_game_state()
-	if gs:
-		if gs.has_method("aumentar_ataque"):
-			gs.aumentar_ataque(aumento_ataque)
-		elif gs.stats:
-			gs.stats.ataque += aumento_ataque
-			gs.stats_modificadas.emit()
-		var atk_total = gs.stats.ataque if gs.stats else 0
-		print("[PlaceholderNPC] ¡Ataque aumentado +%d! Ataque actual: %d" % [aumento_ataque, atk_total])
+	if gs == null or not gs.reclamar_unico(gs.RECOMPENSA_NPC_UTIL):
+		return
+	if gs.has_method("aumentar_ataque"):
+		gs.aumentar_ataque(aumento_ataque)
+	elif gs.stats:
+		gs.stats.ataque += aumento_ataque
+		gs.stats_modificadas.emit()
+	var atk_total = gs.stats.ataque if gs.stats else 0
+	print("[PlaceholderNPC] ¡Ataque aumentado +%d! Ataque actual: %d" % [aumento_ataque, atk_total])
 	
 	if sfx_recompensa:
 		var sfx_node := AudioStreamPlayer.new()

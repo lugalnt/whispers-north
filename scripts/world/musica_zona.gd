@@ -1,5 +1,5 @@
 extends AudioStreamPlayer
-## Pista provisional por zona, editable sin modificar la gestión de encuentros.
+## Música de exploración por zona, editable sin modificar la gestión de encuentros.
 @export var fundido_entrada: float = 1.0
 func _ready() -> void:
 	if stream == null: return

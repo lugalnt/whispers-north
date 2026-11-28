@@ -1,8 +1,10 @@
 # Sistema de Menú de Pausa, Inventario y Estadísticas
 
-## Estado vigente — 16 de noviembre de 2026
+## Estado del menú · 27 de noviembre de 2026
 
-Fase 2.5A implementada: consumo en exploración sin desperdiciar comida, cantidades seguras, detalle de curación y recogida parcial. Nueve iconos nórdicos registrados; seis objetos adicionales no se distribuyen automáticamente en el pool general. Pausa usa un panel lógico de 960 × 600 adaptable, márgenes interiores y tema legible; opciones también se adapta a la ventana. Pendientes: consumibles en combate (2.5B), filtros y guardado/carga de partida completa (2.5C). Prueba de inventario: 20 comprobaciones, cero fallos funcionales en la ejecución registrada del 14 de noviembre; persiste un aviso de audio retenido al cerrar. Ver [AVANCE_DEMO.md](AVANCE_DEMO.md).
+El inventario reúne los consumibles y objetos de exploración. La pestaña **Equipo** separa armas y armaduras, permite inspeccionarlas y usa la acción de interacción para equipar o desequipar la selección. **Habilidades** muestra la lista aprendida y la descripción de la seleccionada. Los consumibles también están disponibles durante el combate. El guardado de la partida completa en disco sigue pendiente.
+
+Al explorar, el aviso de acción ocupa la esquina inferior izquierda. La altura se calcula después de fijar el ancho del texto. Los avisos de aprendizaje tienen prioridad sobre las pistas en espera. Cada pista dispone de seis segundos y se puede descartar la visible al interactuar. [Resultados del playtest](AVANCE_DEMO.md)
 
 Arquitectura inspirada en Godot Open RPG (`gdquest-demos/godot-open-rpg`), adaptada con estética y controles nórdicos para *Whispers of the North*.
 

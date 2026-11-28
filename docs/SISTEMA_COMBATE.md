@@ -296,3 +296,7 @@ Siguiente implementación: 2.7, visión mágica. Los encargos de troncos/ofrenda
 
 - Restaurado data/default_bus_layout.tres, ausente pese a estar configurado en project.godot. Canal SFX verificado para que el control de efectos tenga destino real.
 
+
+## Integración del Coloso y balance — 26/11/2026
+
+El Coloso usa cuatro ataques en un patrón por instancia, con avisos, bloqueos, esquives, onda de área y proyectil rúnico sincronizados con sus clips articulados. Se ajustaron los enemigos iniciales, los críticos enemigos y las armas pesadas. Valores, ventanas de timing, simulaciones y pruebas en [BALANCE_COMBATE.md](BALANCE_COMBATE.md).

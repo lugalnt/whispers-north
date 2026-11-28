@@ -1,4 +1,12 @@
-# Coloso de las Ruinas — 25/11/2026
+# Coloso de las Ruinas
+
+## Sprite de combate vigente · 27 de noviembre de 2026
+
+El jefe de la historia y el laboratorio comparten un atlas de **1536 × 1728** con nueve animaciones de ocho cuadros de **192 × 192**. La postura de reposo sitúa la cabeza por encima de las hombreras y los puños a los lados de la pelvis. Las poses de ataque parten de las mismas articulaciones. [Atlas activo](combat/Coloso_Mechanical.png) · [Vista de reposo](../../../tests/coloso_rest_pose.png)
+
+La escena del combatiente usa `pixel_size = 0.040`. El cuadro de reposo deja 43 píxeles transparentes bajo los pies y 47 sobre la cabeza. Estos márgenes sitúan los pies sobre el suelo y los indicadores a una altura visible de 4,08 unidades. Si cambia la silueta, regenerar los cuadros y revisar ambos márgenes en la escena. [Generador](../../../tools/bake_coloso_mechanical.gd) · [Escena del jefe](../../../scenes/combat/battlers/BossRuinasBattler.tscn)
+
+## Historial del recurso
 
 Basado en el guardián existente `assets/sprites/enemies/guardian_ruinas_boss.png`: piedra beige envejecida, articulaciones oscuras, puños y antebrazos de columna, cristales carmesí en hombros/casco y runas naranjas. Modelo nuevo low-poly articulado por nodos rígidos; sin esqueleto de deformación ni archivo .blend. Generador reproducible: `tools/build_coloso.gd`.
 
@@ -43,3 +51,23 @@ Ajustada la postura del rig 2D para acercarla a la anterior: torso y hombreras m
 ### Uniones de brazos — 26/11/2026
 
 Hombros acercados al torso, pivotes de antebrazo recolocados dentro del codo y mayor solapamiento entre piezas. Añadidas juntas octogonales oscuras bajo hombros/codos para cubrir la unión al girar. Se regeneraron los 48 cuadros conservando postura compacta, tiempos y movimiento mecánico. Reposo y atlas completo revisados visualmente; la separación sigue siendo intencional únicamente en el derrumbe.
+
+### Tres ataques adicionales — 26/11/2026
+
+Se reutilizan las nueve piezas del rig actual, conservando postura compacta y juntas cubiertas. Nuevas animaciones de sprite, ocho cuadros 192×192 cada una:
+
+| Clip | Movimiento | Duración | Momento de impacto/emisión sugerido |
+| --- | --- | --- | --- |
+| attack_punch | Carga asimétrica, torsión de torso y puñetazo lateral; brazo opuesto en guardia | 1.02 s | Inicio del cuadro 4: 0.54 s |
+| attack_stomp | Apoyo sobre una pierna, elevación de rodilla y caída corta de pistón | 1.08 s | Inicio del cuadro 5: 0.70 s |
+| attack_rune | Apertura de codos, concentración de cuatro glifos del pecho y descarga | 1.16 s | Inicio del cuadro 5: 0.72 s |
+
+Índices de cuadro desde cero. Ninguno repite. Estos momentos se ofrecen para conectar daño/VFX; no se han añadido acciones, proyectiles ni patrones de IA nuevos. La acción de aplastamiento existente conserva su clip attack y contacto a 0.66 s. Los glifos son geometría 2D nativa del rig, capturada con el sprite, sin brillo difuso.
+
+Atlas vigente ampliado a 1536×1728, 72 cuadros y nueve secuencias. Las seis filas originales conservan su orden y tiempos. frames.tres y Coloso_Mechanical.json incluyen las tres secuencias. F6 en ColosoPreview muestra también los ataques adicionales; el modelo 3D queda en Idle durante esos tres clips porque esta entrega amplía los sprites, no sus clips 3D. Regenerar con tools/bake_coloso_mechanical.gd. Contact sheet: tests/coloso_extra_attacks.png.
+
+### Integración jugable y balance — 26/11/2026
+
+Los tres clips adicionales ya tienen acciones reales. `BossRuinasBattler` usa `coloso_battler.gd` y recorre puñetazo, pisotón, descarga y aplastamiento. El puñetazo y la descarga permiten bloqueo/perfecto; el pisotón afecta al grupo con un esquive compartido, y el aplastamiento conserva su esquive con una carga previa visible. La descarga emite su proyectil a 0.72 s y conecta tras 0.40 s de vuelo. El daño/defensa, los avisos y los efectos se configuran en los recursos de la escena, sin modificar el atlas.
+
+El jefe pasa a 48 HP y ataque 5, sin críticos aleatorios; el resto de ajustes y las pruebas están en [BALANCE_COMBATE.md](../../../docs/BALANCE_COMBATE.md). Los bloques anteriores describen las entregas históricas de arte: sus notas de «sin integración» y «HP sin cambios» quedan sustituidas por esta sección. La misma escena se consume desde la historia y el laboratorio.

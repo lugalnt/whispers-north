@@ -1,12 +1,13 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/Entities/JarritoEscupidor.tscn" id="variante_jarro"]
+[ext_resource type="Script" path="res://scripts/world/musica_zona.gd" id="musica_zona_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/peritune/rainwalk.ogg" id="musica_zona_stream"]
 [ext_resource type="Script" path="res://scripts/world/ambiente_sonoro.gd" id="ambiente_sonoro"]
 [ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/4.-cueva larga/fs/553080__nox_sound__ambiance_atmosphere_cave_loop_stereo.ogg" id="amb_sonido_0"]
 [ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/4.-cueva larga/sr/distant_drip1.wav" id="amb_sonido_1"]
 
-[ext_resource type="Script" path="res://scripts/world/musica_zona.gd" id="musica_zona_script"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/MusicaMenu.mp3" id="musica_zona_stream"]
+[ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/4.-cueva larga/sr/drone2lp.wav" id="resonancia_altar"]
 
 [ext_resource type="Script" path="res://scripts/world/vision_revelable.gd" id="vision_punto"]
 
@@ -89,6 +90,7 @@ size = Vector3(90, 3, 0.4)
 albedo_texture = ExtResource("tex_cave_rock")
 texture_filter = 0
 roughness = 1.0
+uv1_world_triplanar = true
 uv1_triplanar = true
 uv1_scale = Vector3(0.3, 0.3, 0.3)
 
@@ -219,7 +221,7 @@ omni_range = 8.0
 [node name="Cameras" type="Node3D" parent="." unique_id=606100985]
 
 [node name="Camera1" type="Camera3D" parent="Cameras" unique_id=1451525862]
-transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 9.5, 5, 11)
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 6.2, 5, 11)
 fov = 60.0
 
 [node name="Camera2" type="Camera3D" parent="Cameras" unique_id=1384517099]
@@ -274,13 +276,21 @@ tamano_trigger = Vector3(23, 3, 6.4)
 [node name="Transiciones" type="Node3D" parent="." unique_id=1666747782]
 
 [node name="Entrada_Pueblo" type="Area3D" parent="Transiciones" unique_id=892347102 instance=ExtResource("7_3e3bh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.1, 0)
 collision_layer = 0
 script = ExtResource("8_tbwub")
 escena_destino = "res://scenes/world/World_Town.tscn"
 nombre_marcador_destino = "Llegada_DesdeCueva"
 camara_destino = "Camera12"
-tamano_zona = Vector3(1.2, 3, 6.4)
+tamano_zona = Vector3(1.6, 3, 7.2)
+
+[node name="SenalSalida" type="Label3D" parent="Tunel"]
+position = Vector3(0.6, 1.65, -3.12)
+text = "← Pueblo"
+pixel_size = 0.005
+font_size = 48
+outline_size = 8
+modulate = Color(1, 0.9, 0.7, 1)
 
 [node name="Salida_Bosque" type="Area3D" parent="Transiciones" unique_id=1123547051 instance=ExtResource("7_3e3bh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.2, 1.1, 0)
@@ -655,8 +665,15 @@ Junto a los tablones, la pared del fondo vibra al pulso de la runa."
 [node name="MusicaZona" type="AudioStreamPlayer" parent="."]
 script = ExtResource("musica_zona_script")
 stream = ExtResource("musica_zona_stream")
-volume_db = -29.0
+volume_db = -27.0
 bus = &"MusicWorld"
+
+[node name="ResonanciaAltar" type="Node3D" parent="."]
+position = Vector3(43, 0.05, -2)
+script = ExtResource("ambiente_sonoro")
+sonido = ExtResource("resonancia_altar")
+volumen_db = -29.0
+radio_local = 16.0
 
 [node name="AireCueva" type="Node3D" parent="."]
 script = ExtResource("ambiente_sonoro")
@@ -717,7 +734,7 @@ texto = "La roca se desvanece y deja al descubierto un antiguo refugio."
 [node name="Sello" type="CSGBox3D" parent="PasajeVelado"]
 position = Vector3(0, 3, 0)
 size = Vector3(5, 6, 0.4)
-material = SubResource("mat_fractured_rock")
+material = SubResource("mat_cave_rock")
 use_collision = true
 
 [node name="Refugio" type="Node3D" parent="PasajeVelado"]

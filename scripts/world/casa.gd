@@ -16,6 +16,30 @@ func _ready() -> void:
 		diario.desactivar()
 		pista.hide()
 	_actualizar_encargo()
+	var cama: InteraccionDialogo = $Cuarto/Cama/Descanso
+	cama.dialogo_terminado.connect(func():
+		if cama._recurso_generado_cache != null:
+			GameState.curar_hp(GameState.stats.max_hp)
+			_liberar_referencias_dialogo(cama))
+	if GameState.despertar_tras_derrota:
+		GameState.despertar_tras_derrota = false
+		_recordar_desmayo()
+
+func _recordar_desmayo() -> void:
+	var jugador := get_active_player()
+	while jugador.is_interacting:
+		await get_tree().process_frame
+	var recuerdo := InteraccionDialogo.new()
+	recuerdo.nombre_hablante = "Finn"
+	recuerdo.mostrar_indicador = false
+	recuerdo.orientar_jugador_al_hablar = false
+	recuerdo.orientar_npc_al_jugador = false
+	recuerdo.lineas_rapidas = ["Lo último que recuerdo es el golpe… Alguien me trajo a casa. Ya me siento mejor."]
+	add_child(recuerdo)
+	recuerdo.dialogo_terminado.connect(func():
+		_liberar_referencias_dialogo(recuerdo)
+		recuerdo.queue_free(), CONNECT_ONE_SHOT)
+	recuerdo.iniciar_dialogo(jugador)
 
 func _input(event: InputEvent) -> void:
 	preload("res://scripts/ui/input_hints.gd").registrar(event)

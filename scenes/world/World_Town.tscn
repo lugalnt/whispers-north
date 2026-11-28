@@ -10,7 +10,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/3.-pueblo/fs/457476__arnaud-coutancier__fountain-quiet-flow.wav" id="amb_sonido_2"]
 
 [ext_resource type="Script" path="res://scripts/world/musica_zona.gd" id="musica_zona_script"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/MusicaMenu.mp3" id="musica_zona_stream"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/peritune/sylblanc.ogg" id="musica_zona_stream"]
 
 [ext_resource type="PackedScene" path="res://scenes/world/Entities/ExteriorCuevaNatural.tscn" id="exterior_cueva_natural"]
 
@@ -1167,6 +1167,7 @@ tamano_trigger = Vector3(6.2, 3.5, 1.8)
 [node name="Switch_11_12" parent="Switches" unique_id=1730042221 instance=ExtResource("10_fhhgm")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 40.5, 0, 4.2)
 modo = 1
+duracion_paneo = 0.38
 camara_a_num = 11
 camara_b_num = 12
 tamano_trigger = Vector3(6.2, 3.5, 1.8)
@@ -1278,7 +1279,6 @@ script = ExtResource("15_utsce")
 maximo_interacciones = -1
 nombre_hablante = "Anciana del Pueblo"
 retrato_hablante = SubResource("portrait_elder")
-lineas_rapidas = Array[String](["He visto pasar a muchos viajeros por estos caminos.", "Si vas a salir del pueblo, lleva provisiones y no bajes la guardia.", "Déjame enseñarte algo que podría ayudarte en el camino."])
 sfx_iniciar = null
 sfx_voz_hablante = ExtResource("17_fhhgm")
 metadata/_custom_type_script = "uid://cptj7rkplojal"
@@ -1383,6 +1383,7 @@ escena_destino = "res://scenes/world/World_Cave.tscn"
 requisito_encargo = &"encargo.ofrenda.recibido"
 mensaje_bloqueo = "Antes de entrar en la cueva, debería hablar con la abuela del pueblo."
 nombre_marcador_destino = "Llegada_DesdePueblo"
+duracion_fundido = 0.65
 camara_destino = "Camera1"
 tamano_zona = Vector3(1.4, 3, 4.2)
 
@@ -2595,7 +2596,7 @@ script = ExtResource("encargo_ofrenda")
 [node name="MusicaZona" type="AudioStreamPlayer" parent="."]
 script = ExtResource("musica_zona_script")
 stream = ExtResource("musica_zona_stream")
-volume_db = -22.0
+volume_db = -25.0
 bus = &"MusicWorld"
 
 [node name="VientoPueblo" type="Node3D" parent="."]

@@ -10,9 +10,10 @@
 
 [sub_resource type="Resource" id="Stats"]
 script = ExtResource("2")
-max_hp = 18
-ataque = 5
+max_hp = 12
+ataque = 4
 velocidad = 8
+probabilidad_critico = 0.0
 
 [sub_resource type="Resource" id="Embestida"]
 script = ExtResource("3")
@@ -24,7 +25,7 @@ poder = 1
 script = ExtResource("1")
 id_analisis = &"jarrito_escupidor"
 pista_analisis = "Su ascua cruza la arena. Bloquea cuando llegue a Finn."
-nombre = "Jarrito Escupidor"
+nombre = "Ánfora lanzascuas"
 sfx_ataque_golpe = ExtResource("audio_impacto")
 sonido_derrota = ExtResource("audio_rotura")
 margen_inferior_sprite_px = 10

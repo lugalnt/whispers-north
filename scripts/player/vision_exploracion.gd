@@ -43,7 +43,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			estado.marcar_progreso(&"habilidad.vision")
 			pulso.activar()
-			mostrar("Visión mágica aprendida. %s revela pistas cercanas." % preload("res://scripts/ui/input_hints.gd").accion(&"vision_magica",false))
+			restante = 0
 			return
 		return
 	if not event.is_action_pressed("vision_magica") or event.is_echo() or not disponible(): return
@@ -63,4 +63,5 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		restante = 0
 		aviso.hide()
-		get_tree().call_group("hud_exploracion", "mostrar_hallazgo", "\n".join(textos))
+		for pista in textos:
+			get_tree().call_group("hud_exploracion", "mostrar_hallazgo", pista)

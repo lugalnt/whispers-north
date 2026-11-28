@@ -31,6 +31,7 @@ enum Bando { ALIADO, ENEMIGO }
 ## Acciones disponibles en su turno. El jugador las ve en el menú; la IA elige una.
 @export var acciones: Array[BattlerAction] = []
 ## true = el jugador elige sus acciones con el menú. false = IA.
+var debilidad_analizada := false
 @export var controlado_por_jugador: bool = false
 ## PLACEHOLDER: copia los SpriteFrames del personaje activo del mundo (16x16 o 32x32).
 ## Desactívalo cuando el battler tenga sus propios SpriteFrames de combate.
@@ -42,6 +43,8 @@ enum Bando { ALIADO, ENEMIGO }
 @export var altura: float = 1.4
 ## Margen transparente bajo los pies en el atlas; mantiene el dibujo apoyado en el suelo.
 @export_range(0, 128, 1) var margen_inferior_sprite_px: int = 0
+## Espacio libre sobre la cabeza en el fotograma de reposo.
+@export_range(0, 128, 1) var margen_superior_sprite_px: int = 0
 ## Hacia dónde mira el sprite sin voltear (las animaciones "side" del jugador miran a la derecha)
 @export var sprite_mira_a_la_derecha: bool = true
 
@@ -119,6 +122,12 @@ func inicializar_stats() -> void:
 	aturdimiento = 0
 	aturdido = false
 	inmunidad_aturdimiento = 0
+
+## Punto de extensión para patrones de jefe; los enemigos comunes siguen eligiendo al azar.
+func elegir_accion_ia(azar: RandomNumberGenerator) -> BattlerAction:
+	if acciones.is_empty():
+		return null
+	return acciones[azar.randi_range(0, acciones.size() - 1)]
 
 func _ready() -> void:
 	if visual == null:
@@ -372,7 +381,7 @@ func _ajustar_sprite_al_suelo() -> void:
 	sprite.centered = true
 	_pos_visual = Vector3(_pos_visual.x, alto * 0.5 - margen_inferior_sprite_px * sprite.pixel_size, _pos_visual.z)
 	visual.position = _pos_visual
-	altura = alto - margen_inferior_sprite_px * sprite.pixel_size
+	altura = alto - (margen_inferior_sprite_px + margen_superior_sprite_px) * sprite.pixel_size
 
 func _sprites() -> Array[SpriteBase3D]:
 	var lista: Array[SpriteBase3D] = []

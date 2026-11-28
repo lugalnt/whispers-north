@@ -7,6 +7,7 @@ extends Node
 signal inventario_modificado()
 signal stats_modificadas()
 signal exp_ganada(cantidad: int)
+signal habilidad_aprendida(nombre: String)
 signal nivel_subido(nuevo_nivel: int)
 
 const PlayerBattlerScene = preload("res://scenes/combat/battlers/PlayerBattler.tscn")
@@ -87,7 +88,10 @@ func marcar_progreso(id: StringName, valor: Variant = true) -> void:
 	if id == &"":
 		push_warning("GameState: id de progreso vacío")
 		return
+	var aprendio_vision := id == &"habilidad.vision" and bool(valor) and not tiene_progreso(id)
 	progreso[id] = valor
+	if aprendio_vision:
+		habilidad_aprendida.emit("Visión mágica")
 	progreso_cambiado.emit(id, valor)
 
 ## Devuelve true si la bandera existe y es verdadera.
@@ -106,12 +110,31 @@ func reclamar_unico(id: StringName) -> bool:
 	marcar_progreso(id, true)
 	return true
 
+var despertar_tras_derrota := false
+
+func es_zona_de_aventura(ruta: String) -> bool:
+	return ruta in [ESCENA_CASA, ESCENA_VECINDAD, ESCENA_PUEBLO, ESCENA_CUEVA, ESCENA_BOSQUE, ESCENA_PRUEBA_ARBOL]
+
+func regresar_tras_derrota(origen: Node) -> void:
+	if not is_instance_valid(origen) or get_tree().current_scene != origen:
+		return
+	preparar_transicion("Llegada_Cama", Vector3.ZERO, "Camera1")
+	despertar_tras_derrota = true
+	var error := get_tree().change_scene_to_file(ESCENA_CASA)
+	if error != OK:
+		despertar_tras_derrota = false
+		consumir_posicion_spawn(null)
+		consumir_camara_spawn()
+		push_error("No se pudo regresar a casa: " + error_string(error))
+	curar_hp(stats.max_hp)
+
 ## Reinicia todo el estado de partida para comenzar una Nueva partida coherente.
 ## No toca nombre/título del jugador ni configuración de audio/vídeo.
 func nueva_partida() -> void:
 	var coordinador: Node = get_node_or_null("/root/CoordinadorEncuentros")
 	if coordinador != null and coordinador.has_method("cancelar"):
 		coordinador.cancelar(null, "nueva_partida")
+	despertar_tras_derrota = false
 	nivel = 1
 	exp_actual = 0
 	exp_para_siguiente_nivel = EXP_INICIAL_SIGUIENTE_NIVEL
@@ -310,9 +333,11 @@ func usar_item(item_id: String) -> bool:
 	return true
 
 ## Desbloquea una nueva acción de combate para el jugador
-func desbloquear_accion(id_accion: String) -> void:
+func desbloquear_accion(id_accion: String, nombre_visible: String = "") -> void:
 	if id_accion not in acciones_desbloqueadas:
 		acciones_desbloqueadas.append(id_accion)
+		var nombre := nombre_visible if not nombre_visible.is_empty() else id_accion.capitalize()
+		habilidad_aprendida.emit(nombre)
 		print("[GameState] ¡Acción de combate desbloqueada: %s!" % id_accion)
 
 ## Comprueba si el jugador tiene una acción de combate desbloqueada

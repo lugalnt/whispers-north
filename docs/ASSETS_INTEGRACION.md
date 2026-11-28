@@ -54,7 +54,7 @@ Las rutas de esta tabla son relativas a `res://`. Los README de cada paquete con
 | Superficies | `cave_rock`: paredes/techo de cueva; `fractured_rock`: reborde de cueva y rocas de pueblo/bosque; `ruin_masonry`: seis conjuntos decorativos de pilares del bosque; `cream_plaster`: paredes de la casa; `woven_wool`: manta y alfombra; `packed_snow`/`frozen_ice`: detalles de entrada y charco en cueva; `nordic_water`: material de piscina de la fuente. |
 | VFX | `scripts/vfx/nordic_vfx.gd`: impacto al recibir daño efectivo en Battler; polvo por desplazamiento real sobre suelo del jugador; destello tras recoger una cantidad aceptada; salpicadura periódica con la fuente animada. Escala y fundido, con liberación automática en 0.18–0.38 s. |
 
-Los materiales usan filtro Nearest y escalas adaptadas. Las superficies nuevas no añaden mecánicas de hielo/agua. Los detalles de ruinas y cueva son decoración sin colisión y no completan sus fases de diseño. La fuente conserva la malla y el atlas anterior de su chorro; solo la piscina cambia de textura.
+Los materiales usan filtro Nearest y escalas adaptadas. Las superficies nuevas no añaden mecánicas de hielo/agua. Los detalles de ruinas y cueva son decoración sin colisión y no completan sus fases de diseño. La fuente ahora usa el modelo nórdico original y chorros geométricos descritos en la revisión del 27/11/2026 al final del documento.
 
 ## Correcciones de presentación — 14 de noviembre de 2026
 
@@ -99,7 +99,7 @@ Los materiales usan filtro Nearest y escalas adaptadas. Las superficies nuevas n
 - `assets_nordic_test.gd`: carga/render de escenas y recursos, 0 fallos; inspeccionada la casa con la nueva paleta.
 - `presentation_test.gd`: opciones dentro del panel, estadísticas dentro del marco, vegetación registrada para apoyo, veinte muestras de encuadre en cinco zonas y vida útil de cuatro VFX, 0 fallos. Capturas revisadas de opciones, pausa y World en formato ancho y ventana 900 × 700. Son muestras automatizadas, no una revisión manual de cada punto del mapa ni garantía contra toda oclusión por edificios.
 - Regresiones ejecutadas: recorrido_fase1, casa_fase2, inventario_fase25, grupo_jarrito y encuentros; consultar el registro de avance para resultados finales.
-- Pendientes visuales observados: atlas de caminos aún con bordes verdes, árboles frondosos antiguos y malla de chorro de fuente con forma de cúpula. Se conservan hasta contar con sustitutos adecuados; no confundirlos con texturas nuevas sin integrar.
+- Pendientes visuales observados en esa revisión: atlas de caminos con bordes verdes y árboles frondosos antiguos. La antigua malla de chorro con forma de cúpula fue sustituida por chorros separados en la revisión de fuente del 27/11/2026.
 - El bosque conserva geometría de prototipo. La importación mantiene avisos previos de UID duplicado de Erland/plantilla.
 
 ## Mantenimiento al generar nuevos assets
@@ -356,3 +356,71 @@ Ajustada la postura del rig 2D para acercarla a la anterior: torso y hombreras m
 ### Uniones de brazos — 26/11/2026
 
 Hombros acercados al torso, pivotes de antebrazo recolocados dentro del codo y mayor solapamiento entre piezas. Añadidas juntas octogonales oscuras bajo hombros/codos para cubrir la unión al girar. Se regeneraron los 48 cuadros conservando postura compacta, tiempos y movimiento mecánico. Reposo y atlas completo revisados visualmente; la separación sigue siendo intencional únicamente en el derrumbe.
+
+## Ataques extra del Coloso — 26/11/2026
+
+Añadidos attack_punch, attack_stomp y attack_rune al sprite articulado: puñetazo con torsión, pisotón con apoyo alternado y descarga de glifos del pecho. Ocho cuadros 192×192 por clip; total vigente 72 cuadros en atlas 1536×1728. Se conservan articulaciones conectadas, postura compacta y tiempos no uniformes. El clip attack existente no cambia. Recursos SpriteFrames/JSON y vista ColosoPreview actualizados.
+
+Duración/contacto: punch 1.02/0.54 s; stomp 1.08/0.70 s; rune 1.16/0.72 s. Son animaciones disponibles para integración, aún sin nuevas acciones de daño, VFX de impacto externos ni elección por IA. Modelo 3D sin clips adicionales. Fuentes y generador reutilizan las piezas ya aprobadas; no hay nuevo diseño del personaje. README del paquete detalla los eventos sugeridos.
+
+Validado en Godot 4.7.2 Compatibility: 72 cuadros, nueve secuencias y eventos sugeridos a 0.54/0.70/0.72 s. Las 72 celdas mantienen márgenes transparentes sin recortes. Contact sheet de nuevos ataques revisado visualmente. No se verificó daño de los tres ataques porque su lógica aún no está implementada.
+
+## Golpe universal de arma — 27/11/2026
+
+Paquete nuevo `assets/sprites/vfx/weapon_hit_v1`: atlas transparente 512×256, 32 cuadros de 64×64, ocho colores y contorno oscuro. Cuatro clips sin bucle: slash, slash_diagonal, thrust e impact. Cada clip dura 0.32 s, contiene siete cuadros visibles y uno vacío; contacto sugerido a 0.07 s (cuadro 2). Sin espada ni personaje dibujado para reutilizar en armas distintas.
+
+Incluye SpriteFrames, JSON de tiempos/regiones, prefab `scenes/vfx/WeaponHit.tscn` y componente `scripts/vfx/weapon_hit_vfx.gd`, con tamaño, velocidad, tinte, espejo, giro y cuadro inicial. Orientación hacia cámara y eliminación automática al finalizar. No genera daño ni colisiones. `scenes/world/Tests/WeaponHitPreview.tscn` permite ver las cuatro secuencias en bucle (F6).
+
+Integrado en `accion_arma.gd`: ligera alterna corte horizontal/diagonal, colosal usa diagonal grande y más lento, distancia emite destello al llegar el proyectil. Empieza en el cuadro de contacto al aplicar daño para no añadir retrasos al QTE. Estocada disponible para otras acciones; ataques que no usen accion_arma.gd deben invocar el componente. No se alteran estadísticas ni cálculos de daño.
+
+Fuente creada con image_gen integrado; prompt y original conservados en el paquete. Exportación técnica reproducible en `tools/build_weapon_hit_assets.gd`. `tests/weapon_hit_assets_test.gd` pasa en Godot 4.7.2 Compatibility: regiones, 32 cuadros, transparencia final, márgenes, tiempos, propiedades, orientación a cámara, carga de acción y autolimpieza. Captura revisada en `tests/weapon_hit_preview.png`. No se jugó una partida completa; la importación general también detectó un WAV preexistente incompatible (`drip_loop1.wav`), ajeno al paquete.
+
+## Finn: animación de ataque equipado — 27/11/2026
+
+Nuevo paquete `assets/sprites/player/weapon_attack_v1`: ocho cuadros nativos 32×32 en PNG RGBA 256×32, SpriteFrames y JSON. Generado con image_gen a partir del personaje original y normalizado con su paleta. Entrada/salida reutilizan sus píxeles de walk_side; piernas, torso, pelo y brazo cambian de pose durante preparación, golpe y recuperación. Pies en la misma línea, sin desplazar una imagen rígida. Fuente y prompt conservados; exportador `tools/build_finn_weapon_attack.gd`.
+
+Clips sin bucle: weapon_swing (8 cuadros, 0.80 s), weapon_prepare (0–3, 0.42 s) y weapon_release (4–7, 0.38 s). Contacto en cuadro 4. Preparación adaptada a duración del QTE; descarga al resolverlo y al emitir daño/VFX. Recuperación colosal más lenta (0.475 s); no corta la secuencia antes de terminar. Los sprites no contienen arma, permitiendo usar el objeto equipado.
+
+Integrado en player_battler.gd y accion_arma.gd para armas cuerpo a cuerpo. SpriteFrames privados conservan caminar y puñetazo. `scripts/combat/finn_held_weapon.gd` sigue el punto de la mano y su orientación por cuadro, también mirando a la izquierda. Agarre calibrado para espada corta, hacha y mandoble; nuevos campos visuales de InventoryItem permiten ajustar otras armas. Sin cambio de estadísticas o fórmulas de daño. Ataques a distancia y del mapa mantienen su comportamiento anterior.
+
+Vista animada: `scenes/world/Tests/FinnWeaponPreview.tscn` (F6), tres armas con VFX. Captura revisada en tests/finn_weapon_preview.png y hoja en tests/finn_weapon_sheet.png. `tests/finn_weapon_attack_test.gd` pasa en Godot 4.7.2 Compatibility: cuadros, apoyo, tiempos, preparación sostenida, descarga, clips previos y agarre espejado. `tests/familias_armas_test.gd` finaliza con 0 fallos: QTE acertado/fallado, daño, doble corte, objetivo único, muerte en primer impacto y vuelta a base. No se realizó una partida manual completa.
+
+## Finn: bloqueo y salto — 27/11/2026
+
+Paquete `assets/sprites/player/defense_v1`: atlas RGBA 256×64, 16 cuadros de 32×32; block en primera fila y jump en segunda. Ocho poses por animación, sin bucle, con tiempos de 0.52 s y 0.62 s respectivamente. Paleta original y alfa binario; la primera/última pose de cada clip usa los píxeles originales de walk_side. Fuentes image_gen y prompts conservados; normalización reproducible en `tools/build_finn_defense.gd`.
+
+Bloqueo: brazos en guardia, flexión de rodillas, absorción del impacto y recuperación sin levantar los pies. `animar_bloqueo()` comienza en cuadro 2 al contacto y dura 0.42 s; pasando false incluye la preparación. Activado desde CombatArena.aplicar_impacto al bloquear o realizar bloqueo perfecto, siempre que Finn siga vivo. No cambia daño, ventanas de QTE ni invulnerabilidad.
+
+Salto: preparación, impulso, piernas recogidas, ápice, extensión y aterrizaje. PlayerBattler.animar_esquive usa los nuevos cuadros con ascenso real de 1.3 unidades; impulso a 0.08 s, ápice a 0.25 s, descenso a 0.35 s y aterrizaje a 0.47 s, recuperando postura a 0.62 s. Sustituye el salto con pose rígida y squash/stretch anterior solo para Finn. Una interrupción por otra animación, reposo o derrota cancela la elevación y evita que una recuperación atrasada sobrescriba la nueva pose.
+
+Clips incorporados en copia privada de SpriteFrames, conservando caminar, puñetazo y arma. Integrados en defensas de combate; no se añade un botón de salto ni se cambia exploración. Prefab de demostración `scenes/world/Tests/FinnDefensePreview.tscn` (F6). Captura revisada `tests/finn_defense_preview.png`; hoja ampliada `tests/finn_defense_sheet.png`.
+
+Validación específica en Godot 4.7.2 Compatibility: `tests/finn_defense_test.gd` pasa con 16 regiones, alfa, tiempos, apoyo de pies, elevación, aterrizaje, cancelación por ataque, defensa normal/perfecta y conservación de recursos del mapa. `tests/jarrito_combat_test.gd` termina con 0 fallos; `tests/coloso_combate_test.gd` completa 113 comprobaciones con 0 fallos, incluyendo los cuatro ataques y sus defensas. No se realizó una partida manual completa.
+
+## Fuente nórdica del pueblo — 27/11/2026
+
+Nuevo modelo original en `assets/models/nordic_fountain/NordicFountain.tscn` y `.glb`: dos pilas de piedra de doce lados, pedestal, escalón, bordes y boquillas de bronce. Geometría creada con Godot y texturas existentes ruin_masonry/nordic_water; generador reproducible `tools/build_nordic_fountain.gd`. No requiere nuevas imágenes generadas. Diámetro exterior 7.8 unidades y altura aproximada 3.4 con el agua.
+
+Agua tridimensional: ocho chorros separados en dos niveles, 24 gotas en movimiento, 16 ondas en las zonas de caída y corriente UV en las piscinas. Clip nativo flow de 1.6 s en bucle. Materiales locales a instancia y filtro Nearest; agua estilizada opaca sin simulación física. El GLB incluye geometría y animación de transformaciones; repetir flow en el programa destino y recrear allí la corriente UV si se necesita.
+
+Integrado sustituyendo el contenido visual de `scenes/world/Entities/Fountain.tscn`. El pueblo mantiene ubicación, velocidad 0.6, colisión de radio 4 y emisor ambiental existente. El controlador conserva pausa/reanudación y velocidad; se retira la salpicadura flotante antigua, reemplazada por ondas y gotas en los puntos de caída. Los recursos de la fuente provisional se conservan sin referencias en el nuevo prefab.
+
+Vista F6: `scenes/world/Tests/NordicFountainPreview.tscn`. Captura revisada: `tests/nordic_fountain_preview.png`. `tests/nordic_fountain_test.gd` pasa en Godot 4.7.2 Compatibility: TSCN/GLB cargables, conteos de elementos, pistas, movimiento, pausa/velocidad, materiales independientes, colisión mediante raycast y ubicación en World_Town. Al cerrar, OpenGL informó dos texturas no liberadas; no fallaron las comprobaciones funcionales. No se realizó un recorrido manual completo del pueblo.
+
+## Cinemática de llegada al pueblo — 27/11/2026
+
+Integrada `scenes/cinematics/TownArrival.tscn` desde world_town.gd: primera aproximación a la fuente, plano del agua, apertura de plaza, Finn caminando hacia Erland, consejo con avance manual, sonido grave, mirada a la cueva y retorno al juego. Duración automática 16.4 s más lectura. Reutiliza los sprites de Finn/Erland, fuente nórdica, marco de diálogo y sonidos existentes; sin nuevos assets raster.
+
+Vista directa F6: `scenes/world/Tests/TownArrivalPreview.tscn`. Bandera de sesión `cinematica.llegada_pueblo`: se marca al terminar/saltar y se limpia con Nueva partida. Saltar mediante ui_cancel/pause, avanzar mediante interact/ui_accept; pistas según dispositivo. Actores temporales, bloqueo por CoordinadorEncuentros y restauración de cámara/controles sin mover al jugador real. No modifica inventario ni misiones.
+
+Documentación y tiempos en `docs/CINEMATICA_PUEBLO.md`. Se corrigió el recorte de orientaciones de Erland para admitir imágenes comprimidas. Prueba `tests/town_arrival_test.gd`: recorrido completo, diálogo, cámara, restauración, progreso, nueve puntos de salto, actividad ocupada, cancelación por retirada y activación por proximidad. Capturas revisadas de conversación y cueva en tests/town_arrival_dialogue.png y tests/town_arrival_cave.png.
+
+### Corrección de cámara y oclusión de la cinemática
+
+Bajado el plano de conversación para reducir la vista desde arriba. La copa del bosque distante que tapaba a Erland se oculta durante la cinemática y recupera su visibilidad al completar, saltar o cancelar. No se mueve el árbol ni su colisión. Verificado con capturas de diálogo/plaza y prueba de restauración de visibilidad integrada en town_arrival_test.gd.
+
+## Cueva y Coloso · 27 de noviembre de 2026
+
+En la cueva, el sello del pasaje y los tramos contiguos usan el mismo material de roca. La textura se proyecta en coordenadas del mundo para que la veta atraviese las uniones. Al revelar el pasaje, desaparecen el sello y su colisión.
+
+En la arena, el Coloso usa el atlas de 72 cuadros regenerado con postura erguida. La escala de combate y los márgenes transparentes se ajustaron al dibujo. [Ficha del Coloso](../assets/creatures/Coloso/README.md)

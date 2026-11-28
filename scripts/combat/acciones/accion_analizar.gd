@@ -1,7 +1,7 @@
 extends BattlerAction
 func _init() -> void:
 	nombre = "Analizar"
-	descripcion = "Visión mágica: revela resistencia al stun y consejos del enemigo. Consume un turno; cancelar no lo consume."
+	descripcion = "Visión mágica: revela resistencia al stun y consejos del enemigo. El siguiente golpe de Finn contra esa criatura gana 30 puntos porcentuales de crítico. Consume un turno."
 	objetivo = Objetivo.ENEMIGO
 func ejecutar(_origen: Battler, objetivos: Array[Battler], arena: Node) -> void:
 	if objetivos.is_empty() or not objetivos[0].esta_vivo(): return
@@ -17,6 +17,8 @@ func ejecutar(_origen: Battler, objetivos: Array[Battler], arena: Node) -> void:
 	var informe: String = "%s · Stun: %d\n%s" % [b.nombre,b.umbral_aturdimiento,b.pista_analisis]
 	gs.marcar_progreso(StringName("vision.enemigo."+str(b.id_analisis)))
 	gs.marcar_progreso(StringName("informe.enemigo."+str(b.id_analisis)),informe)
+	b.debilidad_analizada = true
+	informe += "\nTu próximo golpe contra esta criatura tiene +30 puntos de crítico."
 	b.destello(Color(0.5,0.9,1))
 	await arena.mostrar_mensaje(informe,4.0)
 	pulso.queue_free()

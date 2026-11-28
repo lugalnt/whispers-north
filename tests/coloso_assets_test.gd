@@ -26,10 +26,19 @@ func run():
 		assert(model.get_node("Escombro0").scale.x < 0.01)
 		model.free()
 	var frames: SpriteFrames = scene.get_node("Sprite").sprite_frames
-	for anim in ["idle","walk","charge","attack","hurt","defeat"]:
+	for anim in ["idle","walk","charge","attack","hurt","defeat","attack_punch","attack_stomp","attack_rune"]:
 		assert(frames.get_frame_count(anim)==8)
 		assert(frames.get_animation_loop(anim)==(anim in ["idle","walk"]))
 		for i in 8: assert(frames.get_frame_texture(anim,i).get_size()==Vector2(192,192))
+	for clip in ["attack_punch","attack_stomp","attack_rune"]:
+		var impact_frame: int = 4 if clip=="attack_punch" else 5
+		var expected: float = {"attack_punch":0.54,"attack_stomp":0.70,"attack_rune":0.72}[clip]
+		var t := 0.0
+		for f in impact_frame: t += frames.get_frame_duration(clip,f)/frames.get_animation_speed(clip)
+		assert(is_equal_approx(t,expected))
+		var initial: AtlasTexture = frames.get_frame_texture(clip,0)
+		var impact: AtlasTexture = frames.get_frame_texture(clip,impact_frame)
+		assert(initial.region != impact.region)
 	var boss = load("res://scenes/combat/battlers/BossRuinasBattler.tscn").instantiate()
 	root.add_child(boss)
 	assert(boss.anim_caminar == &"walk")
@@ -41,5 +50,5 @@ func run():
 	if DisplayServer.get_name()!="headless":
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("res://tests/coloso_preview.png")
-	print("COLOSO_OK: GLB/TSCN, siete clips, derrota/reset, 48 cuadros articulados 192x192")
+	print("COLOSO_OK: GLB/TSCN, siete clips, derrota/reset, 72 cuadros articulados 192x192")
 	quit()

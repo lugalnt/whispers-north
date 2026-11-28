@@ -4,11 +4,12 @@
 
 [ext_resource type="PackedScene" path="res://scenes/world/Entities/JarritoKamikaze.tscn" id="variante_jarro"]
 [ext_resource type="Script" path="res://scripts/world/ambiente_sonoro.gd" id="ambiente_sonoro"]
+[ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/2.-fuera casa campo bosque/fs/836548__george_papargyris__leaves-rustling.wav" id="hojas_sendero"]
 [ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/5.-bosque ruinas/fs/377002__atks__forest-birds-crow-wind.wav" id="amb_sonido_0"]
 [ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/5.-bosque ruinas/fs/353501__inspectorj__ambience-wind-chimes-a.wav" id="amb_sonido_1"]
 
 [ext_resource type="Script" path="res://scripts/world/musica_zona.gd" id="musica_zona_script"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/MusicaMenu.mp3" id="musica_zona_stream"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/peritune/frozen_fjord.ogg" id="musica_zona_stream"]
 
 [ext_resource type="PackedScene" path="res://scenes/world/Entities/AmbientSprites.tscn" id="ambiente_vivo"]
 
@@ -54,11 +55,12 @@
 [ext_resource type="PackedScene" path="res://scenes/world/Entities/Jarrito.tscn" id="scene_jarrito"]
 [ext_resource type="Script" path="res://scripts/dialogue/interaccion_dialogo.gd" id="script_dialogo"]
 [ext_resource type="Script" path="res://scripts/combat/encuentro_combate.gd" id="script_encuentro"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/peritune/ancient_gust.ogg" id="musica_coloso"]
 [ext_resource type="PackedScene" path="res://scenes/combat/battlers/BossRuinasBattler.tscn" id="scene_boss_battler"]
 
 [ext_resource type="Resource" path="res://data/items/cristal_bosque.tres" id="item_cristal"]
 [ext_resource type="Resource" path="res://data/items/hacha_lenador.tres" id="item_hacha"]
-[ext_resource type="Resource" path="res://data/items/espada_corta.tres" id="item_espada"]
+[ext_resource type="Resource" path="res://data/items/monedas_laton.tres" id="item_monedas"]
 [ext_resource type="Resource" path="res://data/items/bayas_bosque.tres" id="item_bayas"]
 [ext_resource type="Resource" path="res://data/items/pan_centeno.tres" id="item_pan"]
 [ext_resource type="Resource" path="res://data/item_pools/pool_mundo_general.tres" id="pool_general"]
@@ -961,8 +963,8 @@ soltar_como_pickup_3d = false
 [node name="Cofre_RuinasNO" parent="CofresRuinas" instance=ExtResource("scene_chest")]
 position = Vector3(12.0, 0.04, 10.0)
 contiene_rata = false
-item_recompensa = ExtResource("item_espada")
-cantidad_item = 1
+item_recompensa = ExtResource("item_monedas")
+cantidad_item = 6
 pool_items = ExtResource("pool_general")
 soltar_como_pickup_3d = false
 
@@ -1060,6 +1062,7 @@ radio_interaccion = 3.2
 script = ExtResource("script_encuentro")
 permitir_huida = false
 enemigos = Array[PackedScene]([ExtResource("scene_boss_battler")])
+musica_combate = ExtResource("musica_coloso")
 exp_recompensa = 100
 texto_recompensas = "¡Victoria ancestral!\n\n+100 EXP\nHas liberado el Santuario del Norte."
 texto_inicio_combate = "¡El Coloso de las Ruinas despierta!"
@@ -1351,10 +1354,18 @@ altura = 4.0
 semilla = 706
 velocidad = 0.75
 
+[node name="HojasSendero" type="Node3D" parent="."]
+position = Vector3(39, 0, 48)
+script = ExtResource("ambiente_sonoro")
+sonido = ExtResource("hojas_sendero")
+volumen_db = -9.0
+radio_local = 38.0
+intervalo = Vector2(9, 22)
+
 [node name="MusicaZona" type="AudioStreamPlayer" parent="."]
 script = ExtResource("musica_zona_script")
 stream = ExtResource("musica_zona_stream")
-volume_db = -24.0
+volume_db = -29.0
 bus = &"MusicWorld"
 
 [node name="BosqueProfundo" type="Node3D" parent="."]

@@ -161,6 +161,9 @@ func iniciar_combate(jugador: CharacterBody3D = null, nodo_a_ocultar: Node = nul
 			if auto_eliminar_padre_en_victoria:
 				get_parent().queue_free()
 		CombatArena.ResultadoCombate.DERROTA:
+			var gs = get_node("/root/GameState")
+			if gs.es_zona_de_aventura(sesion.mundo.scene_file_path):
+				gs.regresar_tras_derrota.call_deferred(sesion.mundo)
 			derrota.emit()
 		CombatArena.ResultadoCombate.HUIDA:
 			huida.emit()
@@ -194,10 +197,7 @@ func _ejecutar_encuentro(sesion: Sesion, nodo_a_ocultar: Node) -> void:
 	if entorno == "auto":
 		entorno = str(sesion.mundo.get_meta("entorno_combate", "bosque"))
 	preload("res://scripts/combat/entorno_arena.gd").aplicar(arena, entorno, escenario_personalizado)
-	var jingle: AudioStream = jingle_inicio if jingle_inicio else arena.jingle_inicio
-	if jingle != null:
-		sesion.recursos.append(_reproducir_audio(jingle))
-		arena._jingle_reproducido = true
+	arena.reproducir_inicio(jingle_inicio)
 
 	var canvas: CanvasLayer = CanvasLayer.new()
 	canvas.layer = 105
@@ -225,7 +225,7 @@ func _ejecutar_encuentro(sesion: Sesion, nodo_a_ocultar: Node) -> void:
 	if sprite != null:
 		sprite.hide()
 	arena.aplicar_configuracion_encuentro(musica_combate, textura_fondo, texto_recompensas,
-		exp_recompensa, jingle, texto_inicio_combate, texto_victoria, texto_derrota,
+		exp_recompensa, jingle_inicio, texto_inicio_combate, texto_victoria, texto_derrota,
 		texto_huida, texto_titulo_recompensas)
 	arena.permitir_huida = permitir_huida
 	arena.tutorial_inicial = tutorial_inicial
@@ -297,11 +297,6 @@ func _obtener_jugador() -> CharacterBody3D:
 	if jugador is CharacterBody3D:
 		return jugador as CharacterBody3D
 	return null
-
-## Reproduce un SFX o jingle de forma global e independiente
-func _reproducir_audio(stream: AudioStream) -> AudioStreamPlayer:
-	if not is_inside_tree(): return null
-	return get_node("/root/DirectorAudio").reproducir(stream,3)
 
 func _obtener_game_state():
 	# Autoload GameState (acceso por nodo para compatibilidad con scripts headless)
