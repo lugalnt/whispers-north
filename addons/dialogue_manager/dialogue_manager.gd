@@ -1393,10 +1393,11 @@ func _resolve(tokens: Array, extra_game_states: Array) -> Variant:
 								found = true
 								break
 
-				show_error_for_missing_state_value(DMConstants.translate(&"runtime.method_not_found").format({
-					method = args[0] if function_name in ["call", "call_deferred"] else function_name,
-					states = _get_state_shortcut_names(extra_game_states)
-				}), extra_game_states, not found)
+				if not found:
+					show_error_for_missing_state_value(DMConstants.translate(&"runtime.method_not_found").format({
+						method = args[0] if function_name in ["call", "call_deferred"] else function_name,
+						states = _get_state_shortcut_names(extra_game_states)
+					}), extra_game_states, true)
 
 		elif token.type == DMConstants.TOKEN_DICTIONARY_REFERENCE:
 			var value: Variant
@@ -1686,11 +1687,12 @@ func _resolve(tokens: Array, extra_game_states: Array) -> Variant:
 					value = _apply_operation(token.value, lhs.value.get(lhs.key, null), tokens[i + 1].value)
 					lhs.value[lhs.key] = value
 				&"array":
-					show_error_for_missing_state_value(
-						DMConstants.translate(&"runtime.array_index_out_of_bounds").format({ index = lhs.key, array = lhs.value }),
-						extra_game_states,
-						lhs.key >= lhs.value.size()
-					)
+					if lhs.key >= lhs.value.size():
+						show_error_for_missing_state_value(
+							DMConstants.translate(&"runtime.array_index_out_of_bounds").format({ index = lhs.key, array = lhs.value }),
+							extra_game_states,
+							true
+						)
 					value = _apply_operation(token.value, lhs.value[lhs.key], tokens[i + 1].value)
 					lhs.value[lhs.key] = value
 				_:

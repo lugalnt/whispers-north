@@ -223,13 +223,22 @@ static func translate(string: String) -> String:
 		var translation_path: String = "%s/l10n/%s.po" % [base_path, locale]
 		var fallback_translation_path: String = "%s/l10n/%s.po" % [base_path, locale.substr(0, 2)]
 		var en_translation_path: String = "%s/l10n/en.po" % base_path
-		_current_translation = load(translation_path if FileAccess.file_exists(translation_path) else (fallback_translation_path if FileAccess.file_exists(fallback_translation_path) else en_translation_path))
+		var chosen_path: String = ""
+		if ResourceLoader.exists(translation_path):
+			chosen_path = translation_path
+		elif ResourceLoader.exists(fallback_translation_path):
+			chosen_path = fallback_translation_path
+		elif ResourceLoader.exists(en_translation_path):
+			chosen_path = en_translation_path
+		_current_translation = load(chosen_path) as Translation if not chosen_path.is_empty() else null
 		_current_locale = locale
-		_en_translation = load(en_translation_path)
-	var message: StringName = _current_translation.get_message(string)
-	if not message.is_empty():
-		return message
-	elif not _en_translation.get_message(string).is_empty():
-		return _en_translation.get_message(string)
-	else:
-		return string
+		_en_translation = load(en_translation_path) as Translation if ResourceLoader.exists(en_translation_path) else null
+	if _current_translation != null:
+		var message: StringName = _current_translation.get_message(string)
+		if not message.is_empty():
+			return message
+	if _en_translation != null:
+		var en_message: StringName = _en_translation.get_message(string)
+		if not en_message.is_empty():
+			return en_message
+	return string

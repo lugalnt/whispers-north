@@ -2,7 +2,7 @@ extends "res://scripts/world/zona_mundo.gd"
 
 ## Escena de prueba en desuso para encuadre de cámara fija y capas de sprite de árbol.
 
-const TRACK_ENV: AudioStream = preload("res://assets/audio/music/peritune/glass_cradle.ogg")
+const TRACK_ENV: AudioStream = preload("res://assets/audio/music/Man_music.ogg")
 const SFX_EVENT: AudioStream = preload("res://assets/audio/sfx/snd_item.wav")
 
 @onready var _canopy_b: Sprite3D = get_node_or_null("ArbolTest/CapaFondo") as Sprite3D
