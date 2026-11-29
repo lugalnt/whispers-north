@@ -8,6 +8,7 @@ extends Area3D
 
 signal transicion_iniciada(escena_destino: String)
 
+@export var requisito_habilidad: StringName = &""
 @export var requisito_encargo: StringName = &""
 @export_multiline var mensaje_bloqueo: String = "Debería completar el encargo de papá antes de ir al pueblo."
 var _pensamiento: InteraccionDialogo
@@ -232,23 +233,9 @@ func _iniciar_transicion(jugador: Node3D) -> void:
 		gs.tiene_rata = _jugador_tiene_rata(jugador)
 		gs.usar_personaje_32 = jugador.name.begins_with("Player32")
 	
-	# 4. Cortina cinematográfica de salida (Fade out a negro)
-	var canvas := CanvasLayer.new()
-	canvas.name = "TransitionCanvas"
-	canvas.layer = 125
-	var rect := ColorRect.new()
-	rect.color = color_fundido
-	rect.modulate.a = 0.0
-	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
-	canvas.add_child(rect)
-	get_tree().root.add_child(canvas)
-	
-	var tw = create_tween()
-	tw.tween_property(rect, "modulate:a", 1.0, duracion_fundido).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	await tw.finished
-	
-	# 5. Cambiar a la escena de destino
-	var error: Error = get_tree().change_scene_to_file(destino_final)
+	var pantalla = preload("res://scenes/ui/PantallaCargaZona.tscn").instantiate()
+	add_child(pantalla)
+	var error: Error = await pantalla.cargar(destino_final, color_fundido, duracion_fundido)
 	if error != OK:
 		_transicionando = false
 		if is_instance_valid(jugador) and "is_interacting" in jugador:
@@ -258,15 +245,8 @@ func _iniciar_transicion(jugador: Node3D) -> void:
 		if gs:
 			gs.consumir_posicion_spawn(null)
 			gs.consumir_camara_spawn()
-		canvas.queue_free()
+		pantalla.queue_free()
 		push_error("WorldTransition: no se pudo cargar %s" % destino_final)
-		return
-	
-	# La cortina se desvanece suavemente una vez que la nueva escena cargue
-	var tw_out = canvas.create_tween()
-	tw_out.tween_interval(0.1)
-	tw_out.tween_property(rect, "modulate:a", 0.0, duracion_fundido).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw_out.tween_callback(canvas.queue_free)
 
 func _jugador_tiene_rata(jugador: Node3D) -> bool:
 	if jugador == null:
@@ -284,6 +264,9 @@ func _obtener_game_state():
 
 func puede_cruzar() -> bool:
 	var gs = _obtener_game_state()
-	return requisito_encargo == &"" or (gs != null and gs.tiene_progreso(requisito_encargo))
+	for requisito in [requisito_encargo, requisito_habilidad]:
+		if requisito != &"" and (gs == null or not gs.tiene_progreso(requisito)):
+			return false
+	return true
 
 

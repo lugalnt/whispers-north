@@ -3,6 +3,7 @@
 [ext_resource type="Sky" path="res://assets/sprites/environment/backgrounds/nordic_v1/cielo_invernal.tres" id="cielo_invernal"]
 
 [ext_resource type="PackedScene" path="res://scenes/world/Entities/JarritoKamikaze.tscn" id="variante_jarro"]
+[ext_resource type="PackedScene" path="res://scenes/world/Entities/JarritoEscupidor.tscn" id="anfora_lanzascuas"]
 [ext_resource type="Script" path="res://scripts/world/ambiente_sonoro.gd" id="ambiente_sonoro"]
 [ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/2.-fuera casa campo bosque/fs/836548__george_papargyris__leaves-rustling.wav" id="hojas_sendero"]
 [ext_resource type="AudioStream" path="res://assets/audio/sugAmbience/5.-bosque ruinas/fs/377002__atks__forest-birds-crow-wind.wav" id="amb_sonido_0"]
@@ -127,6 +128,7 @@ size = Vector3(3.2, 3.0, 9.0)
 
 [node name="WorldForestRuins" type="Node3D" unique_id=1464632974]
 metadata/entorno_combate = "ruinas"
+metadata/factor_vida_enemiga = 1.5
 script = ExtResource("1_6p8ob")
 marcador_inicial = "Llegada_DesdeCueva"
 camara_inicial = "Camera1"
@@ -934,7 +936,7 @@ position = Vector3(62.8, 0.04, 13.5)
 [node name="InteraccionDialogo" type="Area3D" parent="InscripcionesRuinas/Estela_RuinaGrande"]
 script = ExtResource("script_dialogo")
 nombre_hablante = "Crónica del Santuario"
-lineas_rapidas = Array[String](["«Ante este altar fue depositado el Mandoble de las Ruinas.»", "«Cuando el acero dejó su lecho, algo carmesí se agitó tras el umbral oriental.»"])
+lineas_rapidas = Array[String](["«Ante este altar fue depositado el Mandoble de las Ruinas.»", "«Cuando cayó la mano que empuñaba el acero, algo carmesí se agitó en las montañas.»"])
 texto_indicador = "[E] Leer inscripción"
 offset_indicador = Vector3(0, 2.1, 0)
 radio_interaccion = 2.3
@@ -987,18 +989,31 @@ distancia_perdida = 10.0
 
 [node name="Jarrito_RuinaOeste" parent="EncuentrosRuinas" instance=ExtResource("scene_jarrito")]
 position = Vector3(25.8, 0.04, 39.8)
+grupo_encuentro = &"guardianes_ruina_oeste"
+radio_deteccion = 4.0
+distancia_perdida = 9.0
+
+[node name="Lanzascuas_RuinaOeste" parent="EncuentrosRuinas" instance=ExtResource("anfora_lanzascuas")]
+position = Vector3(24.8, 0.04, 37.8)
+grupo_encuentro = &"guardianes_ruina_oeste"
 radio_deteccion = 4.0
 distancia_perdida = 9.0
 
 [node name="Jarrito_RuinasNO_1" parent="EncuentrosRuinas" instance=ExtResource("scene_jarrito")]
 position = Vector3(16.2, 0.04, 13.8)
-grupo_encuentro = &"duo_ruinas_no"
+grupo_encuentro = &"guardianes_ruinas_no"
 radio_deteccion = 4.5
 distancia_perdida = 10.0
 
 [node name="Jarrito_RuinasNO_2" parent="EncuentrosRuinas" instance=ExtResource("scene_jarrito")]
 position = Vector3(14.8, 0.04, 15.0)
-grupo_encuentro = &"duo_ruinas_no"
+grupo_encuentro = &"guardianes_ruinas_no"
+radio_deteccion = 4.5
+distancia_perdida = 10.0
+
+[node name="Lanzascuas_RuinasNO" parent="EncuentrosRuinas" instance=ExtResource("anfora_lanzascuas")]
+position = Vector3(16.8, 0.04, 11.5)
+grupo_encuentro = &"guardianes_ruinas_no"
 radio_deteccion = 4.5
 distancia_perdida = 10.0
 
@@ -1010,6 +1025,12 @@ distancia_perdida = 10.0
 
 [node name="Jarrito_RuinaGrande_2" parent="EncuentrosRuinas" instance=ExtResource("variante_jarro")]
 position = Vector3(61.0, 0.04, 20.2)
+grupo_encuentro = &"guardianes_ruina_grande"
+radio_deteccion = 4.5
+distancia_perdida = 10.0
+
+[node name="Lanzascuas_RuinaGrande" parent="EncuentrosRuinas" instance=ExtResource("anfora_lanzascuas")]
+position = Vector3(63.0, 0.04, 20.0)
 grupo_encuentro = &"guardianes_ruina_grande"
 radio_deteccion = 4.5
 distancia_perdida = 10.0
@@ -1064,7 +1085,7 @@ permitir_huida = false
 enemigos = Array[PackedScene]([ExtResource("scene_boss_battler")])
 musica_combate = ExtResource("musica_coloso")
 exp_recompensa = 100
-texto_recompensas = "¡Victoria ancestral!\n\n+100 EXP\nHas liberado el Santuario del Norte."
+texto_recompensas = "¡Victoria ancestral!\n\n+100 EXP\nLa coraza se abre. El Coloso aún respira."
 texto_inicio_combate = "¡El Coloso de las Ruinas despierta!"
 texto_victoria = "¡Derrotaste al Coloso de las Ruinas!"
 

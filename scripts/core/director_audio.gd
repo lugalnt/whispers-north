@@ -5,11 +5,31 @@ var efectos: Array[Dictionary] = []
 var ultimo: Dictionary = {}
 var pausados: Array[Dictionary] = []
 var en_combate := false
+var _sonido_nivel := AudioStreamPlayer.new()
+var _niveles_pendientes := 0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var coordinador = get_node("/root/CoordinadorEncuentros")
 	coordinador.encuentro_reservado.connect(_reservar)
 	coordinador.encuentro_liberado.connect(_liberar)
+	_sonido_nivel.name = "SonidoSubidaNivel"
+	_sonido_nivel.stream = preload("res://assets/audio/sfx/LeveLUp.wav")
+	_sonido_nivel.bus = &"SFX"
+	_sonido_nivel.volume_db = -4.0
+	add_child(_sonido_nivel)
+	_sonido_nivel.finished.connect(_reproducir_nivel_pendiente)
+	get_node("/root/GameState").nivel_subido.connect(_al_subir_nivel)
+
+func _al_subir_nivel(_nivel: int) -> void:
+	_niveles_pendientes += 1
+	if not _sonido_nivel.playing:
+		_reproducir_nivel_pendiente()
+
+func _reproducir_nivel_pendiente() -> void:
+	if _niveles_pendientes > 0:
+		_niveles_pendientes -= 1
+		_sonido_nivel.play()
+
 func permitir(clave: String, intervalo: float) -> bool:
 	var ahora := Time.get_ticks_msec()/1000.0
 	if ahora-float(ultimo.get(clave,-1000.0)) < intervalo: return false

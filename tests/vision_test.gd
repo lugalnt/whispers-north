@@ -17,6 +17,7 @@ func run() -> void:
 	var gs = root.get_node("GameState")
 	gs.nueva_partida()
 	check(InputMap.action_get_events("vision_magica").size() == 2,"Visión configurada con teclado y mando")
+	gs.marcar_progreso(&"encargo.ofrenda.entregado")
 	var cueva = load("res://scenes/world/World_Cave.tscn").instantiate()
 	root.add_child(cueva)
 	current_scene = cueva
@@ -25,7 +26,6 @@ func run() -> void:
 	var vision = p.get_children().filter(func(n): return n.get_script() == load("res://scripts/player/vision_exploracion.gd"))[0]
 	var entrada = cueva.get_node("RunaVisionEntrada")
 	var pista = cueva.get_node("PistaVisionChaleco")
-	gs.progreso.clear()
 	check(entrada.revelar().is_empty(),"Sin habilidad no descubre pistas")
 	p.global_position = Vector3(5,1,0)
 	var interactuar := InputEventAction.new()
@@ -43,7 +43,18 @@ func run() -> void:
 	check(not gs.tiene_progreso(&"habilidad.vision"),"Interactuar lejos no desbloquea visión")
 	p.global_position = Vector3(5,1,0)
 	vision._unhandled_input(interactuar)
-	check(gs.tiene_progreso(&"habilidad.vision"),"Interactuar con la runa desbloquea visión")
+	var eco: InteraccionDialogo = entrada.get_child(-1)
+	check(eco._en_dialogo and not gs.tiene_progreso(&"habilidad.vision"), "La piedra inicia la absorción")
+	for i in 100:
+		if not is_instance_valid(eco) or not eco._en_dialogo: break
+		for globo in cueva.get_children():
+			if globo is NordicDialogueBalloon:
+				var aceptar := InputEventAction.new()
+				aceptar.action = &"ui_accept"
+				aceptar.pressed = true
+				globo._unhandled_input(aceptar)
+		await process_frame
+	check(gs.tiene_progreso(&"habilidad.vision"),"La absorción completa desbloquea visión")
 	var e := InputEventAction.new()
 	e.action = &"vision_magica"
 	e.pressed = true

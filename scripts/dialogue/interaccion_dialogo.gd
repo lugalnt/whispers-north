@@ -307,7 +307,8 @@ func _obtener_recurso_dialogo() -> DialogueResource:
 		var texto_compilado: String = "~ start\n"
 		var prefix: String = (nombre_hablante + ": ") if not nombre_hablante.is_empty() else ""
 		for linea in lineas_rapidas:
-			texto_compilado += prefix + linea + "\n"
+			var turno := linea if linea.begins_with("Finn: ") else prefix + linea
+			texto_compilado += turno + "\n"
 		texto_compilado += "=> END\n"
 		
 		var dm = Engine.get_singleton("DialogueManager") if Engine.has_singleton("DialogueManager") else null

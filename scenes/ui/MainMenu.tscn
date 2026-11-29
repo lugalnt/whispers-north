@@ -271,6 +271,14 @@ offset_right = 355.0
 offset_bottom = 445.0
 scale = Vector2(0.8, 0.8)
 
+[node name="Continuar" type="Button" parent="Menu/ListaDeBotones"]
+texture_filter = 1
+theme = ExtResource("nordic_theme")
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Continuar"
+
 [node name="Inicio" type="Button" parent="Menu/ListaDeBotones" unique_id=1314068645]
 texture_filter = 1
 theme = ExtResource("nordic_theme")

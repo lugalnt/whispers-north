@@ -10,15 +10,15 @@ radius = 2.0
 script = ExtResource("1")
 [node name="Guardian" parent="." instance=ExtResource("2")]
 position = Vector3(0, 0, 2)
-radio_deteccion = 5.0
+radio_deteccion = 6.0
 distancia_perdida = 9.0
 velocidad = 1.8
 [node name="EncuentroCombate" parent="Guardian" index="2"]
 enemigos = Array[PackedScene]([ExtResource("5")])
 tutorial_inicial = true
-texto_inicio_combate = "Elige Atacar para enfrentarte al guardián."
-texto_victoria = "Ya puedes recoger los troncos."
-texto_recompensas = "El guardián ha caído. Recoge los troncos y vuelve con papá."
+texto_inicio_combate = "¡La jarra se abalanza sobre Finn!"
+texto_victoria = "La jarra retrocede y se pierde entre los árboles."
+texto_recompensas = "La jarra huye dando tumbos. Los troncos siguen en el claro."
 [node name="Troncos" parent="." instance=ExtResource("3")]
 position = Vector3(2.4, 0, 2)
 [node name="InteraccionDialogo" type="Area3D" parent="Troncos"]

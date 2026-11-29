@@ -17,11 +17,11 @@ func duelo(jugador: Battler, boss: Battler, accion: BattlerAction, defender: boo
 		turnos += 1
 		if vida_jefe <= 0: break
 		var ataque = boss.acciones[ciclo[(turnos - 1) % 4]]
-		var danio: int = BattlerAction.calcular_danio(boss, jugador, ataque.poder)
-		# Dos defensas normales de cada tres; nunca se asume bloqueo perfecto.
-		if defender and turnos % 3 != 1:
-			danio = 0 if ataque.esquivable else maxi(1, roundi(danio * 0.35))
-		vida -= danio
+		for impacto in (2 if ataque.doble_impacto else 1):
+			var danio: int = ataque.danio_del_impacto(boss, jugador, impacto)
+			if defender and turnos % 3 != 1:
+				danio = 0 if ataque.esquivable else maxi(1, roundi(danio * 0.35))
+			vida -= danio
 	return {"victoria": vida_jefe <= 0, "hp": vida, "turnos": turnos}
 
 func run() -> void:

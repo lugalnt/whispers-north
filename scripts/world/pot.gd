@@ -116,7 +116,7 @@ const RUTAS_FRAGMENTOS: Array[String] = [
 @export_range(0.0, 1.0, 0.05) var probabilidad_pool: float = 0.5
 
 @export_group("Sonidos")
-@export var sonido_avistamiento: AudioStream = preload("res://assets/audio/acciones_rpg/Audio/metalPot2.ogg")
+@export var sonido_avistamiento: AudioStream = preload("res://assets/audio/sfx/enemy_alert.tres")
 @export var sonido_empuje: AudioStream = preload("res://assets/audio/sfx/snd_doorclose.wav")
 @export var sonido_grito: AudioStream = preload("res://assets/audio/sfx/scream.mp3")
 @export var sonido_explosion: AudioStream = preload("res://assets/audio/sfx/snd_glassbreak.wav")

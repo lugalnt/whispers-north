@@ -38,6 +38,7 @@ func capturar(nombre: String) -> void:
 func _ejecutar() -> void:
 	gs = root.get_node("GameState")
 	gs.nueva_partida()
+	gs.marcar_progreso(&"habilidad.vision")
 
 	var item_mandoble := ItemDatabase.obtener_item("mandoble_ruinas")
 	comprobar(item_mandoble != null and item_mandoble.icono != null, "Mandoble de las Ruinas registrado en ItemDatabase con icono")
@@ -118,7 +119,19 @@ func _ejecutar() -> void:
 
 	# 5. Verificar encuentros y su visibilidad en cámara
 	var encuentros := escena.get_node_or_null("EncuentrosRuinas")
-	comprobar(encuentros != null and encuentros.get_child_count() == 6, "Seis Jarritos distribuidos en los 4 puntos de encuentro de las ruinas")
+	var formaciones := {
+		&"": ["Jarrito"],
+		&"guardianes_ruina_oeste": ["Jarrito", "JarritoEscupidor"],
+		&"guardianes_ruinas_no": ["Jarrito", "Jarrito", "JarritoEscupidor"],
+		&"guardianes_ruina_grande": ["Jarrito", "JarritoEscupidor", "JarritoKamikaze"],
+	}
+	comprobar(encuentros.get_child_count() == 9, "Nueve ánforas repartidas en cuatro encuentros")
+	for enemigo: Jarrito in encuentros.get_children():
+		var tipos: Array[String] = []
+		for miembro in enemigo._miembros_encuentro():
+			tipos.append(miembro.scene_file_path.get_file().get_basename())
+		tipos.sort()
+		comprobar(tipos == formaciones.get(enemigo.grupo_encuentro, []), "Formación al tocar " + enemigo.name)
 
 	# Capturas opcionales si se ejecuta con ventana gráfica
 	if DisplayServer.get_name() != "headless":

@@ -17,7 +17,6 @@ var camara: Camera3D
 var camara_anterior: Camera3D
 var escenario: Node3D
 var finn: AnimatedSprite3D
-var erland: Sprite3D
 var capa: CanvasLayer
 var negro: ColorRect
 var dialogo: PanelContainer
@@ -119,15 +118,12 @@ func _crear_actores() -> void:
 	escenario.add_child(finn)
 	finn.play(&"walk_side")
 	finn.pause()
-	erland = Sprite3D.new()
-	erland.set_script(preload("res://scripts/world/erland_visual.gd"))
-	erland.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
-	erland.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	escenario.add_child(erland)
-	erland.set_process(false)
-	erland.position.x = 1.1
-	erland.position.z = 5.0
-	erland._mostrar(3)
+	var muestra := preload("res://scenes/world/Entities/villager_worker.tscn").instantiate()
+	var vecino := muestra.get_node("Sprite2_5D") as AnimatedSprite3D
+	muestra.remove_child(vecino)
+	muestra.free()
+	vecino.position = Vector3(1.1, 1.0, 5)
+	escenario.add_child(vecino)
 	camara = Camera3D.new()
 	camara.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camara.far = 160
@@ -186,12 +182,12 @@ func _crear_ui() -> void:
 	var box := VBoxContainer.new()
 	dialogo.add_child(box)
 	var name_label := Label.new()
-	name_label.text = "Erland"
+	name_label.text = "Aldeano"
 	name_label.add_theme_color_override("font_color",Color("ebd6a6"))
 	name_label.add_theme_font_size_override("font_size",24)
 	box.add_child(name_label)
 	var text_label := Label.new()
-	text_label.text = "Un consejo, Finn: observa antes de dar el siguiente paso."
+	text_label.text = "¿Nuevo por aquí? Acércate a la fuente. Por allí te enteras de todo."
 	text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text_label.add_theme_font_size_override("font_size",22)
 	text_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -246,7 +242,6 @@ func _plano(nuevo: String) -> void:
 			sonido.play()
 			finn.play(&"walk_up_side")
 			finn.pause()
-			erland._mostrar(1)
 		"regreso": _encuadrar(Vector3(3,8,14),Vector3(0,1,3),11.5)
 	plano_cambiado.emit(plano)
 

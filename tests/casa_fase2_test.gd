@@ -63,11 +63,7 @@ func ejecutar() -> void:
 	var bajar: Node = casa.get_node("Transiciones/Puerta_Cuarto_Escalera")
 	check(jugador.is_on_floor(), "Aparición junto a cama sobre suelo")
 	await captura("cuarto")
-	var posicion := jugador.global_position
-	bajar._iniciar_transicion(jugador)
-	await cuadros()
-	check(jugador.global_position.distance_to(posicion) < 0.1, "No baja antes de leer el diario")
-	check(not jugador.is_interacting, "Intento bloqueado no congela jugador")
+	check(bajar.progreso_requerido == &"", "La escalera permite bajar sin leer el diario")
 	# Las líneas y los indicadores proceden del Input Map, sin crear acciones.
 	check(diario.lineas_rapidas[2].contains(casa._control(&"interact")), "Tutorial refleja control de interacción")
 	casa._usa_mando = true

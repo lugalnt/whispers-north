@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pantalla_carga_zona.gd" id="control"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/backgrounds/nordic_v1/snowy_mountain_panorama.png" id="paisaje"]
+
+[sub_resource type="StyleBoxFlat" id="carril"]
+bg_color = Color(0.18, 0.22, 0.24, 1)
+
+[sub_resource type="StyleBoxFlat" id="progreso"]
+bg_color = Color(0.85, 0.73, 0.46, 1)
+
+[node name="TransitionCanvas" type="CanvasLayer"]
+layer = 125
+process_mode = 3
+script = ExtResource("control")
+
+[node name="Fondo" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+modulate = Color(1, 1, 1, 0)
+
+[node name="Montanas" type="TextureRect" parent="Fondo"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture_filter = 1
+self_modulate = Color(0.24, 0.31, 0.38, 0.72)
+texture = ExtResource("paisaje")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Centro" type="CenterContainer" parent="Fondo"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Contenido" type="VBoxContainer" parent="Fondo/Centro"]
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Estado" type="Label" parent="Fondo/Centro/Contenido"]
+theme_override_colors/font_color = Color(0.91, 0.79, 0.56, 1)
+theme_override_font_sizes/font_size = 17
+text = "Cargando…"
+horizontal_alignment = 1
+
+[node name="Destino" type="Label" parent="Fondo/Centro/Contenido"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.97, 0.94, 0.86, 1)
+theme_override_font_sizes/font_size = 31
+horizontal_alignment = 1
+
+[node name="Progreso" type="ProgressBar" parent="Fondo/Centro/Contenido"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 3)
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("carril")
+theme_override_styles/fill = SubResource("progreso")
+max_value = 1.0
+step = 0.001
+show_percentage = false

@@ -1,6 +1,6 @@
 # Ampliación del plan de la demo — 19 de noviembre de 2026
 
-## Estado por fase · 27 de noviembre de 2026
+## Estado por fase · 28 de noviembre de 2026
 
 | Fase | Estado actual | Qué falta para cerrarla |
 | --- | --- | --- |
@@ -9,7 +9,7 @@
 | 2 — Casa y tutorial | Implementada; revisión manual pendiente | Encargo de troncos con recepción y entrega implementados. Falta recorrido manual completo y balance del tutorial. |
 | 2.5A — Inventario de exploración | Implementada | Revisión final de interfaz y mando en fase 7. |
 | 2.5B — Objetos en combate | Implementada | Comprobación manual con mando físico; consumo, selección y cancelación ya funcionan. |
-| 2.5C — Organización y persistencia | Parcial | Guardado/carga completos en disco: inventario, equipo, encargos de troncos y ofrenda, secuencia de runas, descubrimientos y derrotas requeridas. Actualmente se conserva estado durante la sesión. |
+| 2.5C — Organización y persistencia | Guardado y carga implementados | Se comprobó la recuperación tras reiniciar, el respaldo ante daños y la restauración de equipo, objetivos, compañero y progreso de estelas. [Validación del paquete](EXPORTACION_WINDOWS.md) |
 | 2.5D — Equipamiento | Funcional; cierre parcial | Arte definitivo del chaleco, revisión de colocación del botín, balance y mando. Espada, hacha, mandoble y chaleco ya funcionan; comparación, ranuras y bonos están integrados. |
 | 2.6 — Combate ampliado | Implementado, pendiente de balance | Bloqueo, esquive, aturdimiento, críticos, huida e iniciativa disponibles. Falta medir la dificultad del recorrido con el equipo que se obtiene en la historia. |
 | 2.7 — Visión mágica | Implementada en exploración y combate | La runa enseña el control, las pistas se muestran por separado y el pulso abre el refugio. En combate, Analizar consume un turno y suma 30 puntos porcentuales de crítico al siguiente golpe de Finn contra esa criatura. Falta probar la experiencia con mando físico. |
@@ -24,7 +24,7 @@
 
 1. Cronometrar con jugadores nuevos el tramo obligatorio y el desvío del refugio por separado. Registrar cuánto tardan en interpretar las estelas y en derrotar al jefe con el equipo que llevan al llegar.
 2. Recorrer la demo con mando físico. Comprobar los avisos de habilidad, la lectura de pistas y los cuatro ataques del Coloso. El laboratorio permite repetir el combate de forma aislada. [Laboratorio de combate](LABORATORIO_COMBATE.md)
-3. Completar la persistencia de la partida de la fase 2.5C y comprobar que encargos, equipo, estelas, refugio y jefe se restauran al cargar.
+3. Durante el recorrido completo con mando físico, guardar antes del refugio y del jefe y reanudar ambos tramos desde el menú principal.
 
 Las secciones fechadas que siguen recogen el plan y las entregas anteriores. El último playtest y la estimación de duración están en el [avance de la demo](AVANCE_DEMO.md).
 

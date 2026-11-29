@@ -23,23 +23,32 @@ const RUNAS := ["Estela_RuinaSE", "Estela_RuinaEste", "Estela_RuinaOeste", "Este
 const AVANCE_RUNAS := &"ruinas.secuencia_pilares"
 const PISTA_RUNAS := "Cuatro manos tallaron la hoja. Dos la templaron bajo la lluvia. Tres la llevaron al monte. Cinco la dejaron aquí."
 
+const MEMORIAS := [
+	"«Aquí vivíamos del barro del río. Cada vasija llevaba en la base el nombre de quien la hizo».",
+	"«La noche en que cerramos los hornos, algo arañó las puertas desde dentro».",
+	"«Salimos antes de que amaneciera. Dejamos los cuencos puestos en la mesa».",
+	"«Al otro lado de la cueva encendimos otro hogar. Nadie quiso darle el nombre del primero»."
+]
+
 func _avance_runas() -> int:
 	return int(_obtener_game_state().obtener_progreso(AVANCE_RUNAS, 0))
 
 func _preparar_runa(indice: int, dlg: InteraccionDialogo) -> void:
 	var avance := _avance_runas()
-	if indice < avance:
-		dlg.cambiar_lineas_rapidas(["La estela sigue encendida."])
+	if not _obtener_game_state().tiene_progreso(&"habilidad.vision"):
+		dlg.cambiar_lineas_rapidas(["Bajo el liquen hay marcas demasiado finas para distinguirlas."])
+	elif indice < avance:
+		dlg.cambiar_lineas_rapidas([MEMORIAS[indice]])
 	elif indice != avance:
 		dlg.cambiar_lineas_rapidas(["La luz vacila y se pierde. Un eco vuelve hacia la piedra que sostiene la espada."])
 	elif avance + 1 == RUNAS.size():
-		dlg.cambiar_lineas_rapidas(["Las cuatro estelas resuenan. El sello del mandoble se abre."])
+		dlg.cambiar_lineas_rapidas([MEMORIAS[indice], "Las cuatro estelas resuenan. El eco llega hasta la espada."])
 	else:
-		dlg.cambiar_lineas_rapidas(["Una veta azul prende bajo el musgo. A lo lejos contesta otra piedra."])
+		dlg.cambiar_lineas_rapidas([MEMORIAS[indice], "Una veta azul prende bajo el musgo. A lo lejos contesta otra piedra."])
 
 func _activar_runa(indice: int) -> void:
 	var avance := _avance_runas()
-	if indice < avance: return
+	if indice < avance or not _obtener_game_state().tiene_progreso(&"habilidad.vision"): return
 	var nuevo := avance + 1 if indice == avance else 0
 	_obtener_game_state().marcar_progreso(AVANCE_RUNAS, nuevo)
 	_actualizar_luces_runas()
@@ -76,7 +85,11 @@ func _ready() -> void:
 	_configurar_pedestal_arma()
 	_configurar_jefe()
 	_actualizar_indicadores_input()
+	if _obtener_game_state().reclamar_unico(&"ruinas.primera_vista"):
+		call_deferred("_observar_bosque")
 
+func _observar_bosque() -> void:
+	get_tree().call_group("hud_exploracion", "mostrar_hallazgo", "Más jarras… y todas andan entre las casas derruidas. ¿Qué estarían guardando?")
 
 func _input(event: InputEvent) -> void:
 	preload("res://scripts/ui/input_hints.gd").registrar(event)
@@ -324,8 +337,9 @@ func _configurar_pedestal_arma() -> void:
 		dialogo_pedestal.cambiar_lineas_rapidas([PISTA_RUNAS, "Hay cuatro hendiduras en la piedra, como las de las estelas del recinto."], "Altar del Gran Santuario")
 	else:
 		dialogo_pedestal.cambiar_lineas_rapidas([
-			"Sobre el altar del Gran Santuario reposa el [Mandoble de las Ruinas], grabado con runas boreales.",
-			"El acero cede bajo mis dedos. Siento que el calor vuelve a mis manos."
+			"Al pie del mandoble queda una última inscripción.",
+			"«Mientras su mano sostuvo el acero, durmió lo carmesí. Cayó la mano, y la montaña volvió a latir».",
+			"Finn: Pesa tanto que apenas puedo alzarlo… ¿Y ese golpe? Viene del este."
 		], "Altar del Gran Santuario")
 	if not dialogo_pedestal.dialogo_terminado.is_connected(_al_terminar_dialogo_pedestal):
 		dialogo_pedestal.dialogo_terminado.connect(_al_terminar_dialogo_pedestal)
@@ -346,6 +360,9 @@ func _al_terminar_dialogo_pedestal() -> void:
 
 
 func _aplicar_estado_pedestal_reclamado() -> void:
+	var gs = _obtener_game_state()
+	if dialogo_jefe and not gs.tiene_progreso(gs.JEFE_RUINAS_DERROTADO):
+		dialogo_jefe.activar()
 	if espada_visual:
 		espada_visual.hide()
 	if luz_pedestal:
@@ -374,6 +391,8 @@ func _configurar_jefe() -> void:
 
 	if trigger_jefe and not trigger_jefe.body_entered.is_connected(_on_trigger_jefe_body_entered):
 		trigger_jefe.body_entered.connect(_on_trigger_jefe_body_entered)
+	if dialogo_jefe and not gs.tiene_progreso(gs.OBJETO_IMPORTANTE_RUINAS):
+		dialogo_jefe.desactivar()
 	if dialogo_jefe and not dialogo_jefe.dialogo_iniciado.is_connected(_preparar_lineas_jefe):
 		dialogo_jefe.dialogo_iniciado.connect(_preparar_lineas_jefe)
 	if dialogo_jefe and not dialogo_jefe.dialogo_terminado.is_connected(_al_terminar_dialogo_jefe):
@@ -398,17 +417,11 @@ func _on_trigger_jefe_body_entered(body: Node3D) -> void:
 func _preparar_lineas_jefe() -> void:
 	if dialogo_jefe == null:
 		return
-	var gs = _obtener_game_state()
-	if gs != null and gs.tiene_progreso(gs.OBJETO_IMPORTANTE_RUINAS):
-		dialogo_jefe.cambiar_lineas_rapidas([
-			"...Siglos de letargo bajo la escarcha... y al fin despierta el fulgor del Mandoble de las Ruinas...",
-			"Portador del acero antiguo: si deseas cruzar el último umbral del Norte, tu camino termina ante este umbral."
-		], "Coloso de las Ruinas")
-	else:
-		dialogo_jefe.cambiar_lineas_rapidas([
-			"...Intruso que pisas el santuario carmesí sin la reliquia de los antiguos...",
-			"¡Mi coraza de piedra ancestral pondrá a prueba tu valor!"
-		], "Coloso de las Ruinas")
+	dialogo_jefe.cambiar_lineas_rapidas([
+		"Conozco ese ruido. La hoja vuelve a rozar mi piedra.",
+		"Finn: ¡Espera! Solo quiero saber qué pasó aquí.",
+		"La última vez que oí ese acero, partió la montaña. No darás otro paso."
+	], "Coloso de las Ruinas")
 
 
 func iniciar_cinematica_y_pelea_jefe(jugador: CharacterBody3D = null) -> void:
@@ -416,6 +429,8 @@ func iniciar_cinematica_y_pelea_jefe(jugador: CharacterBody3D = null) -> void:
 		return
 	var gs = _obtener_game_state()
 	if gs != null and gs.tiene_progreso(gs.JEFE_RUINAS_DERROTADO):
+		return
+	if not gs.tiene_progreso(gs.OBJETO_IMPORTANTE_RUINAS):
 		return
 	if jugador == null:
 		jugador = get_active_player()
@@ -456,6 +471,16 @@ func _ejecutar_combate_jefe(jugador: CharacterBody3D) -> void:
 
 	var resultado: CombatArena.ResultadoCombate = await encuentro_jefe.iniciar_combate(jugador, guardian_jefe)
 	if resultado == CombatArena.ResultadoCombate.VICTORIA:
+		dialogo_jefe.dialogo_iniciado.disconnect(_preparar_lineas_jefe)
+		dialogo_jefe.dialogo_terminado.disconnect(_al_terminar_dialogo_jefe)
+		dialogo_jefe.cambiar_lineas_rapidas([
+			"Me abres la coraza y crees que has vencido. Escucha debajo de tus pies.",
+			"Los que cocían el barro arrancaron el fuego carmesí de esta montaña. Lejos lo llevaron… y aun así recuerda el camino a casa."
+		], "Coloso de las Ruinas")
+		dialogo_jefe.iniciar_dialogo(jugador)
+		if dialogo_jefe._en_dialogo:
+			await dialogo_jefe.dialogo_terminado
+			_liberar_referencias_dialogo(dialogo_jefe)
 		_completar_victoria_jefe()
 	_secuencia_jefe_activa = false
 
@@ -537,7 +562,7 @@ func _mostrar_pantalla_fin_demo() -> void:
 	cuerpo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var niv: int = gs.nivel if gs else 1
 	var atq: int = gs.stats.ataque if (gs and gs.stats) else 2
-	cuerpo.text = "El Coloso de las Ruinas ha caído y el santuario vuelve a estar en calma.\n\nNivel alcanzado: %d  ·  Ataque: %d\n¡Gracias por jugar la demo!" % [niv, atq]
+	cuerpo.text = "El Coloso calla. Bajo las ruinas, Finn siente un segundo latido.\n\nNivel alcanzado: %d  ·  Ataque: %d\n¡Gracias por jugar la demo!" % [niv, atq]
 	vbox.add_child(cuerpo)
 
 	var botones := HBoxContainer.new()

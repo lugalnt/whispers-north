@@ -19,9 +19,18 @@ func run() -> void:
 	var guardian = mundo.get_node("EncargoTroncos/Guardian")
 	var jugador = mundo.get_active_player()
 	jugador.velocity = Vector3.ZERO
-	jugador.global_position = guardian.global_position + Vector3(-4, 0.1, 0)
+	jugador.global_position = mundo.get_node("EncargoTroncos/Troncos").global_position + Vector3(0, 0.4, 1)
 	var inicial: Vector3 = guardian.global_position
-	await create_timer(1.5).timeout
+	await create_timer(0.5).timeout
+	assert(guardian.global_position.distance_to(inicial) < 0.2)
+	gs.marcar_progreso(&"encargo.troncos.recibido")
+	gs.marcar_progreso(&"encargo.troncos.recogido", false)
+	var encargo = guardian.get_parent()
+	encargo.charla._recurso_generado_cache = DialogueResource.new()
+	encargo._recoger()
+	for i in 180:
+		await physics_frame
+		if guardian.global_position.distance_to(inicial) > 0.2: break
 	assert(guardian.global_position.distance_to(inicial) > 0.2, "El guardián no persigue")
 	assert(guardian.volumen_deteccion_db == -3.0)
 	guardian.set_physics_process(false)

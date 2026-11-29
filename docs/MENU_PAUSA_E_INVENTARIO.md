@@ -2,7 +2,7 @@
 
 ## Estado del menú · 27 de noviembre de 2026
 
-El inventario reúne los consumibles y objetos de exploración. La pestaña **Equipo** separa armas y armaduras, permite inspeccionarlas y usa la acción de interacción para equipar o desequipar la selección. **Habilidades** muestra la lista aprendida y la descripción de la seleccionada. Los consumibles también están disponibles durante el combate. El guardado de la partida completa en disco sigue pendiente.
+El inventario reúne los consumibles y objetos de exploración. La pestaña **Equipo** separa armas y armaduras, permite inspeccionarlas y usa la acción de interacción para equipar o desequipar la selección. **Habilidades** muestra la lista aprendida y la descripción de la seleccionada. Los consumibles también están disponibles durante el combate. En exploración, **Sistema → Guardar partida** conserva la aventura en disco. **Continuar** recupera el último guardado válido desde el menú principal. [Guardado y recuperación](EXPORTACION_WINDOWS.md)
 
 Al explorar, el aviso de acción ocupa la esquina inferior izquierda. La altura se calcula después de fijar el ancho del texto. Los avisos de aprendizaje tienen prioridad sobre las pistas en espera. Cada pista dispone de seis segundos y se puede descartar la visible al interactuar. [Resultados del playtest](AVANCE_DEMO.md)
 

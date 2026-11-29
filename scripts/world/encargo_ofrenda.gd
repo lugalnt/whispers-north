@@ -22,22 +22,34 @@ func actualizar() -> void:
 	if es_altar:
 		get_parent().get_node("Ofrenda").visible = colocada
 		if colocada:
-			charla.cambiar_lineas_rapidas(["Las flores siguen frescas junto al fuego. A la abuela le gustará saberlo."])
+			charla.cambiar_lineas_rapidas(["Las flores están a salvo. Desde el brasero todavía se distingue una torre partida entre los árboles."])
 		elif gs.tiene_progreso(OBJETO) and not gs.tiene_progreso(GUARDIAS):
-			charla.cambiar_lineas_rapidas(["Dos sombras de barro cruzan las brasas. Aprieto las flores contra el pecho."])
+			charla.cambiar_lineas_rapidas(["¡Ese repiqueteo otra vez! Hay dos jarras entre las flores y el fuego."])
 		elif gs.tiene_progreso(OBJETO):
-			charla.cambiar_lineas_rapidas(["Hay tallos secos en la piedra. Las flores de la abuela caben justo a su lado.", "Por un momento huele al jardín de su casa."])
+			charla.cambiar_lineas_rapidas(["Hay tallos secos en la piedra. Las flores de la abuela caben justo a su lado.", "Desde aquí entra luz por el otro extremo de la cueva. Entre las ramas… ¿son tejados? Solo quedan los muros. La anciana sabrá de quién eran."])
 		else:
 			charla.cambiar_lineas_rapidas(["Un antiguo brasero en mitad de la cueva. Alguien ha cuidado estas piedras durante años."])
 	else:
 		if gs.tiene_progreso(ENTREGADO):
-			charla.cambiar_lineas_rapidas(["Gracias por llevar mi ofrenda, Finn. Hay costumbres que merece la pena conservar.", "Fíjate en las piedras marcadas y en las luces del camino. A veces señalan un desvío que merece la pena explorar."])
+			charla.cambiar_lineas_rapidas(["Si llegas a la ciudad, mira bien sus piedras. Los nombres sobreviven mucho tiempo a quienes los tallaron."])
 		elif colocada:
-			charla.cambiar_lineas_rapidas(["Gracias por llevar mi ofrenda, Finn. Déjame compartir algunos consejos para tus viajes.", "En el bosque, sigue los claros entre los árboles. Si encuentras runas, observa bien lo que hay a su alrededor antes de continuar.", "Ya puedes continuar hacia el bosque. Encontrarás el paso al otro extremo de la cueva."])
+			charla.cambiar_lineas_rapidas([
+				"Finn: Dejé las flores. Había más de esas jarras, y andaban solas. Al otro lado vi unos muros. ¿Quién vivía allí?",
+				"Mi abuela nació tras esos muros. Decía que desde su ventana oía a los alfareros abrir el horno al amanecer.",
+				"Finn: ¿Y por qué se vinieron todos aquí? ¿Fue por esas cosas?",
+				"Eso quise saber yo también. Me contó hasta el color de su ventana, pero de la última noche nunca soltó palabra.",
+				"Si vas, pisa de lado en la grava y gira sobre el pie firme. Así no perderás el equilibrio.",
+				"Finn: Gracias. Quiero ver si aún queda algo escrito allí."
+			])
 		elif gs.tiene_progreso(RECIBIDO):
-			charla.cambiar_lineas_rapidas(["Guarda bien mi ofrenda. El brasero está hacia la mitad de la cueva, donde el túnel se ensancha. Vuelve conmigo cuando hayas dejado la ofrenda."])
+			charla.cambiar_lineas_rapidas(["Donde se ensancha la cueva arde un brasero. Deja allí el ramo, cariño, y a la vuelta me cuentas si sigue encendido."])
 		else:
-			charla.cambiar_lineas_rapidas(["Antes llevaba flores a la cueva cada invierno. ¿Podrías dejar esta ofrenda por mí?", "Busca el brasero hacia la mitad de la cueva. Su luz cálida te ayudará a encontrarlo. Llevarás la ofrenda aparte de tus provisiones.", "Cuando hayas terminado, vuelve a verme. Conozco algunos senderos y señales que podrían ayudarte a explorar."])
+			charla.cambiar_lineas_rapidas([
+				"Finn: Perdone, ¿ha visto alguna vez una jarra que…? Déjeme ayudarla con ese ramo.",
+				"Qué amable. Cada invierno dejo flores en el santuario de la cueva. Este año la cuesta puede más que mis rodillas.",
+				"Finn: Yo se las llevo. ¿Junto al fuego, donde se ensancha el túnel?",
+				"Justo allí. Ven a verme cuando vuelvas."
+			])
 
 func _terminar() -> void:
 	if charla._recurso_generado_cache == null: return

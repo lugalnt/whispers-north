@@ -191,6 +191,8 @@ func _ejecutar_encuentro(sesion: Sesion, nodo_a_ocultar: Node) -> void:
 		gestor.cancelar(self, "battler_invalido")
 		return
 	arena.auto_iniciar_si_esta_vacio = false
+	# Una luz direccional llega a todo el mundo incluso a la altura de aislamiento.
+	arena.hide()
 	sesion.mundo.add_child(arena)
 	arena.global_position = Vector3(0.0, altura_aislamiento, 0.0)
 	var entorno := entorno_arena
@@ -219,6 +221,11 @@ func _ejecutar_encuentro(sesion: Sesion, nodo_a_ocultar: Node) -> void:
 	if not await _esperar_tween(entrada, sesion):
 		return
 	cortina.color = color_fundido_entrada
+	for sol: DirectionalLight3D in sesion.mundo.find_children("*", "DirectionalLight3D", true, false):
+		if sol.is_visible_in_tree() and not arena.is_ancestor_of(sol):
+			sesion.recordar_visual(sol)
+			sol.hide()
+	arena.show()
 	if is_instance_valid(nodo_a_ocultar) and nodo_a_ocultar.has_method("hide"):
 		nodo_a_ocultar.hide()
 	var sprite: Node = sesion.jugador.get_node_or_null("Sprite2_5D")
@@ -229,7 +236,8 @@ func _ejecutar_encuentro(sesion: Sesion, nodo_a_ocultar: Node) -> void:
 		texto_huida, texto_titulo_recompensas)
 	arena.permitir_huida = permitir_huida
 	arena.tutorial_inicial = tutorial_inicial
-	arena.inicializar(lista_aliados, lista_enemigos, sesion.jugador)
+	var factor_vida := float(sesion.mundo.get_meta("factor_vida_enemiga", 1.0))
+	arena.inicializar(lista_aliados, lista_enemigos, sesion.jugador, factor_vida)
 	var revelar: Tween = create_tween()
 	revelar.tween_property(cortina, "modulate:a", 0.0, 0.2)
 	if not await _esperar_tween(revelar, sesion):
@@ -257,6 +265,7 @@ func _ejecutar_encuentro(sesion: Sesion, nodo_a_ocultar: Node) -> void:
 	salida.tween_property(cortina, "modulate:a", 1.0, duracion_fundido_salida)
 	if not await _esperar_tween(salida, sesion):
 		return
+	arena.hide()
 	arena.queue_free()
 	gestor.restaurar_visuales(sesion)
 	var retorno: Tween = create_tween()

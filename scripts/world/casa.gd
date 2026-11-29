@@ -16,6 +16,9 @@ func _ready() -> void:
 		diario.desactivar()
 		pista.hide()
 	_actualizar_encargo()
+	$Transiciones/Puerta_Cuarto_Escalera.transicion_iniciada.connect(func(_ruta): pista.hide())
+	if GameState.tiene_progreso(ENCARGO.RECIBIDO):
+		pista.hide()
 	var cama: InteraccionDialogo = $Cuarto/Cama/Descanso
 	cama.dialogo_terminado.connect(func():
 		if cama._recurso_generado_cache != null:
@@ -66,11 +69,11 @@ func _actualizar_textos() -> void:
 		"Para moverte: %s." % movimiento,
 		"Acércate a personas y objetos. Para interactuar: %s." % interactuar,
 		"Puedes abrir el inventario y consultar tus estadísticas desde la pausa: %s." % _control(&"pause"),
-		"Papá está abajo. Antes de salir, pasaré a saludarlo."
+		"Papá dejó las botas junto a la puerta. Seguro que ya está abajo encendiendo el fuego."
 	])
 	_actualizar_indicador(diario, "%s · Leer diario" % interactuar)
 	_actualizar_indicador(padre, "%s · Hablar" % interactuar)
-	pista.text = "Lee el diario sobre la mesa antes de bajar.\nMover: %s\nInteractuar: %s" % [movimiento, interactuar]
+	pista.text = "Mover: %s   ·   Interactuar: %s" % [movimiento, interactuar]
 
 func _actualizar_indicador(dialogo: InteraccionDialogo, texto: String) -> void:
 	dialogo.texto_indicador = texto
@@ -128,10 +131,14 @@ func _ajustar_ayuda() -> void:
 
 func _actualizar_encargo() -> void:
 	if GameState.tiene_progreso(ENCARGO.ENTREGADO):
-		padre.cambiar_lineas_rapidas(["Gracias por los troncos, Finn. Con esto tendremos la casa caliente. Abrígate bien si vuelves a salir."])
+		padre.cambiar_lineas_rapidas(["Gracias por la leña, hijo. Tu bufanda está junto a la puerta, por si refresca en el pueblo."])
 	elif GameState.tiene_progreso(ENCARGO.RECOGIDO):
-		padre.cambiar_lineas_rapidas(["¡Ya trajiste los troncos! Déjalos aquí, Finn. Muchas gracias."])
+		padre.cambiar_lineas_rapidas(["Finn: ¡Papá! Cuando fui a levantar la leña, un jarrón se me vino encima. ¡Me siguió entre los árboles!",
+			"¿Un jarrón? Siéntate un momento. Con las prisas, hasta una liebre entre las ramas puede parecer otra cosa.",
+			"Finn: Una liebre no suena a barro, papá. Todavía me tiemblan las manos.",
+			"Lo veo, hijo. Deja esos troncos y date una vuelta por la plaza. Te vendrá bien un poco de compañía.",
+			"Finn: Está bien. Tal vez por allí alguien haya visto lo mismo."])
 	elif GameState.tiene_progreso(ENCARGO.RECIBIDO):
 		padre.cambiar_lineas_rapidas(["Los troncos están en el claro al final del sendero que rodea la roca grande. Vuelve conmigo cuando los tengas."])
 	else:
-		padre.cambiar_lineas_rapidas(["Finn, ¿puedes traer los troncos que dejé en el claro? Sigue el sendero que rodea la roca grande hasta el final.","Oí un ruido entre la leña esta mañana. Ten cuidado por allí, ¿sí?"])
+		padre.cambiar_lineas_rapidas(["Finn, ¿me traes los troncos del claro? Están donde el camino da la vuelta a la roca grande.", "Finn: Voy, papá. Déjame un sitio junto al fuego."])

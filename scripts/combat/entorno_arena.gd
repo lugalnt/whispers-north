@@ -22,13 +22,25 @@ static func aplicar(arena: Node3D, tipo: String, personalizado: PackedScene = nu
 	elif tipo == "ruinas": textura = "nordic_surfaces_v2/ruin_masonry.png"
 	elif tipo == "pueblo": textura = "nordic_v1/dirt_path.png"
 	suelo.albedo_texture = load("res://assets/sprites/environment/materials/" + textura)
+	suelo.roughness = 1.0
+	suelo.metallic_specular = 0.15
 	suelo.uv1_triplanar = true
 	suelo.uv1_scale = Vector3.ONE * 0.3
 	suelo.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	escenario.get_node("PlataformaSuelo").material_override = suelo
-	var luz = arena.get_node("DireccionalLight3D")
-	luz.light_energy = 0.45 if cueva else 0.9
-	luz.light_color = Color(0.6,0.7,0.85) if cueva else Color(1,0.94,0.83)
+	iluminar(arena, tipo)
+	if cueva:
+		# Claridad de la entrada sobre la zona jugable, lejos del muro del fondo.
+		var entrada := SpotLight3D.new()
+		entrada.position = Vector3(-2.0, 6.0, 5.5)
+		entrada.rotation_degrees = Vector3(-42.0, -15.0, 0.0)
+		entrada.light_color = Color("#c9def2")
+		entrada.light_energy = 1.4
+		entrada.light_specular = 0.12
+		entrada.spot_range = 15.0
+		entrada.spot_attenuation = 0.55
+		entrada.spot_angle = 41.0
+		decor.add_child(entrada)
 	if cueva or interior:
 		var pared := CSGBox3D.new()
 		pared.size = Vector3(90, 20, 2)
@@ -71,13 +83,52 @@ static func aplicar(arena: Node3D, tipo: String, personalizado: PackedScene = nu
 	if cueva or tipo == "ruinas":
 		for x in [-8.0, 8.0]:
 			var brasero = load("res://scenes/world/Entities/NordicDecor/combat_brazier.tscn").instantiate()
-			decor.add_child(brasero)
 			brasero.position = Vector3(x,0,-5)
-			brasero.get_node("Resplandor").omni_range = 12
-			brasero.get_node("Resplandor").light_energy = 1.2
+			var fuego := brasero.get_node("Resplandor") as OmniLight3D
+			fuego.omni_range = 9.5 if cueva else 6.0
+			fuego.light_energy = 1.8 if cueva else 1.05
+			decor.add_child(brasero)
 
 
 	_enriquecer(decor, tipo)
+	# El follaje recortado recibe luz y proyecta la silueta, incluidos sus huecos.
+	for visual: Sprite3D in decor.find_children("Visual", "Sprite3D", true, false):
+		if visual.alpha_cut == SpriteBase3D.ALPHA_CUT_DISCARD:
+			visual.shaded = true
+			visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+
+static func iluminar(arena: Node3D, tipo: String) -> void:
+	var sol := arena.get_node("DireccionalLight3D") as DirectionalLight3D
+	var camara := arena.get_node("CamaraCombate") as Camera3D
+	var ambiente := Environment.new()
+	ambiente.background_mode = Environment.BG_COLOR
+	ambiente.background_color = Color("#93abc1")
+	ambiente.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	ambiente.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	match tipo:
+		"cueva":
+			# Luz fría de la boca de la cueva y focos cálidos junto al suelo.
+			ambiente.background_color = Color("#141d2b")
+			_configurar_luz(sol, ambiente, Vector2(-31, -29), Color("#bbd8ef"), 0.42, Color("#7e9eba"), 0.19)
+		"casa":
+			_configurar_luz(sol, ambiente, Vector2(-37, 48), Color("#ffe6c7"), 0.62, Color("#b6bfc8"), 0.23)
+		"pueblo":
+			_configurar_luz(sol, ambiente, Vector2(-45, 35), Color("#fff0d9"), 0.87, Color("#b3c6d4"), 0.29)
+		"ruinas":
+			_configurar_luz(sol, ambiente, Vector2(-32, -52), Color("#fff0cf"), 0.90, Color("#adbed1"), 0.33)
+		_:
+			_configurar_luz(sol, ambiente, Vector2(-47, -32), Color("#fff4d8"), 0.79, Color("#adc8d3"), 0.31)
+	camara.environment = ambiente
+
+static func _configurar_luz(sol: DirectionalLight3D, ambiente: Environment, angulos: Vector2,
+		color_directo: Color, energia: float, color_ambiente: Color, relleno: float) -> void:
+	sol.rotation_degrees = Vector3(angulos.x, angulos.y, 0)
+	sol.light_color = color_directo
+	sol.light_energy = energia
+	sol.shadow_opacity = 0.82
+	sol.directional_shadow_max_distance = 55.0
+	ambiente.ambient_light_color = color_ambiente
+	ambiente.ambient_light_energy = relleno
 
 static func _material(archivo: String, color := Color.WHITE) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -215,13 +266,13 @@ static func _enriquecer(p: Node3D, tipo: String) -> void:
 				for dz in [-0.7,0.7]:
 					_caja(p,Vector3(x+dx,0.65,-7+dz),Vector3(0.22,1.3,0.22),madera)
 			_prop(p,"NordicDecor/house_firewood",Vector3(x+3,0,-10),1.5)
-			var luz := OmniLight3D.new()
-			luz.position = Vector3(x,3,-8)
-			luz.light_color = Color(1,0.72,0.4)
-			luz.light_energy = 1.4
-			luz.omni_range = 10
-			luz.shadow_enabled = true
-			p.add_child(luz)
+			var farol := preload("res://scenes/world/Entities/FarolInterior.tscn").instantiate() as Node3D
+			farol.position = Vector3(x - signf(x) * 1.4, 1.84, -6.8)
+			farol.scale = Vector3.ONE * 1.4
+			var luz := farol.get_node("LuzCalida") as OmniLight3D
+			luz.light_energy = 0.95
+			luz.omni_range = 8.0
+			p.add_child(farol)
 
 static func _pieza_ruina(padre: Node3D, escena: PackedScene, lugar: Vector3, escala: float, giro: float) -> void:
 	var pieza := escena.instantiate() as Node3D

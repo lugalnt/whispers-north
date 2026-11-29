@@ -74,7 +74,7 @@ func _procesar_transicion_entrada() -> void:
 	# 1. Colocar al jugador en el punto de entrada
 	var pos_destino: Vector3 = gs.consumir_posicion_spawn(self)
 	if active != null:
-		if find_child(marcador_nombre, true, false) != null:
+		if marcador_nombre == gs.SPAWN_GUARDADO or find_child(marcador_nombre, true, false) != null:
 			_colocar_jugador(active, pos_destino)
 		else:
 			push_warning("ZonaMundo: marcador de llegada '%s' inexistente; se usa el inicial" % marcador_nombre)

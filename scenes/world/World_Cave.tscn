@@ -298,7 +298,8 @@ collision_layer = 0
 script = ExtResource("8_tbwub")
 escena_destino = "res://scenes/world/World_ForestRuins.tscn"
 requisito_encargo = &"encargo.ofrenda.entregado"
-mensaje_bloqueo = "Antes de seguir hacia el bosque, debería terminar el encargo y volver a hablar con la abuela."
+requisito_habilidad = &"habilidad.vision"
+mensaje_bloqueo = "El túnel se divide en la oscuridad. Hay trazos en la roca, pero no alcanzo a leerlos."
 nombre_marcador_destino = "Llegada_DesdeCueva"
 tamano_zona = Vector3(1.2, 3, 6.4)
 
@@ -652,8 +653,7 @@ position = Vector3(5, 0.1, -2)
 script = ExtResource("vision_punto")
 id_descubrimiento = &"cueva.entrada"
 ensena_vision = true
-texto = "Sigue las grietas de luz.
-La ruta al bosque continúa hacia el este."
+texto = "«Camino de los hornos». Las letras reaparecen en la pared que lleva hacia el este."
 
 [node name="PistaVisionChaleco" type="Node3D" parent="."]
 position = Vector3(14, 0.1, -2.6)

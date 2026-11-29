@@ -39,10 +39,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		var estado = get_node("/root/GameState")
 		if estado.tiene_progreso(&"habilidad.vision"): return
 		for punto in get_tree().get_nodes_in_group("vision_revelable"):
-			if not punto.ensena_vision or get_parent().global_position.distance_to(punto.global_position) > 2.5: continue
+			if not punto.ensena_vision or punto.aviso_para(get_parent()).is_empty(): continue
 			get_viewport().set_input_as_handled()
-			estado.marcar_progreso(&"habilidad.vision")
-			pulso.activar()
+			punto.absorber(get_parent(), pulso)
 			restante = 0
 			return
 		return

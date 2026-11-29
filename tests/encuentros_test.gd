@@ -68,6 +68,7 @@ func _ejecutar() -> void:
 	jarrito = mundo.get_node("Jarrito")
 	jarrito.combate_habilitado = false
 	await cuadros(5)
+	var sol := mundo.get_node("DirectionalLight3D") as DirectionalLight3D
 	var uno: Node = nuevo_componente()
 	var dos: Node = nuevo_componente()
 	var visual: Node3D = Node3D.new()
@@ -80,6 +81,7 @@ func _ejecutar() -> void:
 	comprobar(jugador.is_interacting and resultados.size() == 1, "Rechazar otra solicitud no desbloquea al jugador")
 	await esperar_arena()
 	comprobar(not visual.visible and not jugador.get_node("Sprite2_5D").visible, "Visuales ocultos durante ejecución")
+	comprobar(not sol.visible and gestor.activa.arena.camara.environment != null, "La arena usa su ambiente y apaga el sol exterior")
 	# Ejercita la ruta real de huida, incluido su mensaje y sincronización.
 	for semilla in range(1000):
 		gestor.activa.arena.azar_combate.seed = semilla
@@ -90,6 +92,7 @@ func _ejecutar() -> void:
 	await cuadros(140)
 	comprobar(not gestor.ocupado() and resultados.size() == 2, "Huida real cierra y devuelve ambos await")
 	comprobar(not jugador.is_interacting and visual.visible and jugador.get_node("Sprite2_5D").visible, "Huida restaura controles y visuales")
+	comprobar(sol.visible, "Huir devuelve la luz al mundo")
 	comprobar(not gestor.disponible(jugador), "Protección compartida contra reencuentros")
 
 	await preparar()

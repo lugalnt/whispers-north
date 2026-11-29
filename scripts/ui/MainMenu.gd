@@ -143,7 +143,21 @@ func _ready() -> void:
 	# enfocable al inicio; el panel de opciones está fuera de pantalla
 	_set_foco_habilitado(_controles_opciones(), false)
 	_set_foco_habilitado(_controles_menu(), true)
-	$Menu/ListaDeBotones/Inicio.grab_focus()
+	var continuar: Button = $Menu/ListaDeBotones/Continuar
+	continuar.visible = not GameState.Partida.ultima(GameState).is_empty()
+	continuar.pressed.connect(_continuar_partida)
+	if continuar.visible:
+		continuar.grab_focus()
+	else:
+		$Menu/ListaDeBotones/Inicio.grab_focus()
+
+func _continuar_partida() -> void:
+	if _transicionando or _animando: return
+	_transicionando = true
+	var error := GameState.Partida.continuar(GameState)
+	if error != OK:
+		_transicionando = false
+		$Menu/ListaDeBotones/Continuar.text = "No se pudo cargar"
 
 
 # ─────────────────────────────────────────────
@@ -152,6 +166,7 @@ func _ready() -> void:
 
 func _controles_menu() -> Array[Control]:
 	return [
+		$Menu/ListaDeBotones/Continuar,
 		$Menu/ListaDeBotones/Inicio,
 		$Menu/ListaDeBotones/Opciones,
 		$Menu/ListaDeBotones/Salir,
@@ -331,6 +346,8 @@ func _ir_a_juego() -> void:
 	if gs != null:
 		gs.nueva_partida()
 		destino = gs.escena_nueva_partida
+		if destino == gs.ESCENA_CASA:
+			destino = "res://scenes/cinematics/Opening.tscn"
 	get_tree().change_scene_to_file(destino)
 
 

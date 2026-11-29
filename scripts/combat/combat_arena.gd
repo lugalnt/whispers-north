@@ -121,6 +121,8 @@ var _jingle_reproducido: bool = false
 
 func _ready() -> void:
 	azar_combate.randomize()
+	if get_tree().current_scene == self or get_parent() == get_tree().root:
+		preload("res://scripts/combat/entorno_arena.gd").iluminar(self, "bosque")
 	_configurar_marcos_menu()
 	_crear_profundidad_y_sombras()
 	for visual in $Escenario/DecoracionNueva.find_children("*", "Sprite3D", true, false):
@@ -225,7 +227,7 @@ func aplicar_configuracion_encuentro(
 
 ## Configura la arena instanciando aliados y enemigos.
 ## Si jugador_mundo se pasa, los battlers con `copiar_sprite_del_jugador` usan su textura actual.
-func inicializar(escenas_aliados: Array, escenas_enemigos: Array, jugador_mundo: Node = null) -> void:
+func inicializar(escenas_aliados: Array, escenas_enemigos: Array, jugador_mundo: Node = null, factor_vida_enemiga: float = 1.0) -> void:
 	_jugador_mundo_ref = jugador_mundo
 
 	# Limpiar battlers anteriores si los hubiera (evita duplicados)
@@ -294,6 +296,9 @@ func inicializar(escenas_aliados: Array, escenas_enemigos: Array, jugador_mundo:
 			continue
 		var battler: Battler = escena.instantiate() as Battler
 		contenedor_enemigos.add_child(battler)
+		if factor_vida_enemiga != 1.0:
+			battler.stats = battler.stats.duplicate()
+			battler.stats.max_hp = maxi(1, roundi(battler.stats.max_hp * factor_vida_enemiga))
 		battler.inicializar_stats()
 		battler.bando = Battler.Bando.ENEMIGO
 		enemigos.append(battler)
@@ -930,7 +935,8 @@ func _procesar_turno_ia(battler: Battler) -> void:
 		_tutorial_bloqueo_visto = true
 		await mostrar_mensaje("Ahora bloquea al impacto. El destello dorado indica un bloqueo perfecto sin daño.", 4.0)
 	_estado = EstadoTurno.ACCION_EN_CURSO
-	await mostrar_mensaje("Turno de %s" % battler.nombre, 0.7)
+	if battler.anunciar_turno_ia:
+		await mostrar_mensaje("Turno de %s" % battler.nombre, 0.7)
 
 	# Elegir una acción de sus acciones disponibles
 	if battler.acciones.is_empty():
@@ -988,13 +994,22 @@ func _finalizar_victoria() -> void:
 	_sincronizar_estado_global()
 	var gs = _obtener_game_state()
 	var tramos: Array[Vector3i] = []
+	var mejoras := PackedStringArray()
 	if gs:
+		var antes: BattlerStats = gs.stats.duplicate()
 		tramos = gs.agregar_exp(exp_victoria)
+		if tramos.size() > 1:
+			var nombres := {"max_hp": "HP máx.", "ataque": "Ataque", "defensa": "Defensa", "velocidad": "Velocidad"}
+			for clave in nombres:
+				if antes.get(clave) != gs.stats.get(clave):
+					mejoras.append("%s  %d → %d" % [nombres[clave], antes.get(clave), gs.stats.get(clave)])
 	reproductor_musica.stop()
-	reproducir_sonido(sonido_victoria)
+	# Cada tramo extra ya ha activado la fanfarria de nivel en el director de audio.
+	if tramos.size() <= 1:
+		reproducir_sonido(sonido_victoria)
 	await mostrar_mensaje(texto_victoria, 1.0)
 	
-	await _mostrar_progreso_final(ResultadoCombate.VICTORIA, tramos)
+	await _mostrar_progreso_final(ResultadoCombate.VICTORIA, tramos, mejoras)
 	combate_terminado.emit(ResultadoCombate.VICTORIA)
 
 func _finalizar_derrota() -> void:
@@ -1005,7 +1020,7 @@ func _finalizar_derrota() -> void:
 	await _mostrar_progreso_final(ResultadoCombate.DERROTA)
 	combate_terminado.emit(ResultadoCombate.DERROTA)
 
-func _mostrar_progreso_final(resultado: ResultadoCombate, tramos: Array[Vector3i] = []) -> void:
+func _mostrar_progreso_final(resultado: ResultadoCombate, tramos: Array[Vector3i] = [], mejoras := PackedStringArray()) -> void:
 	var gs = _obtener_game_state()
 	if gs == null:
 		return
@@ -1026,11 +1041,15 @@ func _mostrar_progreso_final(resultado: ResultadoCombate, tramos: Array[Vector3i
 	else:
 		panel_recompensas.get_node("MarginContainer/VBox/LabelTitulo").text = texto_huida if resultado == ResultadoCombate.HUIDA else texto_derrota
 	label_recompensas.visible = victoria and not label_recompensas.text.is_empty()
+	var resumen_mejoras: Label = %MejorasNivel
+	resumen_mejoras.hide()
+	resumen_mejoras.text = "   ·   ".join(mejoras)
 	panel_recompensas.show()
 	for i in tramos.size():
 		var tramo := tramos[i]
 		var destino: int = gs.exp_actual if i == tramos.size() - 1 else tramo.z
 		var encabezado := "¡Nivel %d alcanzado!" % tramo.x if i > 0 else "Nivel %d" % tramo.x
+		resumen_mejoras.visible = i > 0 and i == tramos.size() - 1 and not mejoras.is_empty()
 		nivel_resultado.text = "%s   ·   +%d EXP" % [encabezado, ganancia]
 		barra_resultado.max_value = tramo.z
 		_actualizar_progreso_visible(tramo.y, tramo.x)

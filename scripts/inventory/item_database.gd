@@ -14,25 +14,9 @@ static var _inicializado: bool = false
 static func inicializar() -> void:
 	_cache_items.clear()
 	
-	# 1. Asegurar precargas conocidas por defecto
-	_registrar_item_archivo("res://data/items/fragmento_ceramica.tres")
-	_registrar_item_archivo("res://data/items/queso_nordico.tres")
-	_registrar_item_archivo("res://data/items/llave_antigua.tres")
-	_registrar_item_archivo("res://data/items/huevo.tres")
-	
-	# 2. Escanear directorio para descubrir nuevos ítems creados por el usuario
-	if DirAccess.dir_exists_absolute(CARPETA_ITEMS):
-		var dir := DirAccess.open(CARPETA_ITEMS)
-		if dir != null:
-			dir.list_dir_begin()
-			var nombre_archivo := dir.get_next()
-			while not nombre_archivo.is_empty():
-				if not dir.current_is_dir() and (nombre_archivo.ends_with(".tres") or nombre_archivo.ends_with(".res")):
-					var ruta_completa := CARPETA_ITEMS + nombre_archivo
-					_registrar_item_archivo(ruta_completa)
-				nombre_archivo = dir.get_next()
-			dir.list_dir_end()
-	
+	for nombre in ResourceLoader.list_directory(CARPETA_ITEMS):
+		if nombre.get_extension() in ["tres", "res"]:
+			_registrar_item_archivo(CARPETA_ITEMS + nombre)
 	_inicializado = true
 
 ## Registra un archivo de recurso en la caché

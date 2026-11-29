@@ -33,6 +33,7 @@ enum Bando { ALIADO, ENEMIGO }
 ## true = el jugador elige sus acciones con el menú. false = IA.
 var debilidad_analizada := false
 @export var controlado_por_jugador: bool = false
+@export var anunciar_turno_ia: bool = true
 ## PLACEHOLDER: copia los SpriteFrames del personaje activo del mundo (16x16 o 32x32).
 ## Desactívalo cuando el battler tenga sus propios SpriteFrames de combate.
 @export var copiar_sprite_del_jugador: bool = false
@@ -133,6 +134,10 @@ func _ready() -> void:
 	if visual == null:
 		visual = get_node_or_null("Visual")
 	inicializar_stats()
+	for sprite in _sprites():
+		sprite.shaded = true
+		sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
+		sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
 	if visual:
 		_escala_visual = visual.scale
 		_pos_visual = visual.position

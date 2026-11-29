@@ -23,6 +23,8 @@ var is_waiting_for_input: bool = false
 var will_hide_balloon: bool = false
 var mutation_cooldown: Timer = Timer.new()
 var _sfx_voz_actual: AudioStream = null
+var _retrato_interlocutor: Texture2D
+var _hablante_interlocutor := ""
 var _contador_letras: int = 0
 
 var dialogue_line: DialogueLine:
@@ -94,7 +96,9 @@ func start(with_dialogue_resource: DialogueResource = null, cue: String = "", ex
 func _extraer_estados_personalizados(extra_states: Array) -> void:
 	for state in extra_states:
 		if state is Dictionary:
+			_hablante_interlocutor = state.get("hablante", "")
 			if state.has("retrato") and state["retrato"] is Texture2D:
+				_retrato_interlocutor = state["retrato"]
 				_mostrar_retrato(state["retrato"])
 			if state.has("sfx_voz") and state["sfx_voz"] is AudioStream:
 				_sfx_voz_actual = state["sfx_voz"]
@@ -132,6 +136,10 @@ func apply_dialogue_line() -> void:
 			_mostrar_retrato(load(p_path))
 		else:
 			_resolver_retrato_por_nombre(p_path)
+	elif dialogue_line.character == "Finn":
+		_resolver_retrato_por_nombre("Finn")
+	elif dialogue_line.character == _hablante_interlocutor:
+		_mostrar_retrato(_retrato_interlocutor)
 
 	# 3. Sonido de voz específico por etiqueta #voice_sfx=...
 	if dialogue_line.has_tag("voice_sfx"):

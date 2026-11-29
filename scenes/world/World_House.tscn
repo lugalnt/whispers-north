@@ -387,7 +387,6 @@ nombre_marcador_destino = "Llegada_Escalera"
 camara_destino = "Camera2"
 tamano_zona = Vector3(0.8, 3, 1.4)
 mostrar_particulas_viento = false
-progreso_requerido = &"tutorial.diario_casa"
 
 [node name="Escalera_Subir" type="Area3D" parent="Transiciones" unique_id=1636041952 instance=ExtResource("7_rrmn7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.6, 1.1, -2.5)
@@ -402,6 +401,8 @@ mostrar_particulas_viento = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.6, 1.1, 0.5)
 collision_layer = 0
 script = ExtResource("8_8f8mi")
+requisito_encargo = &"encargo.troncos.recibido"
+mensaje_bloqueo = "Papá me llamó desde la cocina. Mejor le pregunto dónde dejó la leña."
 escena_destino = "res://scenes/world/World.tscn"
 nombre_marcador_destino = "Llegada_DesdeCasa"
 tamano_zona = Vector3(0.8, 3, 1.6)
@@ -643,7 +644,7 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 18
-text = "Lee el diario sobre la mesa antes de bajar."
+text = ""
 autowrap_mode = 2
 
 [node name="FarolCama" parent="." instance=ExtResource("farol_interior")]

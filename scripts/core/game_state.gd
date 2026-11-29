@@ -4,6 +4,9 @@ extends Node
 ## Inspirado en el autoload `Player` de Godot Open RPG.
 ## Mantiene el inventario, nivel, EXP, stats y estado de acompañantes.
 
+const Partida = preload("res://scripts/core/partida.gd")
+const SPAWN_GUARDADO := "@partida"
+
 signal inventario_modificado()
 signal stats_modificadas()
 signal exp_ganada(cantidad: int)
@@ -53,7 +56,7 @@ const ESCENA_BOSQUE: String = "res://scenes/world/World_ForestRuins.tscn"
 const ESCENA_PRUEBA_ARBOL: String = "res://scenes/world/Tests/tree_unused.tscn"
 
 ## Escena en la que empieza una Nueva partida.
-## La demo comienza junto a la cama, con el diario como tutorial inicial.
+## La demo comienza junto a la cama. El diario conserva los controles de consulta opcional.
 var escena_nueva_partida: String = ESCENA_CASA
 
 ## Identificadores ESTABLES de progresión (no renombrar: son claves persistentes).
@@ -78,7 +81,7 @@ var ruta_retorno_camara: String = "Camera4"
 var _rng_evento_arbol := RandomNumberGenerator.new()
 
 ## Banderas de progresión: StringName -> Variant (normalmente bool).
-## Solo vive en memoria durante la partida (sin guardado en disco).
+## Se restaura antes de instanciar la zona guardada.
 var progreso: Dictionary = {}
 ## Ruta de la zona cargada actualmente (la actualiza ZonaMundo/World al entrar).
 var zona_actual: String = ""
@@ -97,6 +100,41 @@ func marcar_progreso(id: StringName, valor: Variant = true) -> void:
 ## Devuelve true si la bandera existe y es verdadera.
 func tiene_progreso(id: StringName) -> bool:
 	return bool(progreso.get(id, false))
+
+## Objetivo principal al explorar; se deriva del progreso real, incluso al volver a otra zona.
+func objetivo_actual(zona: String) -> String:
+	const LENA = preload("res://scripts/world/encargo_troncos.gd")
+	const OFRENDA = preload("res://scripts/world/encargo_ofrenda.gd")
+	if not es_zona_de_aventura(zona) or tiene_progreso(DEMO_COMPLETADA):
+		return ""
+	if zona == ESCENA_PRUEBA_ARBOL:
+		return "Encuentra la salida del claro."
+	if tiene_progreso(OBJETO_IMPORTANTE_RUINAS):
+		return "Sigue el eco del mandoble hacia el este."
+	if tiene_progreso(OFRENDA.ENTREGADO):
+		if not tiene_progreso(&"habilidad.vision"):
+			return "Examina la piedra que brilla en la cueva." if zona == ESCENA_CUEVA else "Vuelve a la cueva en busca de la ciudad."
+		if zona != ESCENA_BOSQUE:
+			return "Cruza la cueva hacia el bosque."
+		var estelas := int(obtener_progreso(&"ruinas.secuencia_pilares", 0))
+		if estelas >= 4:
+			return "Vuelve al altar del mandoble."
+		return "Descifra las estelas de las ruinas (%d/4)." % estelas
+	if tiene_progreso(OFRENDA.COLOCADA):
+		return "Pregunta a la anciana por las ruinas que viste."
+	if tiene_progreso(OFRENDA.RECIBIDO):
+		return "Deja las flores en el santuario de la cueva."
+	if tiene_progreso(LENA.ENTREGADO):
+		return "Pregunta en el pueblo por el jarrón del claro."
+	if tiene_progreso(LENA.RECOGIDO):
+		return "Vuelve con papá y cuéntale lo del jarrón."
+	if tiene_progreso(LENA.GUARDIAN):
+		return "Recoge los troncos del claro."
+	if tiene_progreso(LENA.DESPIERTO):
+		return "Ahuyenta al jarrón del claro."
+	if tiene_progreso(LENA.RECIBIDO):
+		return "Busca leña en el claro de la vecindad."
+	return "Baja a hablar con papá sobre la leña."
 
 ## Devuelve el valor guardado para la bandera o `defecto` si no existe.
 func obtener_progreso(id: StringName, defecto: Variant = null) -> Variant:
@@ -176,6 +214,11 @@ func preparar_transicion(marcador_destino: String, offset: Vector3, camara: Stri
 func consumir_posicion_spawn(mundo: Node) -> Vector3:
 	var pos: Vector3 = Vector3.ZERO
 	if not spawn_nombre_marcador.is_empty() and mundo != null:
+		if spawn_nombre_marcador == SPAWN_GUARDADO:
+			pos = spawn_offset
+			spawn_nombre_marcador = ""
+			spawn_offset = Vector3.ZERO
+			return pos
 		var marcador = mundo.find_child(spawn_nombre_marcador, true, false)
 		if marcador != null and marcador is Node3D:
 			var m_pos = marcador.global_position if marcador.is_inside_tree() else marcador.position

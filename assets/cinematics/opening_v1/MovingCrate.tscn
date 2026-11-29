@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/house_ambient_v1/moving_crate.png" id="1_02mfx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d0tlt"]
+albedo_texture = ExtResource("1_02mfx")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_jf62h"]
+size = Vector3(0.8, 0.68, 0.65)
+
+[node name="MovingCrate" type="Node3D" unique_id=1789707540]
+
+[node name="Caja" type="MeshInstance3D" parent="." unique_id=876814056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+material_override = SubResource("StandardMaterial3D_d0tlt")
+mesh = SubResource("BoxMesh_jf62h")

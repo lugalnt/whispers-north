@@ -18,7 +18,7 @@
 
 ### Duración y cierre
 
-El objetivo es una primera partida de **unos 20 minutos**. La estimación del 25 de noviembre fue de **15–22 minutos**. Queda por cronometrar la versión actual desde Nueva partida hasta el final, anotando por separado el tiempo del refugio opcional, el acertijo y el jefe. También quedan la revisión con mando físico, la mezcla final de audio y el guardado completo en disco. [Estado y pendientes por fase](AMPLIACION_FASES.md)
+El objetivo es una primera partida de **unos 20 minutos**. La estimación del 25 de noviembre fue de **15–22 minutos**. Queda por cronometrar la versión actual desde Nueva partida hasta el final, anotando por separado el tiempo del refugio opcional, el acertijo y el jefe. Quedan la revisión con mando físico y la mezcla final de audio. Se implementó guardado manual con respaldo y se midió la versión de distribución en dos adaptadores gráficos. [Resultados en Windows](EXPORTACION_WINDOWS.md) [Estado y pendientes por fase](AMPLIACION_FASES.md)
 
 ## Historial de implementación
 

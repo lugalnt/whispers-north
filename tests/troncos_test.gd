@@ -28,8 +28,10 @@ func run() -> void:
 	var b = encuentro.enemigos[0].instantiate()
 	check(encuentro.enemigos.size() == 1 and b.stats.max_hp == 10 and b.stats.ataque == 3,"Guardián solitario de iniciación")
 	b.free()
+	check(not q.guardian.combate_habilitado, "El jarrón espera junto a los troncos")
 	q.charla._recurso_generado_cache = DialogueResource.new()
 	q._recoger()
+	check(gs.tiene_progreso(Q.DESPIERTO) and q.guardian.combate_habilitado, "Tocar la leña despierta al guardián")
 	check(not gs.tiene_progreso(Q.RECOGIDO),"No recoge antes de vencer")
 	encuentro.huida.emit()
 	encuentro.derrota.emit()
@@ -57,7 +59,7 @@ func run() -> void:
 	root.add_child(casa)
 	current_scene = casa
 	await process_frame
-	check(casa.padre.lineas_rapidas[0].contains("Ya trajiste"),"Erland reconoce recogida tras cambiar mapa")
+	check(casa.padre.lineas_rapidas[0].begins_with("Finn: ¡Papá!"),"Erland reconoce recogida tras cambiar mapa")
 	casa.padre._recurso_generado_cache = DialogueResource.new()
 	casa._terminar_charla()
 	check(gs.tiene_progreso(Q.ENTREGADO),"Entrega completa el encargo")

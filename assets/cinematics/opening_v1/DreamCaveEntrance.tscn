@@ -1,0 +1,177 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/materials/nordic_surfaces_v2/cave_rock.png" id="1_dbgtq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s3mtv"]
+albedo_color = Color(0.3882353, 0.46666667, 0.47058824, 1)
+albedo_texture = ExtResource("1_dbgtq")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_spj60"]
+size = Vector3(1.5, 1.8, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5kh07"]
+size = Vector3(1.5, 1.8, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5fhcg"]
+size = Vector3(1.5, 1.8, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d74a6"]
+size = Vector3(1.5, 1.8, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hs6rf"]
+size = Vector3(1.5, 1.8, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y7lbv"]
+size = Vector3(1.5, 1.8, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e6b6x"]
+size = Vector3(1.5, 1.8, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tnehy"]
+size = Vector3(1.5, 1.8, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8dqmt"]
+size = Vector3(1.5, 1.8, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d2axv"]
+size = Vector3(1.5, 1.8, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bpwc6"]
+size = Vector3(1.5, 1.8, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0a7m6"]
+shading_mode = 0
+albedo_color = Color(0.003921569, 0.007843138, 0.015686275, 1)
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_5o3vr"]
+size = Vector3(5.1, 5.5, 0.1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_mnf0b"]
+radius = 1.0
+height = 2.0
+radial_segments = 7
+rings = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_jxmfy"]
+radius = 1.0
+height = 2.0
+radial_segments = 7
+rings = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_6yrye"]
+radius = 1.0
+height = 2.0
+radial_segments = 7
+rings = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_lvojh"]
+radius = 1.0
+height = 2.0
+radial_segments = 7
+rings = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_jdgec"]
+radius = 1.0
+height = 2.0
+radial_segments = 7
+rings = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_3r6gh"]
+radius = 1.0
+height = 2.0
+radial_segments = 7
+rings = 3
+
+[node name="DreamCaveEntrance" type="Node3D" unique_id=371331619]
+
+[node name="Piedra0" type="MeshInstance3D" parent="." unique_id=742038100]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 3.1, 0.8, 0)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("BoxMesh_spj60")
+
+[node name="Piedra1" type="MeshInstance3D" parent="." unique_id=1172730738]
+transform = Transform3D(0.30869013, 0.95005065, -0.04598118, -0.95105654, 0.30901697, 0, 0.014208965, 0.043730702, 0.9989423, 2.948275, 2.036068, 0)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("BoxMesh_5kh07")
+
+[node name="Piedra2" type="MeshInstance3D" parent="." unique_id=1791889717]
+transform = Transform3D(0.585462, 0.80581933, 0.08882319, -0.809017, 0.58778524, 0, -0.05220896, -0.07185947, 0.99604744, 2.5079527, 3.151141, 0)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("BoxMesh_5fhcg")
+
+[node name="Piedra3" type="MeshInstance3D" parent="." unique_id=1335449023]
+transform = Transform3D(0.8026058, 0.58312726, -0.12564449, -0.58778524, 0.809017, 0, 0.10164853, 0.07385198, 0.9920753, 1.8221343, 4.036068, 0)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("BoxMesh_d74a6")
+
+[node name="Piedra4" type="MeshInstance3D" parent="." unique_id=20804653]
+transform = Transform3D(0.9397063, 0.30532908, 0.15403342, -0.309017, 0.95105654, 0, -0.1464945, -0.047598947, 0.98806566, 0.9579527, 4.604226, 0)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("BoxMesh_hs6rf")
+
+[node name="Piedra5" type="MeshInstance3D" parent="." unique_id=1933976511]
+transform = Transform3D(0.9850639, 0, -0.17218912, 0, 1, 0, 0.17218912, 0, 0.9850639, 1.8981398e-16, 4.8, 0)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("BoxMesh_y7lbv")
+
+[node name="Piedra6" type="MeshInstance3D" parent="." unique_id=11664538]
+transform = Transform3D(0.9356973, -0.30402648, 0.1789929, 0.309017, 0.95105654, 0, -0.17023237, 0.055311847, 0.98385036, -0.9579527, 4.604226, 0)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("BoxMesh_e6b6x")
+
+[node name="Piedra7" type="MeshInstance3D" parent="." unique_id=640981970]
+transform = Transform3D(0.7966713, -0.5788155, -0.17403302, 0.58778524, 0.809017, 0, 0.14079566, -0.102294035, 0.98473984, -1.8221343, 4.036068, 0)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("BoxMesh_tnehy")
+
+[node name="Piedra8" type="MeshInstance3D" parent="." unique_id=1122075333]
+transform = Transform3D(0.58043885, -0.79890555, 0.15760922, 0.809017, 0.58778524, 0, -0.09264038, 0.12750854, 0.98750156, -2.5079527, 3.151141, 0)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("BoxMesh_8dqmt")
+
+[node name="Piedra9" type="MeshInstance3D" parent="." unique_id=1774801459]
+transform = Transform3D(0.306365, -0.94289464, -0.13072968, 0.95105654, 0.30901697, 0, 0.04039769, -0.12433131, 0.99141806, -2.948275, 2.036068, 0)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("BoxMesh_d2axv")
+
+[node name="Piedra10" type="MeshInstance3D" parent="." unique_id=9282184]
+transform = Transform3D(-4.3513314e-08, -0.99546856, 0.09509099, 1, -4.371139e-08, 0, 4.156559e-09, 0.09509099, 0.99546856, -3.1, 0.8, 0)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("BoxMesh_bpwc6")
+
+[node name="Oscuridad" type="MeshInstance3D" parent="." unique_id=1731729511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -1.1)
+material_override = SubResource("StandardMaterial3D_0a7m6")
+mesh = SubResource("BoxMesh_5o3vr")
+
+[node name="Roca-1_0" type="MeshInstance3D" parent="." unique_id=1051629293]
+transform = Transform3D(2.0398097, 0.6893376, 0, -0.4991755, 2.8168802, 0, 0, 0, 2.5, -3.5, 1.3, -1.5)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("SphereMesh_mnf0b")
+
+[node name="Roca-1_1" type="MeshInstance3D" parent="." unique_id=524089674]
+transform = Transform3D(2.0398097, 0.5704863, 0, -0.4991755, 2.3312113, 0, 0, 0, 2.5, -4.35, 1.3, -2)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("SphereMesh_jxmfy")
+
+[node name="Roca-1_2" type="MeshInstance3D" parent="." unique_id=663851584]
+transform = Transform3D(2.0398097, 0.45163497, 0, -0.4991755, 1.8455421, 0, 0, 0, 2.5, -5.2, 1.3, -2.5)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("SphereMesh_6yrye")
+
+[node name="Roca1_0" type="MeshInstance3D" parent="." unique_id=1836388160]
+transform = Transform3D(2.0398097, -0.6893376, 0, 0.4991755, 2.8168802, 0, 0, 0, 2.5, 3.5, 1.3, -1.5)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("SphereMesh_lvojh")
+
+[node name="Roca1_1" type="MeshInstance3D" parent="." unique_id=184294629]
+transform = Transform3D(2.0398097, -0.5704863, 0, 0.4991755, 2.3312113, 0, 0, 0, 2.5, 4.35, 1.3, -2)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("SphereMesh_jdgec")
+
+[node name="Roca1_2" type="MeshInstance3D" parent="." unique_id=1120143617]
+transform = Transform3D(2.0398097, -0.45163497, 0, 0.4991755, 1.8455421, 0, 0, 0, 2.5, 5.2, 1.3, -2.5)
+material_override = SubResource("StandardMaterial3D_s3mtv")
+mesh = SubResource("SphereMesh_3r6gh")

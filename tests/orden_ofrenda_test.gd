@@ -55,10 +55,12 @@ func run() -> void:
 	npc = pueblo.get_node("Npc_Util/EncargoOfrenda")
 	terminar(npc)
 	assert(gs.tiene_progreso(Q.ENTREGADO) and gs.tiene_accion("barrida_vortice"))
+	assert(not salida(cueva,"World_ForestRuins.tscn").puede_cruzar())
+	gs.marcar_progreso(&"habilidad.vision")
 	assert(salida(cueva,"World_ForestRuins.tscn").puede_cruzar())
 	terminar(npc)
 	assert(gs.acciones_desbloqueadas.count("barrida_vortice") == 1)
-	print("PASS regreso concede habilidad única y acceso al bosque")
+	print("PASS el regreso concede Barrida y la visión abre el paso al bosque")
 	cueva.queue_free()
 	pueblo.queue_free()
 	await process_frame

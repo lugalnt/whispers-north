@@ -23,6 +23,8 @@ duracion_acercarse = 0.65
 fraccion_acercamiento = 0.5
 duracion_carga = 0.45
 carga_previa = true
+doble_impacto = true
+esquivable = false
 tiempo_impacto = 0.66
 altura_salto = 0.0
 ventana_antes = 0.24
@@ -30,7 +32,7 @@ ventana_despues = 0.07
 sonido_carga = ExtResource("6_roar")
 sonido_golpe = ExtResource("7_heavy_hit")
 nombre = "Aplastamiento Rúnico"
-descripcion = "El Coloso carga sus brazos y descarga ambos puños. Pulsa interactuar justo antes del impacto para esquivar."
+descripcion = "Descarga ambos puños dos veces sobre el mismo rival."
 poder = 3
 
 [sub_resource type="Resource" id="Resource_puno"]
@@ -42,7 +44,7 @@ tiempo_impacto = 0.54
 esquivable = false
 ventana_antes = 0.22
 ventana_despues = 0.07
-aviso = "Recoge un brazo · bloquea el puño"
+aviso = "El Coloso echa un puño hacia atrás."
 sonido_golpe = ExtResource("7_heavy_hit")
 
 [sub_resource type="Resource" id="Resource_pisoton"]
@@ -57,7 +59,7 @@ acercarse = false
 onda_suelo = true
 ventana_antes = 0.24
 ventana_despues = 0.07
-aviso = "Levanta una pierna · esquiva la onda"
+aviso = "El Coloso levanta un pie. Tiembla la piedra bajo el otro."
 sonido_golpe = ExtResource("7_heavy_hit")
 
 [sub_resource type="Resource" id="Resource_runa"]
@@ -72,14 +74,15 @@ acercarse = false
 esquivable = false
 ventana_antes = 0.22
 ventana_despues = 0.07
-aviso = "Enciende el pecho · bloquea la runa al llegar"
+aviso = "Una luz se concentra en el pecho del Coloso."
 sonido_golpe = ExtResource("7_heavy_hit")
 
 [node name="BossRuinasBattler" type="Node3D"]
 script = ExtResource("1_battler")
 id_analisis = &"coloso"
-pista_analisis = "Puño → pisotón → runa → aplastamiento. Bloquea puño/runa; esquiva los golpes al suelo. Cuatro golpes pesados lo aturden."
+pista_analisis = "Primero el puño, luego el pie y después la luz del pecho. Cuando alza ambos brazos, la piedra retumba dos veces. Cuatro golpes pesados lo aturden."
 nombre = "Coloso de las Ruinas"
+anunciar_turno_ia = false
 umbral_aturdimiento = 12
 stats = SubResource("Resource_boss_stats")
 acciones = Array[ExtResource("4_action")]([SubResource("Resource_embestida_colosal"), SubResource("Resource_puno"), SubResource("Resource_pisoton"), SubResource("Resource_runa")])

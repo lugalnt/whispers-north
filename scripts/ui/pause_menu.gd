@@ -104,6 +104,8 @@ enum Pestana { INVENTARIO, STATS, SISTEMA, EQUIPO, HABILIDADES }
 @onready var btn_controles: Button = $ContenedorPrincipal/Margen/VBox/Vistas/VistaSistema/VBox/BtnControles
 @onready var btn_salir_menu: Button = $ContenedorPrincipal/Margen/VBox/Vistas/VistaSistema/VBox/BtnSalirMenu
 
+@onready var resultado_consumo: Label = %ResultadoConsumo
+
 var pestana_actual: Pestana = Pestana.INVENTARIO
 var _item_seleccionado_id: String = ""
 var _indice_slot_enfocado: int = 0
@@ -132,6 +134,7 @@ func _ready() -> void:
 	if not btn_tab_sistema.pressed.is_connected(func(): cambiar_pestana(Pestana.SISTEMA)):
 		btn_tab_sistema.pressed.connect(func(): cambiar_pestana(Pestana.SISTEMA))
 	
+	%BtnGuardar.pressed.connect(_guardar_partida)
 	# Conexión botones de sistema
 	if not btn_reanudar.pressed.is_connected(cerrar_menu):
 		btn_reanudar.pressed.connect(cerrar_menu)
@@ -260,6 +263,7 @@ func cerrar_menu() -> void:
 
 ## Cambia entre Inventario, Stats y Sistema
 func cambiar_pestana(nueva_pestana: Pestana) -> void:
+	resultado_consumo.hide()
 	pestana_actual = nueva_pestana
 	_reproducir_sonido(sfx_cursor)
 	
@@ -288,6 +292,8 @@ func cambiar_pestana(nueva_pestana: Pestana) -> void:
 			if is_inside_tree():
 				btn_tab_stats.grab_focus()
 		Pestana.SISTEMA:
+			%BtnGuardar.text = "Guardar partida"
+			%BtnGuardar.visible = get_tree().current_scene != null and GameState.es_zona_de_aventura(get_tree().current_scene.scene_file_path)
 			if is_inside_tree():
 				btn_reanudar.grab_focus()
 
@@ -463,7 +469,10 @@ func _consumir_item(item: InventoryItem) -> void:
 	if not game_state:
 		return
 	
+	var salud_antes: int = game_state.hp_actual
 	if game_state.usar_item(item.id):
+		resultado_consumo.text = "%s · Recuperaste %d HP." % [item.nombre, game_state.hp_actual - salud_antes]
+		resultado_consumo.show()
 		_reproducir_sonido(sfx_confirmar if sfx_confirmar else sfx_cursor)
 	else:
 		_reproducir_sonido(sfx_error)
@@ -571,6 +580,10 @@ func _cerrar_menu_controles() -> void:
 		_panel_controles_activo = null
 	if btn_controles and is_inside_tree():
 		btn_controles.grab_focus()
+
+func _guardar_partida() -> void:
+	var error := GameState.Partida.guardar(GameState, get_tree().current_scene)
+	%BtnGuardar.text = "Partida guardada" if error == OK else "No se pudo guardar"
 
 func _ir_al_menu_principal() -> void:
 	get_tree().paused = false

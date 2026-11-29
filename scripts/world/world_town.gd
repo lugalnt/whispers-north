@@ -9,5 +9,9 @@ extends "res://scripts/world/zona_mundo.gd"
 
 func _ready() -> void:
 	super._ready()
+	var finn = get_active_player()
+	if finn:
+		finn.update_animation(Vector2.DOWN)
+		finn.anim_sprite.stop()
 	if habilitar_cinematica_plaza:
 		add_child(preload("res://scenes/cinematics/TownArrival.tscn").instantiate())

@@ -40,7 +40,7 @@ var _posicion_inicial: Vector3
 @export_group("Grupo y detección")
 ## Los miembros activos de este grupo entran juntos en una única arena.
 @export var grupo_encuentro: StringName = &""
-@export var sonido_deteccion: AudioStream = preload("res://assets/audio/acciones_rpg/Audio/metalPot2.ogg")
+@export var sonido_deteccion: AudioStream = preload("res://assets/audio/sfx/enemy_alert.tres")
 @export_range(-40.0, 6.0) var volumen_deteccion_db: float = -3.0
 var _audio_deteccion: AudioStreamPlayer3D
 var _sesion_grupo: RefCounted

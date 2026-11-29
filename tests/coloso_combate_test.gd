@@ -35,6 +35,12 @@ func pulsar(arena: CombatArena, modo: String) -> void:
 	evento.pressed = true
 	q._unhandled_input(evento)
 
+func defender(arena: CombatArena, modos: Array) -> void:
+	for modo in modos:
+		await pulsar(arena, modo)
+		while arena.comando.esta_activo():
+			await physics_frame
+
 func run() -> void:
 	root.get_node("GameState").nueva_partida()
 	var arena: CombatArena = load("res://scenes/combat/CombatArena.tscn").instantiate()
@@ -54,19 +60,29 @@ func run() -> void:
 		for f in (4 if i == 1 else 5):
 			contacto += frames.get_frame_duration(accion.animacion, f) / frames.get_animation_speed(accion.animacion)
 		check(is_equal_approx(contacto, accion.tiempo_impacto), accion.nombre + ": contacto/emisión coincide con el atlas")
-		for modo in ["fallo", "bloqueo", "perfecto", "anticipado"]:
+		var casos := [["fallo"], ["bloqueo"], ["perfecto"], ["anticipado"]]
+		if accion.doble_impacto:
+			casos = [["fallo","fallo"], ["bloqueo","bloqueo"], ["perfecto","perfecto"],
+				["anticipado","anticipado"], ["fallo","perfecto"], ["perfecto","fallo"]]
+		for modos in casos:
 			jugador.curar(999)
 			segundo.curar(999)
 			var hp: int = jugador.hp
 			var hp_segundo: int = segundo.hp
 			var objetivos: Array[Battler] = [jugador]
 			if i == 2: objetivos.append(segundo)
-			pulsar(arena, modo)
+			defender(arena, modos)
 			await accion.ejecutar(boss, objetivos, arena)
-			var esperado: int = BattlerAction.calcular_danio(boss, jugador, accion.poder)
-			if modo == "perfecto" or (modo == "bloqueo" and accion.esquivable): esperado = 0
-			elif modo == "bloqueo": esperado = maxi(1, roundi(esperado * 0.35))
-			check(hp - jugador.hp == esperado, accion.nombre + ": daño correcto en " + modo)
+			var total := BattlerAction.calcular_danio(boss, jugador, accion.poder)
+			var esperado := 0
+			for indice in modos.size():
+				var golpe := total
+				if modos.size() == 2:
+					golpe = ceili(total * 0.5) if indice == 0 else maxi(1, floori(total * 0.5))
+				if modos[indice] == "perfecto" or (modos[indice] == "bloqueo" and accion.esquivable): golpe = 0
+				elif modos[indice] == "bloqueo": golpe = maxi(1, roundi(golpe * 0.35))
+				esperado += golpe
+			check(hp - jugador.hp == esperado, accion.nombre + ": daño correcto en " + str(modos))
 			check(hp_segundo - segundo.hp == (esperado if i == 2 else 0), "Solo se dañan los objetivos del ataque")
 			check(not arena.comando.esta_activo() and boss.global_position.is_equal_approx(boss.posicion_base) and boss.visual.animation == &"idle", "Termina el QTE y vuelve a base/reposo")
 			check(arena.comando.resuelto.get_connections().is_empty(), "Sin conexiones de esquive acumuladas")

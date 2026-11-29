@@ -30,7 +30,7 @@ Mientras que muchos juegos basados en la cultura y mitología nórdica tratan de
 
 La demo en Godot 4.7.2 se puede jugar desde la casa de Finn hasta el Coloso de las Ruinas. El recorrido incluye el encargo de leña de papá, la ofrenda de la abuela, la runa que enseña visión mágica y el acertijo del mandoble. El refugio oculto de la cueva es opcional. El combate por turnos incluye equipo, consumibles, habilidades y defensas al ritmo del ataque.
 
-El objetivo es una primera partida de unos 20 minutos. Quedan por medir el recorrido completo y el balance con jugadores nuevos, y por completar el guardado de partida en disco.
+El objetivo es una primera partida de unos 20 minutos. Quedan por medir el recorrido completo y el balance con jugadores nuevos. Durante la exploración se puede guardar desde **Pausa → Sistema** y reanudar con **Continuar** en el menú principal. [Distribución Windows y rendimiento medido](docs/EXPORTACION_WINDOWS.md)
 
 - [Estado por fases, validaciones y pendientes](docs/AVANCE_DEMO.md)
 - [Ampliación de fases: combate, equipo, visión, audio y jefe](docs/AMPLIACION_FASES.md)

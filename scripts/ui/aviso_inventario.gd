@@ -3,6 +3,7 @@ extends CanvasLayer
 const TEMA := preload("res://assets/sprites/ui/nordic_carved_v1/nordic_gameplay_theme.tres")
 const CONTROLES := preload("res://scripts/ui/input_hints.gd")
 var etiqueta: Label
+var mision: Label
 var accion: Label
 var mando := false
 const DURACION_ACCION := 4.0
@@ -19,8 +20,20 @@ var ultimo_ancho := 0.0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 5
-	etiqueta = _crear_aviso()
+	etiqueta = _crear_aviso(PanelContainer.new())
 	etiqueta.get_parent().position = Vector2(18, 18)
+	var panel := Panel.new()
+	mision = _crear_aviso(panel)
+	mision.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	mision.add_theme_font_size_override("font_size", 15)
+	panel.name = "ObjetivoActual"
+	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	mision.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.offset_top = 18
+	panel.offset_right = -18
+	get_viewport().size_changed.connect(_ajustar_objetivo)
+	get_node("/root/GameState").progreso_cambiado.connect(_actualizar_objetivo)
+	_actualizar_objetivo()
 	add_to_group("hud_exploracion")
 	get_node("/root/GameState").habilidad_aprendida.connect(func(nombre: String): aprendizajes.append(nombre))
 	panel_accion.theme = TEMA
@@ -44,8 +57,26 @@ func _ready() -> void:
 	accion.position = Vector2(24, 12)
 	panel_accion.hide()
 
-func _crear_aviso() -> Label:
-	var panel := PanelContainer.new()
+func _actualizar_objetivo(_id: StringName = &"", _valor: Variant = null) -> void:
+	var gs := get_node("/root/GameState")
+	var zona := get_parent().scene_file_path
+	var texto: String = gs.objetivo_actual(zona)
+	mision.get_parent().visible = not texto.is_empty()
+	mision.text = "Objetivo actual\n" + texto
+	_ajustar_objetivo()
+
+func _ajustar_objetivo() -> void:
+	var panel := mision.get_parent() as Panel
+	var marco := panel.get_theme_stylebox("panel")
+	var ancho := minf(300, get_viewport().get_visible_rect().size.x * 0.43)
+	# El texto debe tener su ancho definitivo antes de medir las líneas.
+	mision.position = marco.get_offset()
+	mision.size.x = maxf(1, ancho - marco.get_minimum_size().x)
+	mision.size.y = mision.get_minimum_size().y
+	panel.offset_left = panel.offset_right - ancho
+	panel.offset_bottom = panel.offset_top + mision.size.y + marco.get_minimum_size().y
+
+func _crear_aviso(panel: Control) -> Label:
 	panel.theme = TEMA
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var marco := TEMA.get_stylebox("normal", "Button").duplicate() as StyleBoxTexture

@@ -1248,14 +1248,14 @@ script = ExtResource("15_utsce")
 maximo_interacciones = 1
 nombre_hablante = "Aldeana"
 retrato_hablante = SubResource("portrait_woman")
-lineas_rapidas = Array[String](["Bienvenido al pueblo. Si necesitas descansar, hay bancos junto a la fuente.", "A esta hora suele correr una brisa fresca entre las casas."])
+lineas_rapidas = Array[String](["Finn: ¿Alguien ha perdido una jarra por el camino del claro?", "¿Una de las mías? Las tengo todas en el alféizar. Pregunta junto a la fuente, allí siempre hay gente."])
 sfx_iniciar = null
 sfx_voz_hablante = ExtResource("17_fhhgm")
 metadata/_custom_type_script = "uid://cptj7rkplojal"
 
 [node name="Npc_Exp" parent="." unique_id=479512314 instance=ExtResource("new_villager_worker")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3989906, 1.3016276, 4.4688797)
-explotar_al_terminar_dialogo = true
+explotar_al_terminar_dialogo = false
 
 [node name="InteraccionDialogo" type="Area3D" parent="Npc_Exp" unique_id=1615668233]
 offset_indicador = Vector3(0, 1.12698569, 0)
@@ -1263,7 +1263,7 @@ script = ExtResource("15_utsce")
 maximo_interacciones = 1
 nombre_hablante = "Aldeano"
 retrato_hablante = SubResource("portrait_worker")
-lineas_rapidas = Array[String](["Siempre hay algo que reparar antes de que llegue el frío.", "Que tengas buen día, viajero. Yo debo volver al trabajo."])
+lineas_rapidas = Array[String](["¿Barro cocido, dices? La señora que cuida las flores conoce todos los cacharros que se hacían por aquí.", "La encontrarás al otro lado de la plaza."])
 sfx_iniciar = null
 sfx_voz_hablante = ExtResource("17_fhhgm")
 metadata/_custom_type_script = "uid://cptj7rkplojal"

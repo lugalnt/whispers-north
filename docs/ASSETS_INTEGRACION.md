@@ -424,3 +424,18 @@ Bajado el plano de conversación para reducir la vista desde arriba. La copa del
 En la cueva, el sello del pasaje y los tramos contiguos usan el mismo material de roca. La textura se proyecta en coordenadas del mundo para que la veta atraviese las uniones. Al revelar el pasaje, desaparecen el sello y su colisión.
 
 En la arena, el Coloso usa el atlas de 72 cuadros regenerado con postura erguida. La escala de combate y los márgenes transparentes se ajustaron al dibujo. [Ficha del Coloso](../assets/creatures/Coloso/README.md)
+
+## Introducción: llegada, mudanza y sueño (2026-11-27)
+Integrada scenes/cinematics/Opening.tscn en Inicio, con Finn y Erland, automóvil del menú, cajas transportables, dormitorio, bosque que aparece al caminar, cueva onírica propia, siluetas y portal animado. Recursos nuevos en assets/cinematics/opening_v1/: tres escenas 3D, dos shaders, cuatro poses de Finn de 32 × 32 y llamada sonora original. Al terminar o saltar comienza el juego junto a la cama. Detalles, regeneración y pruebas: [CINEMATICA_INTRODUCCION.md](CINEMATICA_INTRODUCCION.md).
+
+## Revisión de la introducción (2026-11-28)
+
+Reemplazadas las poses activas de dormir/despertar por `finn_sleep_v2.png` (cuatro cuadros de 64 × 64, paleta del protagonista, alfa binario y nearest). Añadido `erland_walk.png` con ocho cuadros de caminar/cargar. El auto tiene giro de ruedas sin billboard, suspensión, polvo, frenado y motor CC0 alternativo; la música usa los temas existentes de PeriTune con el bus Music. Las cajas se descargan de arriba hacia abajo y se colocan progresivamente sin dejar pilas suspendidas.
+
+El pueblo incorpora perspectiva, montañas y vegetación en distintas profundidades. Finn camina a la derecha en negro; aparecen 56 árboles y 36 plantas/rocas de las especies de las ruinas a ambos lados del corredor. Después se revela la cueva con 16 destellos, entra, ve siluetas y portal, se acerca y despierta. Nuevo shader `forest_reveal.gdshader`. Créditos, prompts y generador documentados en [CINEMATICA_INTRODUCCION.md](CINEMATICA_INTRODUCCION.md).
+
+### Ajuste de continuidad y caminatas · 2026-11-28
+
+La introducción utiliza `CasaFinn.tscn`, la misma fachada y porche de la vecindad. Rutas por delante del auto, regreso únicamente tras la primera entrega y entrada continua al porche después de las últimas cajas. Primer diálogo de Finn ampliado a siete segundos, tomas con más tiempo y duración total aproximada de 119 segundos. La entrada a la cueva mantiene un encuadre estable, sombra de contacto y pies alineados por cuadro; la cadencia depende de la distancia recorrida.
+
+Nuevo atlas activo `assets/cinematics/opening_v1/erland_walk_v3.png` (128 × 64, ocho celdas de 32 × 32), generado con el walk-cycle original de Finn como referencia. Sustituye los pasos amplios de la versión anterior y elimina la oscilación artificial del cuerpo. Original y prompt conservados; generador actualizado. Pruebas de rutas, continuidad, poses y regreso a gameplay en `tests/opening_test.gd`.

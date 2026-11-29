@@ -40,7 +40,7 @@ func _procesar_transicion_entrada() -> void:
 	
 	# 1. Colocar al jugador en el punto de entrada
 	var pos_destino: Vector3 = gs.consumir_posicion_spawn(self)
-	if active != null and find_child(marcador_nombre, true, false) != null:
+	if active != null and (marcador_nombre == gs.SPAWN_GUARDADO or find_child(marcador_nombre, true, false) != null):
 		if active.is_inside_tree():
 			active.global_position = pos_destino
 		else:

@@ -227,6 +227,15 @@ theme_override_colors/font_color = Color(0.85, 0.88, 0.95, 1)
 theme_override_font_sizes/font_size = 13
 autowrap_mode = 2
 
+[node name="ResultadoConsumo" type="Label" parent="ContenedorPrincipal/Margen/VBox/Vistas/VistaInventario/HBox/PanelDetalle/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.63, 0.91, 0.67, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 2
+horizontal_alignment = 1
+
 [node name="BtnUsar" type="Button" parent="ContenedorPrincipal/Margen/VBox/Vistas/VistaInventario/HBox/PanelDetalle/VBox" unique_id=1539603953]
 visible = false
 layout_mode = 2
@@ -412,6 +421,12 @@ theme_override_constants/separation = 12
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "▶  Continuar Aventura"
+
+[node name="BtnGuardar" type="Button" parent="ContenedorPrincipal/Margen/VBox/Vistas/VistaSistema/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Guardar partida"
 
 [node name="BtnControles" type="Button" parent="ContenedorPrincipal/Margen/VBox/Vistas/VistaSistema/VBox" unique_id=1445292294]
 custom_minimum_size = Vector2(0, 40)
