@@ -51,7 +51,6 @@ layer = 50
 visible = false
 script = ExtResource("1_pause")
 texto_inventario_vacio = "Está vacío."
-texto_titulo_perfil = "El Fuki"
 texto_companero_activo = "La Dani🐀 "
 retrato_protagonista = ExtResource("2_n5dsq")
 

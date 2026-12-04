@@ -1,7 +1,11 @@
 extends Node
 ## Ajustes visuales: no mueve las colisiones, marcadores ni las cámaras de combate.
 var vegetacion: Array[Sprite3D] = []
-var bases: Dictionary = {}
+# Las pruebas de oclusión se reparten en el tiempo. El fundido sigue el ritmo de render.
+const INTERVALO_OCLUSION := 0.05
+var _proxima_revision := 0.0
+var _camara_vegetacion: Camera3D
+var _fundidos: Dictionary[Sprite3D, float] = {}
 var zona: Node3D
 var _espera_cambio := 0.0
 var _cam_previa: Camera3D = null
@@ -101,19 +105,28 @@ func _process(_delta: float) -> void:
 				_cam_previa = cam
 				_pos_ancla_cam = jugador.global_position
 				_espera_cambio = 0.65
-	# Atenuar vegetación que tapa al personaje o se interpone frente al lente de la cámara.
-	var p_jug := cam.to_local(centro)
+	_proxima_revision -= _delta
+	if cam != _camara_vegetacion or _proxima_revision <= 0.0:
+		_camara_vegetacion = cam
+		_proxima_revision = INTERVALO_OCLUSION
+		_revisar_vegetacion(cam, centro, es_world)
+	if not _fundidos.is_empty():
+		_animar_fundidos(_delta)
+
+func _revisar_vegetacion(cam: Camera3D, centro: Vector3, es_world: bool) -> void:
+	var vista := cam.global_transform.affine_inverse()
+	var p_jug := vista * centro
 	var d_jug := -p_jug.z
 	for sprite in vegetacion:
 		if not is_instance_valid(sprite) or not sprite.is_visible_in_tree(): continue
-		var escala_y := sprite.global_basis.y.length()
-		var escala_x := maxf(sprite.global_basis.x.length(), escala_y * 0.85)
-		var alto := sprite.texture.get_height() * sprite.pixel_size * escala_y
-		var ancho := sprite.texture.get_width() * sprite.pixel_size * escala_x
-		var p_spr := cam.to_local(sprite.global_position)
+		var p_spr := vista * sprite.global_position
 		var d_spr := -p_spr.z
 		var tapa := false
 		if d_spr > 0.15 and d_spr < d_jug - 0.15 and d_jug > 0.5:
+			var escala_y := sprite.global_basis.y.length()
+			var escala_x := maxf(sprite.global_basis.x.length(), escala_y * 0.85)
+			var alto := sprite.texture.get_height() * sprite.pixel_size * escala_y
+			var ancho := sprite.texture.get_width() * sprite.pixel_size * escala_x
 			var t_ray := d_spr / d_jug
 			var x_ray := p_jug.x * t_ray
 			var y_ray := p_jug.y * t_ray
@@ -122,9 +135,24 @@ func _process(_delta: float) -> void:
 			# En Camera4/Camera5 atenuar solo árboles pegados al lente que taparían el sendero.
 			if absf(p_spr.x) <= d_spr * 0.55 + 0.45:
 				tapa = true
-		sprite.transparency = move_toward(sprite.transparency, (0.78 if es_world else 0.68) if tapa else 0.0, _delta * 3.2)
-		sprite.modulate.a = 1.0 - sprite.transparency
-		sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED if sprite.transparency > 0.02 else SpriteBase3D.ALPHA_CUT_DISCARD
+		var destino := (0.78 if es_world else 0.68) if tapa else 0.0
+		if sprite.transparency != destino:
+			_fundidos[sprite] = destino
+		else:
+			_fundidos.erase(sprite)
+
+func _animar_fundidos(delta: float) -> void:
+	for sprite in _fundidos.keys():
+		if not is_instance_valid(sprite):
+			_fundidos.erase(sprite)
+			continue
+		var destino: float = _fundidos[sprite]
+		var actual := move_toward(sprite.transparency, destino, delta * 3.2)
+		sprite.transparency = actual
+		sprite.modulate.a = 1.0 - actual
+		sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED if actual > 0.02 else SpriteBase3D.ALPHA_CUT_DISCARD
+		if actual == destino:
+			_fundidos.erase(sprite)
 
 
 func _camara_por_switches_world(pos: Vector3) -> Camera3D:

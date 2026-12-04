@@ -1,8 +1,16 @@
 # Distribución y rendimiento de Whispers of the North
 
+## Nueva compilación · 30 de noviembre de 2026
+
+Release Windows x64 en `builds/windows-2026-11-30/WhispersOfTheNorth.exe`, con su `.pck` en la misma carpeta. Distribución ZIP: `builds/WhispersOfTheNorth-Windows-2026-11-30.zip`. Conservada la compilación anterior en `builds/windows/`.
+
+Incluye los cambios actuales del proyecto y los indicadores QTE de PlayStation. Se añadieron explícitamente sus 22 SVG y el resolver de símbolos al preset, ya que se cargan por nombre. Comprobados los 459 recursos seleccionados desde el PCK: cero recursos ausentes o inválidos. Arranque real del ejecutable con Vulkan/Forward+ y salida automática tras 180 cuadros: código 0, sin errores de ejecución. No sustituye una partida completa ni la prueba con mando físico.
+
+La importación del editor conserva avisos previos de UIDs de Erland y un WAV sin integrar (`drip_loop1.wav`), además del aviso de guardado seguro; ninguno impidió exportar ni cargar los recursos seleccionados. Los registros quedan junto a la compilación, fuera del ZIP.
+
 ## Ejecutar y exportar
 
-La distribución de Windows x64 ocupa 280 422 900 bytes (267,4 MiB). Entrega juntos `WhispersOfTheNorth.exe` y `WhispersOfTheNorth.pck` desde `builds/windows/`. Abre el ejecutable para jugar.
+La distribución del 30/11/2026 ocupa 280 610 700 bytes (267,6 MiB), sin contar el archivo de instrucciones. Entrega juntos `WhispersOfTheNorth.exe` y `WhispersOfTheNorth.pck`. Abre el ejecutable para jugar.
 
 Para reconstruirla, instala las plantillas de exportación de Godot 4.7.2 estable y ejecuta estos comandos en PowerShell desde la raíz del proyecto, con Godot en el PATH.
 

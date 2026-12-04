@@ -33,6 +33,8 @@ const TEXTURAS_QTE = {
 	"pronto": preload("res://assets/sprites/ui/nordic_qte_v1/result_early.png"),
 }
 static var _atlas_qte: Dictionary = {}
+const INPUT_HINTS = preload("res://scripts/ui/input_hints.gd")
+const PLAYSTATION = preload("res://scripts/ui/qte_playstation.gd")
 
 ## Recorte en memoria; conserva PNG originales y evita que sus márgenes alteren el tamaño.
 func _preparar_texturas_qte() -> void:
@@ -106,6 +108,7 @@ const ACCIONES_SECUENCIA: Array[StringName] = [
 
 func _ready() -> void:
 	_preparar_texturas_qte()
+	_usando_mando = not Input.get_connected_joypads().is_empty()
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -200,7 +203,8 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
+	INPUT_HINTS.registrar(event)
+	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.3):
 		_usando_mando = true
 	elif event is InputEventKey:
 		_usando_mando = false
@@ -331,7 +335,11 @@ func _dibujar_boton_individual(fuente: Font, centro: Vector2, acc: StringName, c
 	if con_anillo:
 		var radio_anillo: float = lerpf(radio_boton * escala_anillo_inicial, radio_boton * 1.08, progreso)
 		_dibujar_textura_qte("anillo", centro, radio_anillo * 2.0, Color(1.0,0.82,0.22) if en_ventana_perfecta() else (color_ventana if en_ventana else Color.WHITE))
-	if acc in [&"move_up", &"move_right", &"move_down", &"move_left"]:
+	var icono := _icono_accion(acc)
+	if icono != null:
+		var lado := radio_boton * 1.4
+		draw_texture_rect(icono, Rect2(centro - Vector2.ONE * lado * 0.5, Vector2.ONE * lado), false, tinte)
+	elif acc in [&"move_up", &"move_right", &"move_down", &"move_left"]:
 		var giro: float = {&"move_up": 0.0, &"move_right": PI * 0.5, &"move_down": PI, &"move_left": -PI * 0.5}[acc]
 		_dibujar_textura_qte("flecha", centro, radio_boton * 1.1, tinte, giro)
 	else:
@@ -343,6 +351,8 @@ func _dibujar_boton_individual(fuente: Font, centro: Vector2, acc: StringName, c
 		draw_string(fuente, pos, etiqueta, HORIZONTAL_ALIGNMENT_CENTER, -1, tam_fuente, tinte)
 
 func _etiqueta_accion(acc: StringName) -> String:
+	if _usando_mando:
+		return INPUT_HINTS.accion(acc, true)
 	match acc:
 		&"move_up":
 			return "↑"
@@ -353,9 +363,17 @@ func _etiqueta_accion(acc: StringName) -> String:
 		&"move_right":
 			return "→"
 		&"interact":
-			return "A" if _usando_mando else _nombre_boton_interact()
+			return _nombre_boton_interact()
 		_:
-			return str(acc)
+			return INPUT_HINTS.accion(acc, false)
+
+func _familia_mando() -> String:
+	return INPUT_HINTS.familia_actual()
+
+func _icono_accion(acc: StringName) -> Texture2D:
+	if _usando_mando and _familia_mando() == "ps":
+		return PLAYSTATION.icono_accion(acc)
+	return null
 
 func _nombre_boton_interact() -> String:
 	for evento in InputMap.action_get_events(&"interact"):

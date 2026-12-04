@@ -13,7 +13,7 @@
 [sub_resource type="Resource" id="Resource_pot_stats"]
 script = ExtResource("2_stats")
 max_hp = 10
-ataque = 3
+ataque = 4
 velocidad = 8
 probabilidad_critico = 0.0
 

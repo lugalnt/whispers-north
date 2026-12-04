@@ -19,7 +19,7 @@ probabilidad_critico = 0.0
 script = ExtResource("3")
 nombre = "Detonar"
 descripcion = "Enciende su mecha un turno antes de explotar. Atúrdelo para apagarla."
-poder = 1
+poder = 9
 
 [node name="JarritoBattler" type="Node3D"]
 script = ExtResource("1")

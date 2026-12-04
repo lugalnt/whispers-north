@@ -523,7 +523,7 @@ func _actualizar_vista_stats() -> void:
 	var game_state = _obtener_game_state()
 	
 	var nom: String = game_state.nombre_jugador if (game_state and not game_state.nombre_jugador.is_empty()) else "Finn"
-	# Priorizar la configuración del título establecida en el nodo principal (ej: "El Fuki")
+	# Priorizar la configuración del título establecida en el nodo principal
 	var tit: String = texto_titulo_perfil
 	if tit.is_empty():
 		tit = game_state.titulo_jugador if (game_state and not game_state.titulo_jugador.is_empty()) else "Explorador del Norte"

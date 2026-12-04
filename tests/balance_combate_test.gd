@@ -32,13 +32,21 @@ func run() -> void:
 	jugador.stats = gs.stats.duplicate()
 	var basico: Battler = load("res://scenes/combat/battlers/JarritoBattler.tscn").instantiate()
 	var golpe: int = BattlerAction.calcular_danio(basico, jugador, basico.acciones[0].poder)
-	check(golpe <= 4 and golpe * 3 < jugador.stats.max_hp, "Finn inicial sobrevive a tres fallos contra un Jarrito")
+	check(golpe == 5, "El ánfora común quita 5 HP a Finn sin armadura")
 	var ataque_finn: int = BattlerAction.calcular_danio(jugador, basico, jugador.acciones[0].poder)
 	check(ceili(float(basico.stats.max_hp) / ataque_finn) in [2, 3], "Primer enemigo dura dos o tres ataques sin equipo")
 	for nombre in ["JarritoGuardian", "JarritoEscupidorBattler", "JarritoKamikazeBattler", "PotBattler"]:
 		var enemigo: Battler = load("res://scenes/combat/battlers/" + nombre + ".tscn").instantiate()
 		check(enemigo.stats.max_hp < boss.stats.max_hp and enemigo.stats.probabilidad_critico == 0.0, nombre + ": vida inferior al jefe y daño sin picos aleatorios")
+		var esperado := 15 if nombre == "JarritoKamikazeBattler" else 5
+		check(BattlerAction.calcular_danio(enemigo, jugador, enemigo.acciones[0].poder) == esperado, nombre + ": daño sin armadura")
 		enemigo.free()
+	for i in boss.acciones.size():
+		var tecnica = boss.acciones[i]
+		var total: int = tecnica.danio_del_impacto(boss, jugador, 0)
+		if tecnica.doble_impacto:
+			total += tecnica.danio_del_impacto(boss, jugador, 1)
+		check(total == [8, 5, 6, 7][i], tecnica.nombre + ": daño total")
 	gs.agregar_exp(50)
 	gs.agregar_item("chaleco_cuero")
 	gs.equipar("chaleco_cuero")
